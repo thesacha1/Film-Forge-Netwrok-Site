@@ -1,0 +1,45 @@
+parameters:
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+    MatutinoFilms\UserBundle\:
+        resource: '../../src/MatutinoFilms/Shared/UserBundle/*'
+        exclude: '../../src/MatutinoFilms/Shared/UserBundle/{Controller,Tests,EventListener,Validator}'
+    Liip\ThemeBundle\:
+        autowire: false
+        resource: '../../src/Liip/ThemeBundle/*'
+        exclude: '../../src/Liip/ThemeBundle/{Assetic,CacheWarmer,Controller,EventListener,Helper,Locator,Tests,Twig}'
+    #MatutinoFilms\ThemeBundle\:
+    #    autowire: false
+    #    resource: '../../src/MatutinoFilms/Shared/ThemeBundle/*'
+    MatutinoFilms\ProjectBundle\:
+        resource: '../../src/MatutinoFilms/Shared/ProjectBundle/*'
+        exclude: '../../src/MatutinoFilms/Shared/ProjectBundle/{Controller,Tests,EventListener,Validator,Twig}'
+    MatutinoFilms\SystemBundle\:
+        resource: '../../src/MatutinoFilms/Shared/SystemBundle/*'
+        exclude: '../../src/MatutinoFilms/Shared/SystemBundle/{Api,Controller,Tests,EventListener,Validator,Twig}'
+    MatutinoFilms\DocumentBundle\:
+        resource: '../../src/MatutinoFilms/Shared/DocumentBundle/*'
+        exclude: '../../src/MatutinoFilms/Shared/DocumentBundle/{Controller,Tests,EventListener,Validator}'
+    MatutinoFilms\SiteBundle\:
+        resource: '../../src/MatutinoFilms/Public/SiteBundle/*'
+        exclude: '../../src/MatutinoFilms/Public/SiteBundle/{Controller,Tests,EventListener,Validator}'
+        public: false
+    MatutinoFilms\AdminBundle\:
+        resource: '../../src/MatutinoFilms/Private/AdminBundle/*'
+        exclude: '../../src/MatutinoFilms/Private/AdminBundle/{Admin,Controller,Naming}'
+    gedmo.listener.sortable:
+        class: 'Gedmo\Sortable\SortableListener'
+        tags:
+            - { name: 'doctrine.event_subscriber', connection: 'matutino_films' }
+        calls:
+            - [ 'setAnnotationReader', [ '@annotation_reader' ] ]
+    gedmo.listener.sluggable:
+        class: 'Gedmo\Sluggable\SluggableListener'
+        tags:
+            - { name: 'doctrine.event_subscriber', connection: 'matutino_films' }
+        calls:
+            - [ 'setAnnotationReader', [ '@annotation_reader' ] ]

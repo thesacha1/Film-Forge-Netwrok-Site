@@ -1,0 +1,27 @@
+site.navigation.toggle-navigation: "Toggle Navigation"
+
+site.navigation.nav.home: "Home"
+site.navigation.nav.film: "Film"
+site.navigation.nav.tv: "TV"
+site.navigation.nav.about: "About"
+site.navigation.nav.contact: "Contact"
+site.navigation.nav.login: "Login"
+
+site.navigation.company.about: "About"
+site.navigation.company.featured: "Featured"
+site.navigation.company.featured.view-all: "View All"
+site.navigation.company.featured.view-all-projects: "View All Projects"
+site.navigation.company.contact: "Contact"
+site.navigation.company.contact.send-us-an-email: "Send us an email"
+site.navigation.company.contact.chat-with-us-on-appear-in: "Chat with us on appear.in"
+site.navigation.company.contact.project-collaborator: "Project Collaborator?"
+site.navigation.company.contact.click-here-to-login: "Click here to login"
+
+site.media.item.detail.tba: "TBA"
+site.media.item.detail.format: "Format"
+site.media.item.detail.status: "Status"
+site.media.item.detail.director: "Director"
+site.media.item.detail.summary: "Summary"
+site.media.item.view-more-info: "View More Info"
+
+site.media.filter.check-out-what-were-working-on: "Check out what we're working on"

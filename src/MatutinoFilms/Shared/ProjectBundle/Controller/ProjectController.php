@@ -1,0 +1,149 @@
+<?php
+
+namespace MatutinoFilms\ProjectBundle\Controller;
+
+use MatutinoFilms\ProjectBundle\Entity\Project;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
+use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
+
+class ProjectController extends Controller
+{
+
+    /**
+     * @Template(template="views/project/past.html.twig")
+     * @Route("/projects/past", name="project_past")
+     */
+    public function pastAction()
+    {
+        $securityContext = $this->container->get('security.authorization_checker');
+
+        if (false === $securityContext->isGranted('IS_AUTHENTICATED_REMEMBERED') || false === $securityContext->isGranted(['ROLE_PAST_PROJECTS'])) {
+            return $this->redirectToRoute('site_index');
+        }
+
+        $entityManager = $this
+            ->getDoctrine()
+            ->getManager();
+
+        $projects = $entityManager
+            ->getRepository('ProjectBundle:Project')
+            ->findBy([
+                'archived' => true
+            ]);
+
+
+        return [
+            'projects' => $projects
+        ];
+    }
+
+    /**
+     * @Route(
+     *     "/projects/{type}/{slug}",
+     *     name="project_index",
+     *     defaults={
+     *          "type": "status",
+     *          "slug": null
+     *      }
+     * )
+     * @Template(template="views/project/index.html.twig")
+     */
+    public function indexAction($type, $slug)
+    {
+        $entityManager = $this
+            ->getDoctrine()
+            ->getManager();
+
+        $projects = $entityManager
+            ->getRepository('ProjectBundle:Project')
+            ->findBy([
+                'enabled' => true,
+                'private' => false,
+                'archived' => false
+            ]);
+
+
+
+        $filterIds = [];
+        foreach($projects as $project) {
+            foreach($project->getDetailIds($type) as $id) {
+                $filterIds[$id] = $id;
+            }
+        }
+
+        array_unique($filterIds);
+        ksort($filterIds);
+
+        $showTba = false;
+        if (true === in_array(0, $filterIds)) {
+            $showTba = true;
+        }
+
+        $entity = 'ProjectBundle:Project' . ucfirst($type);
+
+        $object = $entityManager
+            ->getRepository($entity)
+            ->findOneBy([
+                'slug' => $slug
+            ]);
+
+        $filters = $entityManager
+            ->getRepository($entity)
+            ->findBy([
+                'enabled' => true
+            ]);
+
+        //var_dump($filterIds);exit;
+
+        return [
+            'projects' => $projects,
+            'type' => $type,
+            'slug' => $slug,
+            'object' => $object,
+            'filters' => $filters,
+            'filter_ids' => $filterIds,
+            'show_tba' => $showTba
+        ];
+    }
+
+
+    /**
+     * @Route("/project/{slug}", name="project_item")
+     */
+    public function itemAction($slug)
+    {
+        $entityManager = $this
+            ->getDoctrine()
+            ->getManager();
+
+        /** @var Project $project */
+        $project = $entityManager
+            ->getRepository('ProjectBundle:Project')
+            ->getProject([
+                'slug' => $slug
+            ]);
+
+        if (null === $project) {
+            throw new NotFoundHttpException('Cannot find project');
+        }
+
+        $baseTemplate = 'views/project/item.html.twig';
+        $style = null;
+
+        if (true === $project->getMicrositeEnabled()) {
+
+            $baseTemplate = 'views/project/microsite.html.twig';
+        }
+
+        //dump($project);exit;
+
+        return $this->render($baseTemplate, [
+            'project' => $project
+        ]);
+    }
+
+}

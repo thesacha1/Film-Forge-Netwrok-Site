@@ -1,0 +1,16 @@
+services:
+    mf_site.twig.inflector_extension:
+        class: 'MatutinoFilms\SiteBundle\Twig\InflectorExtension'
+        public: false
+        tags:
+            - { name: 'twig.extension' }
+
+    mf_site.twig.extension.site:
+        class: 'MatutinoFilms\SiteBundle\Twig\SiteExtension'
+        public: false
+        arguments:
+            $session: '@session'
+            $entityManager: '@doctrine.orm.entity_manager'
+            $sessionKey: '%secret.session%'
+        tags:
+            - { name: 'twig.extension' }

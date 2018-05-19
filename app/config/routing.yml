@@ -1,0 +1,50 @@
+mf_site:
+    resource: "@SiteBundle/Controller/"
+    type:     annotation
+    prefix:   /
+
+mf_user:
+    resource: "@UserBundle/Controller/"
+    type:     annotation
+
+mf_project:
+    resource: "@ProjectBundle/Controller/"
+    type:     annotation
+
+mf_document:
+    resource: "@DocumentBundle/Controller/"
+    type:     annotation
+
+liip_theme:
+    resource: "@LiipThemeBundle/Resources/config/routing.xml"
+    prefix: /theme
+
+fos_js_routing:
+    resource: "@FOSJsRoutingBundle/Resources/config/routing/routing.xml"
+
+presta_image:
+    resource: "@PrestaImageBundle/Resources/config/routing.yml"
+
+fos_user:
+    resource: '@FOSUserBundle/Resources/config/routing/all.xml'
+
+admin:
+    resource: '@SonataAdminBundle/Resources/config/routing/sonata_admin.xml'
+    prefix: '/admin'
+
+_sonata_admin:
+    resource: .
+    type: 'sonata_admin'
+    prefix: '/admin'
+
+sonata_user:
+    resource: '@SonataUserBundle/Resources/config/routing/admin_security.xml'
+    prefix: '/admin'
+
+sonata_user_admin_register:
+    resource: '@SonataUserBundle/Resources/config/routing/admin_resetting.xml'
+    prefix: '/admin/register'
+
+sonata_user_admin_resetting:
+    resource: '@SonataUserBundle/Resources/config/routing/admin_resetting.xml'
+    prefix: '/admin/resetting'

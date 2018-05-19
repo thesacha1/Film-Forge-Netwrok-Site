@@ -1,0 +1,382 @@
+imports:
+    - { resource: 'parameters.yml' }
+    - { resource: 'security.yml' }
+    - { resource: 'services.yml' }
+    - { resource: "@AdminBundle/Resources/config/services.yml" }
+
+### FRAMEWORK
+framework:
+    #esi: ~
+    translator: { fallbacks: ['%default.locale%'] }
+    secret: '%secret.symfony%'
+    router:
+        resource: '%kernel.project_dir%/app/config/routing.yml'
+        strict_requirements: ~
+    form: ~
+    csrf_protection: ~
+    validation: { enable_annotations: true }
+    #serializer: { enable_annotations: true }
+    templating:
+        engines: ['twig']
+    default_locale: '%default.locale%'
+    trusted_hosts: %framework.trusted_hosts%
+    session:
+        handler_id: 'session.handler.native_file'
+        save_path: '%kernel.project_dir%/var/sessions/%kernel.environment%'
+    fragments: ~
+    http_method_override: true
+    assets: ~
+    php_errors:
+        log: true
+
+### TWIG
+twig:
+    debug: '%kernel.debug%'
+    strict_variables: '%kernel.debug%'
+    cache: false
+    form_themes:
+        - "PrestaImageBundle:form:image_widget.html.twig"
+        - 'SonataFormatterBundle:Form:formatter.html.twig'
+        - 'SonataCoreBundle:Form:datepicker.html.twig'
+    globals:
+        google_analytics_code: '%google.analytics.code%'
+    #paths:
+    #    '%kernel.project_dir%/app/Resources/themes/matutinothemes': 'matutinofilms'
+
+### DOCTRINE
+doctrine:
+    dbal:
+        default_connection: '%database.default_connection%'
+        connections:
+            matutino_films:
+                driver: pdo_mysql
+                host: '%database.matutino_films.host%'
+                port: '%database.matutino_films.port%'
+                dbname: '%database.matutino_films.name%'
+                user: '%database.matutino_films.user%'
+                password: '%database.matutino_films.password%'
+                charset: 'UTF8'
+        types:
+            json: 'Sonata\Doctrine\Types\JsonType'
+    orm:
+        default_entity_manager: '%database.default_connection%'
+        auto_generate_proxy_classes: '%kernel.debug%'
+        entity_managers:
+            matutino_films:
+                connection: 'matutino_films'
+                mappings:
+                    UserBundle: ~
+                    ProjectBundle: ~
+                    DocumentBundle: ~
+                    SiteBundle: ~
+
+### DOCTRINE EXTENSIONS
+stof_doctrine_extensions:
+    default_locale: '%default.locale%'
+    orm:
+        matutino_films:
+            timestampable: true
+            sortable: true
+            sluggable: true
+
+#kayue_essence:
+#    cache_driver: apc
+##comur_image:
+#    config:
+#        cropped_image_dir: 'cropped'
+#        thumbs_dir: 'thumbnail'
+        #media_lib_thumb_size: 150
+        #web_dirname: 'web'
+        #translation_domain: 'ComurImageBundle'
+        #gallery_thumb_size: 150
+        #gallery_dir: 'gallery'
+
+tmdb_symfony:
+    api_key: 1e62bf801bdc27f37b9db83e2914653b
+    repositories:
+        enabled: true # Set to false to disable repositories
+    twig_extension:
+        enabled: true # Set to false to disable twig extensions
+    options:
+        adapter: null
+        secure: true # Set to false to disable https
+        host: "api.themoviedb.org/3/"
+        session_token: null
+        cache:
+            enabled: false # Set to false to disable cache
+        log:
+            enabled: false # Set to true to enable log
+
+### VICH UPLOADER
+vich_uploader:
+    db_driver: 'orm'
+    mappings:
+        project_poster:
+            uri_prefix: '/img/projects/poster'
+            upload_destination: '%kernel.root_dir%/../web/img/projects/poster'
+        project_placeholder:
+            uri_prefix: '/img/projects/placeholder'
+            upload_destination: '%kernel.root_dir%/../web/img/projects/placeholder'
+        user_avatar:
+            uri_prefix: '/img/people'
+            upload_destination: '%kernel.root_dir%/../web/img/people'
+            delete_on_remove: false
+            delete_on_update: false
+        project_microsite_style:
+            upload_destination: '%kernel.root_dir%/../web/template'
+            namer: 'mf.admin.naming.microsite.file'
+            delete_on_remove: true
+            delete_on_update: true
+        project_microsite_script:
+            upload_destination: '%kernel.root_dir%/../web/template'
+            namer: 'mf.admin.naming.microsite.file'
+            delete_on_remove: true
+            delete_on_update: true
+        project_microsite_template:
+            upload_destination: '%kernel.root_dir%/Resources/themes/%active_theme%/views/microsite'
+            namer: 'mf.admin.naming.microsite.file'
+            delete_on_remove: true
+            delete_on_update: true
+        project_microsite_background:
+            upload_destination: '%kernel.root_dir%/../web/template'
+            namer: 'mf.admin.naming.microsite.file'
+            delete_on_remove: true
+            delete_on_update: true
+        video_image:
+            uri_prefix: '/img/videos'
+            upload_destination: '%kernel.root_dir%/../web/img/videos'
+            namer: 'mf.admin.naming.video.image.file'
+            delete_on_remove: true
+            delete_on_update: true
+        project_document:
+            #uri_prefix: '/web/documents/projects'
+            upload_destination: '%kernel.root_dir%/Resources/documents'
+            namer: 'mf.admin.naming.document'
+            directory_namer: 'mf.admin.naming.document.directory'
+            delete_on_remove: true
+            delete_on_update: false
+
+### DOCTRINE ENCRYPT
+vmelnik_doctrine_encrypt:
+    secret_key: '%secret.database%'
+    encryptor: 'aes256'
+    encryptor_class: ~
+    encryptor_service: ~
+    db_driver: 'orm'
+
+### SWIFTMAILER
+swiftmailer:
+    transport: '%mailer.transport%'
+    host: '%mailer.host%'
+    username: '%mailer.user%'
+    password: '%mailer.password%'
+    spool: { type: 'memory' }
+
+assetic:
+    debug: '%kernel.debug%'
+    use_controller: '%kernel.debug%'
+    filters:
+        cssrewrite: ~
+
+#mf_theme:
+#    resolver:
+#        primary:
+#            session: ~
+liip_theme:
+    themes:
+        - 'matutinofilms'
+    active_theme: '%active_theme%'
+    autodetect_theme: false
+    assetic_integration: true
+    path_patterns:
+        app_resource:
+            - '%%app_path%%/Resources/themes/%%current_theme%%/views/%%override_path%%'
+        #    - '%%app_path%%/Resources/themes/%%current_theme%%/%%bundle_name%%/%%override_path%%'
+        #    - '%%app_path%%/themes/fallback_theme/%%template%%'
+        #    - '%%app_path%%/views/%%template%%'
+        #bundle_resource:
+        #    - '%%bundle_path%%/Resources/themes/%%current_theme%%_%%current_device%%/%%template%%'
+        #    - '%%bundle_path%%/Resources/themes/%%current_theme%%/%%template%%'
+        #    - '%%bundle_path%%/Resources/themes/fallback_theme/%%template%%'
+        #bundle_resource_dir:
+        #    - '%%dir%%/themes/%%current_theme%%/%%bundle_name%%/%%template%%'
+        #    - '%%dir%%/themes/fallback_theme/%%bundle_name%%/%%template%%'
+        #    - '%%dir%%/%%bundle_name%%/%%override_path%%'
+
+avanzu_admin_theme:
+    use_assetic: false
+    options:
+        skin: 'skin-blue'
+
+### FOS USER
+fos_user:
+    db_driver: 'orm'
+    firewall_name: 'main'
+    user_class: 'MatutinoFilms\UserBundle\Entity\User'
+    from_email:
+        address: '%email.from.address%'
+        sender_name: '%email.from.name%'
+    group:
+        group_class: 'MatutinoFilms\UserBundle\Entity\Group'
+        group_manager: 'sonata.user.orm.group_manager'
+    service:
+        user_manager: 'sonata.user.orm.user_manager'
+    profile:
+        form:
+            name: 'mf_user_profile'
+
+sonata_admin:
+    title: 'Matutino Films'
+    title_logo: 'assets/img/logo/logo.png'
+    templates:
+        layout: 'AdminBundle:Template:layout.html.twig'
+    options:
+        html5_validate:       true
+        confirm_exit:         true
+        use_select2:          true
+        use_icheck:           true
+        use_bootlint:         false
+        use_stickyforms:      true
+        form_type:            standard
+        dropdown_number_groups_per_colums:  2
+        title_mode:           single_image # One of "single_text"; "single_image"; "both"
+
+        # Enable locking when editing an object, if the corresponding object manager supports it.
+        lock_protection:      false
+
+        # Enable automatic registration of annotations with JMSDiExtraBundle
+        enable_jms_di_extra_autoregistration: true
+    security:
+       handler: sonata.admin.security.handler.role
+    assets:
+        stylesheets:
+
+            # Defaults:
+            #- bundles/sonatacore/vendor/bootstrap/dist/css/bootstrap.min.css
+            - theme/bootstrap/css/bootstrap.min.css
+            - bundles/sonatacore/vendor/components-font-awesome/css/font-awesome.min.css
+            - bundles/sonatacore/vendor/ionicons/css/ionicons.min.css
+            #- bundles/sonataadmin/vendor/admin-lte/dist/css/AdminLTE.min.css
+            #- bundles/sonataadmin/vendor/admin-lte/dist/css/skins/skin-black.min.css
+            - theme/dist/css/AdminLTE.min.css
+            - theme/dist/css/skins/skin-blue.min.css
+            - bundles/sonataadmin/vendor/iCheck/skins/square/blue.css
+            - bundles/sonatacore/vendor/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css
+            - bundles/sonataadmin/vendor/jqueryui/themes/base/jquery-ui.css
+            - bundles/sonatacore/vendor/select2/select2.css
+            - bundles/sonatacore/vendor/select2-bootstrap-css/select2-bootstrap.min.css
+            - bundles/sonataadmin/vendor/x-editable/dist/bootstrap3-editable/css/bootstrap-editable.css
+            #- bundles/sonataadmin/css/styles.css
+            #- bundles/sonataadmin/css/layout.css
+            #- bundles/sonataadmin/css/tree.css
+            #- bundles/sonataadmin/css/colors.css
+            - bundles/sonataformatter/markitup/skins/sonata/style.css
+            - bundles/sonataformatter/markitup/sets/markdown/style.css
+            - bundles/sonataformatter/markitup/sets/html/style.css
+            - bundles/sonataformatter/markitup/sets/textile/style.css
+            - https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css
+            - https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css
+            - assets/css/admin.css
+            - assets/plugins/cropper/cropper.css
+            - bundles/prestaimage/css/cropper.css
+
+        javascripts:
+
+            # Defaults:
+            - theme/plugins/jQuery/jquery-2.2.3.min.js
+            - bundles/sonataadmin/vendor/jquery.scrollTo/jquery.scrollTo.min.js
+            - bundles/sonatacore/vendor/moment/min/moment.min.js
+            - bundles/sonataadmin/vendor/jqueryui/ui/minified/jquery-ui.min.js
+            - bundles/sonataadmin/vendor/jqueryui/ui/minified/i18n/jquery-ui-i18n.min.js
+            - theme/bootstrap/js/bootstrap.min.js
+            - bundles/sonatacore/vendor/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js
+            - bundles/sonataadmin/vendor/jquery-form/jquery.form.js
+            - bundles/sonataadmin/jquery/jquery.confirmExit.js
+            - bundles/sonataadmin/vendor/x-editable/dist/bootstrap3-editable/js/bootstrap-editable.min.js
+            - bundles/sonatacore/vendor/select2/select2.min.js
+            - bundles/sonataadmin/vendor/admin-lte/dist/js/app.min.js
+            - bundles/sonataadmin/vendor/iCheck/icheck.min.js
+            - bundles/sonataadmin/vendor/slimScroll/jquery.slimscroll.min.js
+            - bundles/sonataadmin/vendor/waypoints/lib/jquery.waypoints.min.js
+            - bundles/sonataadmin/vendor/waypoints/lib/shortcuts/sticky.min.js
+            - bundles/sonataadmin/Admin.js
+            - bundles/sonataadmin/treeview.js
+            - bundles/ivoryckeditor/ckeditor.js
+            - bundles/sonataformatter/vendor/markitup-markitup/markitup/jquery.markitup.js
+            - bundles/sonataformatter/markitup/sets/markdown/set.js
+            - bundles/sonataformatter/markitup/sets/html/set.js
+            - bundles/sonataformatter/markitup/sets/textile/set.js
+            - bundles/pixsortablebehavior/js/init.js
+            - theme/dist/js/app.min.js
+            - bundles/sonatacore/vendor/moment/min/moment-with-locales.min.js
+            - https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js
+            - https://oss.maxcdn.com/respond/1.4.2/respond.min.js
+            - assets/plugins/cropper/cropper.js
+            - bundles/prestaimage/js/cropper.js
+            - bundles/fosjsrouting/js/router.js
+
+### SONATA BLOCK
+sonata_block:
+    default_contexts: ['cms']
+    blocks:
+        sonata.admin.block.admin_list:
+            contexts: ['admin']
+        sonata.user.block.menu:
+        sonata.user.block.account:
+        sonata.block.service.text:
+
+sonata_user:
+    security_acl: false
+    manager_type: 'orm'
+    class:
+        user: 'MatutinoFilms\UserBundle\Entity\User'
+        group: 'MatutinoFilms\UserBundle\Entity\Group'
+    admin:
+        user:
+            class: 'MatutinoFilms\AdminBundle\Admin\User\UserAdmin'
+            controller: 'AdminBundle:User\UserAdmin'
+            translation: 'SonataUserBundle'
+
+        group:
+            class: 'MatutinoFilms\AdminBundle\Admin\User\GroupAdmin'
+            controller: 'AdminBundle:User\GroupAdmin'
+            translation: 'SonataUserBundle'
+    impersonating:
+        route: site_index
+
+sonata_formatter:
+    default_formatter: 'richhtml'
+    formatters:
+        markdown:
+            service: 'sonata.formatter.text.markdown'
+            extensions:
+                - 'sonata.formatter.twig.control_flow'
+                - 'sonata.formatter.twig.gist'
+        text:
+            service: 'sonata.formatter.text.text'
+            extensions:
+                - 'sonata.formatter.twig.control_flow'
+                - 'sonata.formatter.twig.gist'
+        rawhtml:
+            service: 'sonata.formatter.text.raw'
+            extensions:
+                - 'sonata.formatter.twig.control_flow'
+                - 'sonata.formatter.twig.gist'
+        richhtml:
+            service: 'sonata.formatter.text.raw'
+            extensions:
+                - 'sonata.formatter.twig.control_flow'
+                - 'sonata.formatter.twig.gist'
+        twig:
+            service: 'sonata.formatter.text.twigengine'
+            extensions: []
+
+sonata_doctrine_orm_admin:
+    templates:
+        types:
+            list:
+                project_poster: AdminBundle:Project:list_poster.html.twig
+                project_feature: AdminBundle:Project:list_feature.html.twig
+                project_active: AdminBundle:Project:list_feature.html.twig
+                project_enabled: AdminBundle:Project:list_feature.html.twig
+                project_private: AdminBundle:Project:list_private.html.twig

@@ -1,0 +1,36 @@
+{% extends 'views/layout.html.twig' %}
+
+{% set page_class = 'home-page' %}
+{% set section_company_enabled = true %}
+
+{% block body %}
+
+    <div class="project-list">
+        <div class="container">
+            <div class="row">
+                <div class="col section-heading">
+                    <h1>Featured Projects</h1></div>
+            </div>
+        </div>
+    {% for project in projects %}
+        {% include 'views/project/partial/project.html.twig' with {'project': project} %}
+    {% endfor %}
+    </div>
+{#
+    <div id="c-modal">
+        <div class="modal fade dark-background" role="dialog" tabindex="-1" id="modal-project-poster">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 id="modal-title">Project Title</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <img id="modal-image" class="modal-image img-fluid" src="" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+#}
+{% endblock body %}

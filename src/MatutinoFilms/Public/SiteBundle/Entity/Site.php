@@ -1,0 +1,538 @@
+<?php
+/*
+ * This file is part of the EightCap Web Services Package.
+ * (c) EightCap Pty Ltd. <customerservice@eightcap.com>
+ *
+ * Created (2017) by EightCap Pty Ltd.
+ * @author Jon Upton <jon.upton@eightcap.com>
+ */
+namespace MatutinoFilms\SiteBundle\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Mapping\Annotation as Gedmo;
+
+/**
+ * @ORM\Entity(
+ *     repositoryClass="MatutinoFilms\SiteBundle\Repository\SiteRepository"
+ * )
+ * @ORM\Table(
+ *     name="`site`"
+ * )
+ */
+class Site
+{
+    /**
+     * @ORM\Id
+     * @ORM\Column(type="integer")
+     * @ORM\GeneratedValue(strategy="AUTO")
+     */
+    protected $id;
+
+    /**
+     * @ORM\Column(name="`title`", type="string", length=150)
+     */
+    protected $title;
+
+    /**
+     * @Gedmo\Slug(
+     *     fields={"title"},
+     *     updatable=true
+     * )
+     * @ORM\Column(
+     *     name="`slug`",
+     *     type="string",
+     *     length=128
+     * )
+     */
+    protected $slug;
+
+    /**
+     * @ORM\Column(name="`welcome`", type="text", length=250, nullable=true)
+     */
+    protected $welcome;
+
+    /**
+     * @ORM\Column(name="`about`", type="text", nullable=true)
+     */
+    protected $about;
+
+    /**
+     * @ORM\Column(name="`address`", type="string", length=250, nullable=true)
+     */
+    protected $address;
+
+    /**
+     * @ORM\Column(name="`telephone`", type="string", length=25, nullable=true)
+     */
+    protected $telephone;
+
+    /**
+     * @ORM\Column(name="`mobile`", type="string", length=25, nullable=true)
+     */
+    protected $mobile;
+
+    /**
+     * @ORM\Column(name="`email`", type="string", length=150, nullable=true)
+     */
+    protected $email;
+
+    /**
+     * @ORM\Column(name="`imdb`", type="string", length=150, nullable=true)
+     */
+    protected $imdb;
+
+    /**
+     * @ORM\Column(name="`imdb_type`", type="string", length=150, nullable=true)
+     */
+    protected $imdbType;
+
+    /**
+     * @ORM\Column(name="`twitter`", type="string", length=150, nullable=true)
+     */
+    protected $twitter;
+
+    /**
+     * @ORM\Column(name="`facebook`", type="string", length=150, nullable=true)
+     */
+    protected $facebook;
+
+    /**
+     * @ORM\Column(name="`appear_in`", type="string", length=150, nullable=true)
+     */
+    protected $appearIn;
+
+    /**
+     * @ORM\Column(name="`maintenance_mode`", type="boolean", options={"default": false}, nullable=true)
+     */
+    protected $maintenanceMode = false;
+
+    /**
+     * @ORM\Column(name="`imdb_enabled`", type="boolean", options={"default": false}, nullable=true)
+     */
+    protected $imdbEnabled = true;
+
+    /**
+     * @ORM\Column(name="`twitter_enabled`", type="boolean", options={"default": false}, nullable=true)
+     */
+    protected $twitterEnabled = true;
+
+    /**
+     * @ORM\Column(name="`facebook_enabled`", type="boolean", options={"default": false}, nullable=true)
+     */
+    protected $facebookEnabled = true;
+
+    /**
+     * @ORM\Column(name="`email_enabled`", type="boolean", options={"default": false}, nullable=true)
+     */
+    protected $emailEnabled = true;
+
+    /**
+     * @ORM\Column(name="`telephone_enabled`", type="boolean", options={"default": false}, nullable=true)
+     */
+    protected $telephoneEnabled = true;
+
+    /**
+     * @ORM\Column(name="`appear_in_enabled`", type="boolean", options={"default": false}, nullable=true)
+     */
+    protected $appearInEnabled = true;
+
+    /**
+     * @ORM\Column(name="`mobile_enabled`", type="boolean")
+     */
+    protected $mobileEnabled = false;
+
+    /**
+     * @ORM\Column(name="login_enabled", type="boolean", options={"default": false}, nullable=true)
+     */
+    protected $loginEnabled = true;
+
+    /**
+     * @ORM\Column(name="document_enabled", type="boolean", options={"default": false}, nullable=true)
+     */
+    protected $documentEnabled = true;
+
+    /**
+     * @return string
+     */
+    public function __toString()
+    {
+        return (string) $this->slug;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getTitle()
+    {
+        return $this->title;
+    }
+
+    /**
+     * @param mixed $title
+     */
+    public function setTitle($title)
+    {
+        $this->title = $title;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getAbout()
+    {
+        return $this->about;
+    }
+
+    /**
+     * @param mixed $about
+     */
+    public function setAbout($about)
+    {
+        $this->about = $about;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getAddress()
+    {
+        return $this->address;
+    }
+
+    /**
+     * @param mixed $address
+     */
+    public function setAddress($address)
+    {
+        $this->address = $address;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getTelephone()
+    {
+        return $this->telephone;
+    }
+
+    /**
+     * @param mixed $telephone
+     */
+    public function setTelephone($telephone)
+    {
+        $this->telephone = $telephone;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getMobile()
+    {
+        return $this->mobile;
+    }
+
+    /**
+     * @param mixed $mobile
+     */
+    public function setMobile($mobile)
+    {
+        $this->mobile = $mobile;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getEmail()
+    {
+        return $this->email;
+    }
+
+    /**
+     * @param mixed $email
+     */
+    public function setEmail($email)
+    {
+        $this->email = $email;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getTwitter()
+    {
+        return $this->twitter;
+    }
+
+    /**
+     * @param mixed $twitter
+     */
+    public function setTwitter($twitter)
+    {
+        $this->twitter = $twitter;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getFacebook()
+    {
+        return $this->facebook;
+    }
+
+    /**
+     * @param mixed $facebook
+     */
+    public function setFacebook($facebook)
+    {
+        $this->facebook = $facebook;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getMaintenanceMode()
+    {
+        return $this->maintenanceMode;
+    }
+
+    /**
+     * @param mixed $maintenanceMode
+     */
+    public function setMaintenanceMode($maintenanceMode)
+    {
+        $this->maintenanceMode = $maintenanceMode;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getTwitterEnabled()
+    {
+        return $this->twitterEnabled;
+    }
+
+    /**
+     * @param mixed $twitterEnabled
+     */
+    public function setTwitterEnabled($twitterEnabled)
+    {
+        $this->twitterEnabled = $twitterEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getFacebookEnabled()
+    {
+        return $this->facebookEnabled;
+    }
+
+    /**
+     * @param mixed $facebookEnabled
+     */
+    public function setFacebookEnabled($facebookEnabled)
+    {
+        $this->facebookEnabled = $facebookEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getEmailEnabled()
+    {
+        return $this->emailEnabled;
+    }
+
+    /**
+     * @param mixed $emailEnabled
+     */
+    public function setEmailEnabled($emailEnabled)
+    {
+        $this->emailEnabled = $emailEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getTelephoneEnabled()
+    {
+        return $this->telephoneEnabled;
+    }
+
+    /**
+     * @param mixed $telephoneEnabled
+     */
+    public function setTelephoneEnabled($telephoneEnabled)
+    {
+        $this->telephoneEnabled = $telephoneEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getMobileEnabled()
+    {
+        return $this->mobileEnabled;
+    }
+
+    /**
+     * @param mixed $mobileEnabled
+     */
+    public function setMobileEnabled($mobileEnabled)
+    {
+        $this->mobileEnabled = $mobileEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getWelcome()
+    {
+        return $this->welcome;
+    }
+
+    /**
+     * @param mixed $welcome
+     */
+    public function setWelcome($welcome)
+    {
+        $this->welcome = $welcome;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getImdb()
+    {
+        return $this->imdb;
+    }
+
+    /**
+     * @param mixed $imdb
+     */
+    public function setImdb($imdb)
+    {
+        $this->imdb = $imdb;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getImdbEnabled()
+    {
+        return $this->imdbEnabled;
+    }
+
+    /**
+     * @param mixed $imdbEnabled
+     */
+    public function setImdbEnabled($imdbEnabled)
+    {
+        $this->imdbEnabled = $imdbEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getSlug()
+    {
+        return $this->slug;
+    }
+
+    /**
+     * @param mixed $slug
+     */
+    public function setSlug($slug)
+    {
+        $this->slug = $slug;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getAppearIn()
+    {
+        return $this->appearIn;
+    }
+
+    /**
+     * @param mixed $appearIn
+     */
+    public function setAppearIn($appearIn)
+    {
+        $this->appearIn = $appearIn;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getAppearInEnabled()
+    {
+        return $this->appearInEnabled;
+    }
+
+    /**
+     * @param mixed $appearInEnabled
+     */
+    public function setAppearInEnabled($appearInEnabled)
+    {
+        $this->appearInEnabled = $appearInEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getImdbType()
+    {
+        return $this->imdbType;
+    }
+
+    /**
+     * @param mixed $imdbType
+     */
+    public function setImdbType($imdbType)
+    {
+        $this->imdbType = $imdbType;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getLoginEnabled()
+    {
+        return $this->loginEnabled;
+    }
+
+    /**
+     * @param mixed $loginEnabled
+     */
+    public function setLoginEnabled($loginEnabled)
+    {
+        $this->loginEnabled = $loginEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getDocumentEnabled()
+    {
+        return $this->documentEnabled;
+    }
+
+    /**
+     * @param mixed $documentEnabled
+     */
+    public function setDocumentEnabled($documentEnabled)
+    {
+        $this->documentEnabled = $documentEnabled;
+    }
+
+}

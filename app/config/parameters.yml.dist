@@ -1,0 +1,23 @@
+parameters:
+    framework.trusted_hosts:
+        - '127.0.0.1'
+        - 'matutino.jonupton.net'
+        - 'matutinofilms.com'
+    default.locale: en
+    active_theme: matutinofilms
+    database.default_connection: matutino_films
+    database.matutino_films.host: rds-ews-dev.cnmj82dw3dge.ap-southeast-1.rds.amazonaws.com
+    database.matutino_films.port: 3306
+    database.matutino_films.name: jonupton
+    database.matutino_films.user: jonupton
+    database.matutino_films.password: '!!C0v3nt4y$$'
+    mailer.transport: smtp
+    mailer.host: 127.0.0.1
+    mailer.user: null
+    mailer.password: null
+    secret.symfony: 8b2574f76b48f8393ecf2facb1057a83265b095b
+    secret.session: 4A5B13A835604EC69EE6616919CA0194
+    secret.database: 5338D3A6A92C44988669CEDF80851223
+    email.from.address: notifications@matutinofilms.com
+    email.from.name: 'Matutino Films'
+    google.analytics.code: UA-108104141-1

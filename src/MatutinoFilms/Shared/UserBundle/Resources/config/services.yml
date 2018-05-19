@@ -1,0 +1,8 @@
+services:
+    mf.user.twig.extension.video:
+        class: 'MatutinoFilms\UserBundle\Twig\VideoExtension'
+        arguments:
+            - '@kayue_essence'
+        public: false
+        tags:
+            - { name: 'twig.extension' }

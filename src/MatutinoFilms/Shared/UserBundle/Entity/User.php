@@ -1,0 +1,1447 @@
+<?php
+/*
+ * This file is part of the EightCap Web Services Package.
+ * (c) EightCap Pty Ltd. <customerservice@eightcap.com>
+ *
+ * Created (2017) by EightCap Pty Ltd.
+ * @author Jon Upton <jon.upton@eightcap.com>
+ */
+namespace MatutinoFilms\UserBundle\Entity;
+
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Criteria;
+use Gedmo\Mapping\Annotation as Gedmo;
+use Doctrine\ORM\Mapping as ORM;
+use MatutinoFilms\DocumentBundle\Entity\Document;
+use MatutinoFilms\ProjectBundle\Entity\Project;
+use Sonata\UserBundle\Entity\BaseUser;
+use Sonata\UserBundle\Model\UserInterface;
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\HttpFoundation\File\File;
+use Vich\UploaderBundle\Mapping\Annotation as Vich;
+
+/**
+ * @ORM\Entity()
+ * @ORM\Table(
+ *     name="`fos_user_user`"
+ * )
+ * @Vich\Uploadable
+ */
+class User extends BaseUser
+{
+    /**
+     * @ORM\Id
+     * @ORM\Column(
+     *     type="integer"
+     * )
+     * @ORM\GeneratedValue(
+     *     strategy="AUTO"
+     * )
+     */
+    protected $id;
+
+    /**
+     * @ORM\Column(
+     *     name="two_step_code",
+     *     type="string",
+     *     length=255,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $twoStepVerificationCode;
+
+    /**
+     * @ORM\Column(
+     *     name="date_of_birth",
+     *     type="datetime",
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $dateOfBirth;
+
+    /**
+     * @ORM\Column(
+     *     name="avatar",
+     *     type="string",
+     *     length=250,
+     *     options={"default": "tba.jpg"}
+     * )
+     */
+    protected $avatar;
+
+    /**
+     * @Assert\File(mimeTypes={
+     *     "image/jpeg",
+     *     "image/png",
+     * })
+     * @Vich\UploadableField(
+     *     mapping="user_avatar",
+     *     fileNameProperty="avatar"
+     * )
+     */
+    protected $avatarObject;
+
+    /**
+     * @ORM\Column(
+     *     name="firstname",
+     *     type="string",
+     *     length=64,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $firstname;
+
+    /**
+     * @ORM\Column(
+     *     name="lastname",
+     *     type="string",
+     *     length=64,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $lastname;
+
+
+    /**
+     * @ORM\Column(
+     *     name="gender",
+     *     type="string",
+     *     length=1,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $gender = UserInterface::GENDER_UNKNOWN; // set the default to unknown
+
+    /**
+     * @ORM\Column(
+     *     name="locale",
+     *     type="string",
+     *     length=8,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $locale;
+
+    /**
+     * @ORM\Column(
+     *     name="timezone",
+     *     type="string",
+     *     length=64,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $timezone;
+
+    /**
+     * @ORM\Column(
+     *     name="phone",
+     *     type="string",
+     *     length=64,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $phone;
+
+    /**
+     * @ORM\Column(
+     *     name="token",
+     *     type="string",
+     *     length=255,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $token;
+
+
+    /**
+     * @ORM\Column(
+     *     name="email_enabled",
+     *     type="boolean",
+     *     options={"default": false}
+     * )
+     */
+    protected $emailEnabled = false;
+
+    /**
+     * @ORM\Column(
+     *     name="website",
+     *     type="string",
+     *     length=64,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $website;
+
+    /**
+     * @ORM\Column(
+     *     name="website_enabled",
+     *     type="boolean",
+     *     options={"default": false}
+     * )
+     */
+    protected $websiteEnabled;
+
+    /**
+     * @ORM\Column(
+     *     name="short_biography",
+     *     type="string",
+     *     length=512,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $shortBiography;
+
+    /**
+     * @ORM\Column(
+     *     name="biography",
+     *     type="text",
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $biography;
+
+    /**
+     * @ORM\Column(
+     *     name="phone_enabled",
+     *     type="boolean",
+     *     options={"default": false}
+     * )
+     */
+    protected $phoneEnabled;
+
+    /**
+     * @ORM\Column(
+     *     name="facebook",
+     *     type="string",
+     *     length=255,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $facebook;
+
+    /**
+     * @ORM\Column(
+     *     name="facebook_enabled",
+     *     type="boolean",
+     *     options={"default": false}
+     * )
+     */
+    protected $facebookEnabled;
+
+    /**
+     * @ORM\Column(
+     *     name="twitter",
+     *     type="string",
+     *     length=255,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $twitter;
+
+    /**
+     * @ORM\Column(
+     *     name="twitter_enabled",
+     *     type="boolean",
+     *     options={"default": false}
+     * )
+     */
+    protected $twitterEnabled;
+
+    /**
+     * @ORM\Column(
+     *     name="instagram",
+     *     type="string",
+     *     length=255,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $instagram;
+
+    /**
+     * @ORM\Column(
+     *     name="instagram_enabled",
+     *     type="boolean",
+     *     options={"default": false}
+     * )
+     */
+    protected $instagramEnabled;
+
+    /**
+     * @ORM\Column(
+     *     name="vimeo",
+     *     type="string",
+     *     length=100,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $vimeo;
+
+    /**
+     * @ORM\Column(
+     *     name="vimeo_enabled",
+     *     type="boolean",
+     *     options={"default": false}
+     * )
+     */
+    protected $vimeoEnabled;
+
+    /**
+     * @ORM\Column(
+     *     name="youtube",
+     *     type="string",
+     *     length=100,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $youtube;
+
+    /**
+     * @ORM\Column(
+     *     name="youtube_enabled",
+     *     type="boolean",
+     *     options={"default": false}
+     * )
+     */
+    protected $youtubeEnabled;
+
+    /**
+     * @ORM\Column(
+     *     name="linked_in",
+     *     type="string",
+     *     length=100,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $linkedIn;
+
+    /**
+     * @ORM\Column(
+     *     name="linked_in_enabled",
+     *     type="boolean",
+     *     options={"default": false}
+     * )
+     */
+    protected $linkedInEnabled;
+
+    /**
+     * @ORM\Column(
+     *     name="imdb",
+     *     type="string",
+     *     length=100,
+     *     nullable=true,
+     *     options={"default": null}
+     * )
+     */
+    protected $imdb;
+
+    /**
+     * @ORM\Column(
+     *     name="imdb_enabled",
+     *     type="boolean",
+     *     options={"default": false}
+     * )
+     */
+    protected $imdbEnabled;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\DocumentBundle\Entity\Document",
+     *     mappedBy="users",
+     *     fetch="EXTRA_LAZY"
+     * )
+     */
+    protected $documents;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
+     *     mappedBy="directors",
+     *     fetch="EXTRA_LAZY"
+     * )
+     */
+    protected $directorProjects;
+
+
+    /**
+     * ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
+     *     mappedBy="actors",
+     *     fetch="EXTRA_LAZY"
+     * )
+     */
+    protected $actorProjects;
+
+    /**
+     * ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
+     *     mappedBy="writers",
+     *     fetch="EXTRA_LAZY"
+     * )
+     */
+    protected $writerProjects;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
+     *     mappedBy="producers",
+     *     fetch="EXTRA_LAZY"
+     * )
+     */
+    protected $producerProjects;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
+     *     mappedBy="collaborators",
+     *     fetch="EXTRA_LAZY"
+     * )
+     */
+    protected $collaboratorProjects;
+
+    /**
+     * @ORM\OneToMany(
+     *     targetEntity="MatutinoFilms\UserBundle\Entity\Video",
+     *     mappedBy="user",
+     *     cascade={"persist", "remove"},
+     *     orphanRemoval=true
+     * )
+     */
+    protected $videos;
+
+    /**
+     * @ORM\Column(
+     *     name="created",
+     *     type="datetime"
+     * )
+     * @Gedmo\Timestampable(
+     *     on="create"
+     * )
+     */
+    protected $createdAt;
+
+    /**
+     * @ORM\Column(
+     *     name="updated",
+     *     type="datetime"
+     * )
+     * @Gedmo\Timestampable(
+     *     on="update"
+     * )
+     */
+    protected $updatedAt;
+
+
+    /**
+     * @return string
+     */
+    public function __toString()
+    {
+        return (string) $this->username;
+    }
+
+    /**
+     * User constructor.
+     */
+    public function __construct()
+    {
+        $this->directorProjects = new ArrayCollection();
+        $this->actorProjects = new ArrayCollection();
+        $this->writerProjects = new ArrayCollection();
+        $this->producerProjects = new ArrayCollection();
+        $this->collaboratorProjects = new ArrayCollection();
+        $this->documents = new ArrayCollection();
+        $this->videos = new ArrayCollection();
+
+        parent::__construct();
+    }
+
+    /**
+     * Get id
+     *
+     * @return int $id
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+
+    /**
+     * @return mixed
+     */
+    public function getImdb()
+    {
+        return $this->imdb;
+    }
+
+    /**
+     * @param mixed $imdb
+     * @return $this
+     */
+    public function setImdb($imdb)
+    {
+        $this->imdb = $imdb;
+
+        return $this;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getVideos($enabled = true)
+    {
+        if (true === $enabled) {
+            $criteria = Criteria::create()->where(Criteria::expr()->eq("enabled", $enabled));
+            return $this->videos->matching($criteria);
+        }
+
+        return $this->videos;
+    }
+
+    /**
+     * @param mixed $videos
+     * @return $this
+     */
+    public function setVideos($videos)
+    {
+        if (0 < count($videos)) {
+            foreach ($videos as $video) {
+                $this->videos->add($video);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Video $video
+     * @return $this
+     */
+    public function addVideo(Video $video)
+    {
+        $video->setUser($this);
+
+        if (false === $this->videos->contains($video)) {
+            $this->videos->add($video);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Video $video
+     * @return $this
+     */
+    public function removeVideo(Video $video)
+    {
+        if (true === $this->videos->contains($video)) {
+            $this->videos->remove($video);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getDocuments()
+    {
+        return $this->documents;
+    }
+
+    /**
+     * @param mixed $documents
+     * @return $this
+     */
+    public function setDocuments($documents)
+    {
+        if (0 < count($documents)) {
+            foreach ($documents as $document) {
+                $this->documents->add($document);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Document $document
+     * @return $this
+     */
+    public function addDocument(Document $document)
+    {
+        //$document->addUser($this);
+
+        if (false === $this->documents->contains($document)) {
+            $this->documents->add($document);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Document $document
+     * @return $this
+     */
+    public function removeDocument(Document $document)
+    {
+        if (true === $this->documents->contains($document)) {
+            $this->documents->remove($document);
+        }
+
+        return $this;
+    }
+
+
+    /**
+     * @return mixed
+     */
+    public function getProjects()
+    {
+        $projects = new ArrayCollection();
+
+        if (false === is_null($this->producerProjects)) {
+            if ($this->producerProjects->count() > 0) {
+                foreach ($this->producerProjects as $project) {
+                    if (false === $projects->contains($project)) {
+                        $projects->add($project);
+                    }
+                }
+            }
+        }
+
+        if (false === is_null($this->directorProjects)) {
+            if ($this->directorProjects->count() > 0) {
+                foreach ($this->directorProjects as $project) {
+                    if (false === $projects->contains($project)) {
+                        $projects->add($project);
+                    }
+                }
+            }
+        }
+
+        if (false === is_null($this->writerProjects)) {
+            if ($this->writerProjects->count() > 0) {
+                foreach ($this->writerProjects as $project) {
+                    if (false === $projects->contains($project)) {
+                        $projects->add($project);
+                    }
+                }
+            }
+        }
+
+        if (false === is_null($this->actorProjects)) {
+            if ($this->actorProjects->count() > 0) {
+                foreach ($this->actorProjects as $project) {
+                    if (false === $projects->contains($project)) {
+                        $projects->add($project);
+                    }
+                }
+            }
+        }
+
+        if (false === is_null($this->collaboratorProjects)) {
+            if ($this->collaboratorProjects->count() > 0) {
+                foreach ($this->collaboratorProjects as $project) {
+                    if (false === $projects->contains($project)) {
+                        $projects->add($project);
+                    }
+                }
+            }
+        }
+
+        return $projects;
+    }
+
+    /**
+     * @param mixed $directorProjects
+     * @return $this
+     */
+    public function setDirectorProjects($directorProjects)
+    {
+        if (0 < count($directorProjects)) {
+            foreach ($directorProjects as $directorProject) {
+                $this->directorProjects->add($directorProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $directorProject
+     * @return $this
+     */
+    public function addDirectorProject(Project $directorProject)
+    {
+        if (null === $this->directorProjects) {
+            $this->directorProjects[] = $directorProject;
+        } else {
+            if (false === $this->directorProjects->contains($directorProject)) {
+                $this->directorProjects->add($directorProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $directorProject
+     */
+    public function removeDirectorProject(Project $directorProject)
+    {
+        if (true === $this->directorProjects->contains($directorProject)) {
+            $this->directorProjects->remove($directorProject);
+        }
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getDirectorProjects()
+    {
+        return $this->directorProjects;
+    }
+
+
+    /**
+     * @return mixed
+     */
+    public function getActorProjects()
+    {
+        return $this->actorProjects;
+    }
+
+    /**
+     * @param mixed $actorProjects
+     * @return $this
+     */
+    public function setActorProjects($actorProjects)
+    {
+        if (0 < count($actorProjects)) {
+            foreach ($actorProjects as $actorProject) {
+                $this->actorProjects->add($actorProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $actorProject
+     * @return $this
+     */
+    public function addActorProject(Project $actorProject)
+    {
+        if (null === $this->actorProjects) {
+            $this->actorProjects[] = $actorProject;
+        } else {
+            if (false === $this->actorProjects->contains($actorProject)) {
+                $this->actorProjects->add($actorProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $actorProject
+     */
+    public function removeActorProject(Project $actorProject)
+    {
+        if (true === $this->actorProjects->contains($actorProject)) {
+            $this->actorProjects->remove($actorProject);
+        }
+    }
+
+
+    /**
+     * @return mixed
+     */
+    public function getWriterProjects()
+    {
+        return $this->writerProjects;
+    }
+
+    /**
+     * @param mixed $writerProjects
+     * @return $this
+     */
+    public function setWriterProjects($writerProjects)
+    {
+        if (0 < count($writerProjects)) {
+            foreach ($writerProjects as $writerProject) {
+                $this->writerProjects->add($writerProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $writerProject
+     * @return $this
+     */
+    public function addWriterProject(Project $writerProject)
+    {
+        if (null === $this->writerProjects) {
+            $this->writerProjects[] = $writerProject;
+        } else {
+            if (false === $this->writerProjects->contains($writerProject)) {
+                $this->writerProjects->add($writerProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $writerProject
+     */
+    public function removeWriterProject(Project $writerProject)
+    {
+        if (true === $this->writerProjects->contains($writerProject)) {
+            $this->writerProjects->remove($writerProject);
+        }
+    }
+
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getProducerProjects()
+    {
+        return $this->producerProjects;
+    }
+
+    /**
+     * @param mixed $producerProjects
+     * @return $this
+     */
+    public function setProducerProjects($producerProjects)
+    {
+        if (0 < count($producerProjects)) {
+            foreach ($producerProjects as $producerProject) {
+                $this->producerProjects->add($producerProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $producerProject
+     * @return $this
+     */
+    public function addProducerProject(Project $producerProject)
+    {
+        if (null === $this->producerProjects) {
+            $this->producerProjects[] = $producerProject;
+        } else {
+            if (false === $this->producerProjects->contains($producerProject)) {
+                $this->producerProjects->add($producerProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $producerProject
+     */
+    public function removeProducerProject(Project $producerProject)
+    {
+        if (true === $this->producerProjects->contains($producerProject)) {
+            $this->producerProjects->remove($producerProject);
+        }
+    }
+
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getCollaboratorProjects()
+    {
+        return $this->collaboratorProjects;
+    }
+
+    /**
+     * @param mixed $collaboratorProjects
+     * @return $this
+     */
+    public function setCollaboratorProjects($collaboratorProjects)
+    {
+        if (0 < count($collaboratorProjects)) {
+            foreach ($collaboratorProjects as $collaboratorProject) {
+                $this->collaboratorProjects->add($collaboratorProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $collaboratorProject
+     * @return $this
+     */
+    public function addCollaboratorProject(Project $collaboratorProject)
+    {
+        if (null === $this->collaboratorProjects) {
+            $this->collaboratorProjects[] = $collaboratorProject;
+        } else {
+            if (false === $this->collaboratorProjects->contains($collaboratorProject)) {
+                $this->collaboratorProjects->add($collaboratorProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $collaboratorProject
+     */
+    public function removeCollaboratorProject(Project $collaboratorProject)
+    {
+        if (true === $this->collaboratorProjects->contains($collaboratorProject)) {
+            $this->collaboratorProjects->remove($collaboratorProject);
+        }
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getCreated()
+    {
+        return $this->created;
+    }
+
+    /**
+     * @param mixed $created
+     */
+    public function setCreated($created)
+    {
+        $this->created = $created;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getUpdated()
+    {
+        return $this->updated;
+    }
+
+    /**
+     * @param mixed $updated
+     */
+    public function setUpdated($updated)
+    {
+        $this->updated = $updated;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getEmailEnabled()
+    {
+        return $this->emailEnabled;
+    }
+
+    /**
+     * @param mixed $emailEnabled
+     */
+    public function setEmailEnabled($emailEnabled)
+    {
+        $this->emailEnabled = $emailEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getWebsite()
+    {
+        return $this->website;
+    }
+
+    /**
+     * @param mixed $website
+     */
+    public function setWebsite($website)
+    {
+        $this->website = $website;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getWebsiteEnabled()
+    {
+        return $this->websiteEnabled;
+    }
+
+    /**
+     * @param mixed $websiteEnabled
+     */
+    public function setWebsiteEnabled($websiteEnabled)
+    {
+        $this->websiteEnabled = $websiteEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getShortBiography()
+    {
+        return $this->shortBiography;
+    }
+
+    /**
+     * @param mixed $shortBiography
+     */
+    public function setShortBiography($shortBiography)
+    {
+        $this->shortBiography = $shortBiography;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getBiography()
+    {
+        return $this->biography;
+    }
+
+    /**
+     * @param mixed $biography
+     */
+    public function setBiography($biography)
+    {
+        $this->biography = $biography;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getPhone()
+    {
+        return $this->phone;
+    }
+
+    /**
+     * @param mixed $phone
+     */
+    public function setPhone($phone)
+    {
+        $this->phone = $phone;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getPhoneEnabled()
+    {
+        return $this->phoneEnabled;
+    }
+
+    /**
+     * @param mixed $phoneEnabled
+     */
+    public function setPhoneEnabled($phoneEnabled)
+    {
+        $this->phoneEnabled = $phoneEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getFacebook()
+    {
+        return $this->facebook;
+    }
+
+    /**
+     * @param mixed $facebook
+     */
+    public function setFacebook($facebook)
+    {
+        $this->facebook = $facebook;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getFacebookEnabled()
+    {
+        return $this->facebookEnabled;
+    }
+
+    /**
+     * @param mixed $facebookEnabled
+     */
+    public function setFacebookEnabled($facebookEnabled)
+    {
+        $this->facebookEnabled = $facebookEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getTwitter()
+    {
+        return $this->twitter;
+    }
+
+    /**
+     * @param mixed $twitter
+     */
+    public function setTwitter($twitter)
+    {
+        $this->twitter = $twitter;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getTwitterEnabled()
+    {
+        return $this->twitterEnabled;
+    }
+
+    /**
+     * @param mixed $twitterEnabled
+     */
+    public function setTwitterEnabled($twitterEnabled)
+    {
+        $this->twitterEnabled = $twitterEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getInstagram()
+    {
+        return $this->instagram;
+    }
+
+    /**
+     * @param mixed $instagram
+     */
+    public function setInstagram($instagram)
+    {
+        $this->instagram = $instagram;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getInstagramEnabled()
+    {
+        return $this->instagramEnabled;
+    }
+
+    /**
+     * @param mixed $instagramEnabled
+     */
+    public function setInstagramEnabled($instagramEnabled)
+    {
+        $this->instagramEnabled = $instagramEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getVimeo()
+    {
+        return $this->vimeo;
+    }
+
+    /**
+     * @param mixed $vimeo
+     */
+    public function setVimeo($vimeo)
+    {
+        $this->vimeo = $vimeo;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getVimeoEnabled()
+    {
+        return $this->vimeoEnabled;
+    }
+
+    /**
+     * @param mixed $vimeoEnabled
+     */
+    public function setVimeoEnabled($vimeoEnabled)
+    {
+        $this->vimeoEnabled = $vimeoEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getYoutube()
+    {
+        return $this->youtube;
+    }
+
+    /**
+     * @param mixed $youtube
+     */
+    public function setYoutube($youtube)
+    {
+        $this->youtube = $youtube;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getYoutubeEnabled()
+    {
+        return $this->youtubeEnabled;
+    }
+
+    /**
+     * @param mixed $youtubeEnabled
+     */
+    public function setYoutubeEnabled($youtubeEnabled)
+    {
+        $this->youtubeEnabled = $youtubeEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getLinkedIn()
+    {
+        return $this->linkedIn;
+    }
+
+    /**
+     * @param mixed $linkedIn
+     */
+    public function setLinkedIn($linkedIn)
+    {
+        $this->linkedIn = $linkedIn;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getLinkedInEnabled()
+    {
+        return $this->linkedInEnabled;
+    }
+
+    /**
+     * @param mixed $linkedInEnabled
+     */
+    public function setLinkedInEnabled($linkedInEnabled)
+    {
+        $this->linkedInEnabled = $linkedInEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getImdbEnabled()
+    {
+        return $this->imdbEnabled;
+    }
+
+    /**
+     * @param mixed $imdbEnabled
+     */
+    public function setImdbEnabled($imdbEnabled)
+    {
+        $this->imdbEnabled = $imdbEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getTwoStepVerificationCode()
+    {
+        return $this->twoStepVerificationCode;
+    }
+
+    /**
+     * @param mixed $twoStepVerificationCode
+     */
+    public function setTwoStepVerificationCode($twoStepVerificationCode)
+    {
+        $this->twoStepVerificationCode = $twoStepVerificationCode;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getDateOfBirth()
+    {
+        return $this->dateOfBirth;
+    }
+
+    /**
+     * @param mixed $dateOfBirth
+     */
+    public function setDateOfBirth($dateOfBirth)
+    {
+        $this->dateOfBirth = $dateOfBirth;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getFirstname()
+    {
+        return $this->firstname;
+    }
+
+    /**
+     * @param mixed $firstname
+     */
+    public function setFirstname($firstname)
+    {
+        $this->firstname = $firstname;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getLastname()
+    {
+        return $this->lastname;
+    }
+
+    /**
+     * @param mixed $lastname
+     */
+    public function setLastname($lastname)
+    {
+        $this->lastname = $lastname;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getGender()
+    {
+        return $this->gender;
+    }
+
+    /**
+     * @param mixed $gender
+     */
+    public function setGender($gender)
+    {
+        $this->gender = $gender;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getLocale()
+    {
+        return $this->locale;
+    }
+
+    /**
+     * @param mixed $locale
+     */
+    public function setLocale($locale)
+    {
+        $this->locale = $locale;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getTimezone()
+    {
+        return $this->timezone;
+    }
+
+    /**
+     * @param mixed $timezone
+     */
+    public function setTimezone($timezone)
+    {
+        $this->timezone = $timezone;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getToken()
+    {
+        return $this->token;
+    }
+
+    /**
+     * @param mixed $token
+     */
+    public function setToken($token)
+    {
+        $this->token = $token;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getAvatar()
+    {
+        return $this->avatar;
+    }
+
+    /**
+     * @param mixed $avatar
+     */
+    public function setAvatar($avatar)
+    {
+        $this->avatar = $avatar;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getAvatarObject()
+    {
+        return $this->avatarObject;
+    }
+
+    /**
+     * @param mixed $avatarObject
+     */
+    public function setAvatarObject($avatarObject)
+    {
+        $this->avatarObject = $avatarObject;
+
+        if ($avatarObject) {
+            $this->updatedAt = new \DateTime('now');
+        }
+    }
+}

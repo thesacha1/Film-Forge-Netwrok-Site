@@ -1,0 +1,34 @@
+<?php
+/*
+ * This file is part of the EightCap Web Services Package.
+ * (c) EightCap Pty Ltd. <customerservice@eightcap.com>
+ *
+ * Created (2017) by EightCap Pty Ltd.
+ * @author Jon Upton <jon.upton@eightcap.com>
+ */
+namespace MatutinoFilms\SiteBundle\Repository;
+
+use Doctrine\ORM\EntityRepository;
+use Doctrine\ORM\Query;
+
+/**
+ * Class SiteRepository
+ * Namespace MatutinoFilms\SiteBundle\Repository
+ */
+class SiteRepository extends EntityRepository
+{
+    public function getSiteInfo()
+    {
+        // Create query builder
+        $queryBuilder = $this->createQueryBuilder('s');
+
+        // Create Query
+        $query = $queryBuilder->getQuery();
+
+        // Get object list
+        $data = $query->getSingleResult(Query::HYDRATE_ARRAY);
+
+        // Return data
+        return $data;
+    }
+}

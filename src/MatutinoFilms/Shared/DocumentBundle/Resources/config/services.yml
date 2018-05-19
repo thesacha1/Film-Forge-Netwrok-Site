@@ -1,0 +1,7 @@
+services:
+    mf_document.twig.document_extension:
+        class: 'MatutinoFilms\DocumentBundle\Twig\DocumentExtension'
+        public: false
+        tags:
+            - { name: 'twig.extension' }
+

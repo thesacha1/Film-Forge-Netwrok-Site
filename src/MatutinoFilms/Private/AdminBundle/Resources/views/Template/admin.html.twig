@@ -1,0 +1,13 @@
+{% extends 'AvanzuAdminThemeBundle:layout:default-layout.html.twig' %}
+
+{%  if app.user %}
+    {% set base = 'FrameAdminBundle:Template:base.html.twig' %}
+{% else %}
+    {% set base = 'SonataAdminBundle::standard_layout.html.twig' %}
+{% endif %}
+{% extends base %}
+
+{% block avanzu_logo_path %}{{ path('sonata_admin_dashboard') }}{% endblock %}
+
+{% block avanzu_logo_mini %}m<b>F</b>{% endblock %}
+{% block avanzu_logo_lg %} Matutino <b>Films</b>{% endblock %}

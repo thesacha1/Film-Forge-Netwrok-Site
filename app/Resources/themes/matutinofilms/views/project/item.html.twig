@@ -1,0 +1,185 @@
+{% extends 'views/layout.html.twig' %}
+{% set body_class = 'project-item' %}
+
+{% set section_navigation_enabled = true %}
+{% set section_head_enabled = true %}
+
+{% block body %}
+    <div class="project-list">
+        <div class="container project" id="{{ project.getSlug() }}">
+            <div class="row">
+                <div class="col title">
+                    <h1 class="heading">{{ project.getTitle() }}</h1>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="d-block video-container">
+                    {% if project.getVideoType() == 'vimeo' %}
+                        <div class="d-block my-auto video vimeo">
+                            <iframe class="img-fluid img-thumbnail" allowfullscreen="" frameborder="0" src="https://player.vimeo.com/video/{{ project.getCode() }}?autoplay=1&amp;portrait=0&amp;title=0&amp;byline=0"></iframe>
+                        </div>
+                    {% endif %}
+                    {% if project.getVideoType() == 'placeholder' %}
+                        <div class="placeholder">
+                            <img class="img-fluid img-thumbnail" src="{{ asset('img/projects/placeholder/' ~ project.getVideoPlaceholder()) }}">
+                        </div>
+                    {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-md-3">
+                    <div class="poster">
+                        <a href="#" class="image-modal" data-image="{{ asset('img/projects/poster/' ~ project.getPoster()) }}" data-title="{{ project.getTitle() }}" data-target="c-modal-media-poster" title="Click here to view the poster for {{ project.getTitle() }}">
+                            <img class="img-fluid img-thumbnail" src="{{ asset('img/projects/poster/' ~ project.getPoster()) }}" alt="Click to view fullsize poster for {{ project.getTitle() }}" />
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <div class="details">
+                        <ul class="list-unstyled">
+                            <li class="detail detail-audience">
+                                <span class="text-muted d-block d-sm-inline-block detail-label">Audience</span>
+                                <span class="float-sm-right detail-value">
+                                {% if project.getAudiences()|length > 0 %}
+                                    {% for audience in project.getAudiences() %}
+                                        <a href="{{ path('project_index', {'type': 'audience', 'slug': audience.getSlug()}) }}">{{ audience.getLabel() }}</a>
+                                    {% endfor %}
+                                {% else %}
+                                    TBA
+                                {% endif %}
+                                </span>
+                            </li>
+                            <li class="detail detail-rating">
+                                <span class="text-muted d-block d-sm-inline-block detail-label">Rating</span>
+                                <span class="float-sm-right detail-value">
+                                {% if project.getRating() is not null %}
+                                    <a href="{{ path('project_index', {'type': 'rating', 'slug': project.getRating().getSlug()}) }}">{{ project.getRating() }}</a>
+                                {% else %}
+                                    TBA
+                                {% endif %}
+                                </span>
+                            </li>
+                            <li class="detail detail-status">
+                                <span class="text-muted d-block d-sm-inline-block detail-label">Status</span>
+                                <span class="float-sm-right detail-value">
+                                {% if project.getStatus() is not null %}
+                                    <a href="{{ path('project_index', {'type': 'status', 'slug': project.getStatus().getSlug()}) }}">{{ project.getStatus() }}</a>
+                                {% else %}
+                                    TBA
+                                {% endif %}
+                                </span>
+                            </li>
+                            <li class="detail detail-format">
+                                <span class="text-muted d-block d-sm-inline-block detail-label">Format</span>
+                                <span class="float-sm-right detail-value">
+                                {% if project.getFormat() is not null %}
+                                    <a href="{{ path('project_index', {'type': 'format', 'slug': project.getFormat().getSlug()}) }}">{{ project.getFormat() }}</a>
+                                {% else %}
+                                    TBA
+                                {% endif %}
+                                </span>
+                            </li>
+                            <li class="detail detail-genre">
+                                <span class="text-muted d-block d-sm-inline-block detail-label">Genre</span>
+                                <span class="float-sm-right detail-value">
+                            {% if project.getGenres()|length > 0 %}
+                                {% for genre in project.getGenres() %}
+                                    <a href="{{ path('project_index', {'type': 'genre', 'slug': genre.getSlug()}) }}">{{ genre.getLabel() }}</a>
+                                {% endfor %}
+                            {% else %}
+                                TBA
+                            {% endif %}
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="float-left synopsis">
+                        <h4 class="text-uppercase text-muted heading">SynopsisZ</h4>
+                        <div class="content">
+                            {{ project.getSynopsis()|raw }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 col-lg-12 people">
+                    <div class="details">
+                        <ul class="list-unstyled">
+
+                        {% if project.getDirectors()|length > 0 %}
+                            <li class="detail detail-director">
+                                <span class="text-muted d-block d-sm-inline-block detail-label">{% if project.getDirectors()|length > 1 %}Directors{% else %}Director{% endif %}</span>
+                            {% for director in project.getDirectors() %}
+                                <span class="float-md-right detail-value">
+                                    <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ director.getAvatar()) }}">
+                                    <span class="position">
+                                        {#<span class="text-muted d-none d-md-inline-block label">Co-Producer</span>#}
+                                        <a href="{{ path('people_item', {'username': director.getUsername()}) }}" class="person">{{ director.getFullName() }}</a>
+                                    </span>
+                                    {% if director.getShortBiography() is not empty %}
+                                    <span class="d-none d-md-block description">
+                                        {{ director.getShortBiography()|raw }}
+                                    </span>
+                                    {% endif %}
+                                </span>
+                            {% endfor %}
+                            </li>
+                        {% endif %}
+
+                        {% if project.getProducers()|length > 0 %}
+                            <li class="detail detail-producer">
+                                <span class="text-muted d-block d-sm-inline-block detail-label">{% if project.getProducers()|length > 1 %}Producers{% else %}Producer{% endif %}</span>
+                            {% for producer in project.getProducers() %}
+                                <span class="float-md-right detail-value">
+                                    <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ producer.getAvatar()) }}" />
+                                    <span class="position">
+                                        {#<span class="text-muted d-none d-md-inline-block label">Co-Producer</span>#}
+                                        <a href="{{ path('people_item', {'username': producer.getUsername()}) }}" class="person">{{ producer.getFullName() }}</a>
+                                    </span>
+                                {% if producer.getShortBiography() is not empty %}
+                                    <span class="d-none d-md-block description">
+                                        {{ producer.getShortBiography()|raw }}
+                                    </span>
+                                {% endif %}
+                                </span>
+                            {% endfor %}
+                            </li>
+                        {% endif %}
+
+                        {% if project.getWriters()|length > 0 %}
+                            <li class="detail detail-writer">
+                                <span class="text-muted d-block d-sm-inline-block detail-label">{% if project.getWriters()|length > 1 %}Writers{% else %}Writer{% endif %}</span>
+                            {% for writer in project.getWriters() %}
+                                <span class="float-md-right detail-value">
+                                    <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ writer.getAvatar()) }}" />
+                                    <span class="position">
+                                        {#<span class="text-muted d-none d-md-inline-block label">Co-Producer</span>#}
+                                        <a href="{{ path('people_item', {'username': writer.getUsername()}) }}" class="person">{{ writer.getFullName() }}</a>
+                                    </span>
+                                {% if writer.getShortBiography() is not empty %}
+                                    <span class="d-none d-md-block description">
+                                        {{ writer.getShortBiography()|raw }}
+                                    </span>
+                                {% endif %}
+                                </span>
+                            {% endfor %}
+                            </li>
+                        {% endif %}
+
+                        {#
+                            <li class="detail detail-crew"><span class="text-muted d-block d-sm-inline-block detail-label">Crew </span><span class="detail-value"><span class="position"><span class="text-muted d-block d-md-inline-block label">Job Name</span><a href="#" class="person">Chloe Rush</a></span>
+                                </span><span class="detail-value"><span class="position"><span class="text-muted d-block d-md-inline-block label">Job Name</span><a href="#" class="person">Ben Jones</a></span>
+                                </span>
+                            </li>
+                            #}
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    {% include 'views/project/partial/modal.poster.html.twig' %}
+{% endblock body %}

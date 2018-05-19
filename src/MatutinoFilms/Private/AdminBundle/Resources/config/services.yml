@@ -1,0 +1,172 @@
+parameters:
+    mf.admin.listener.menu.class: 'MatutinoFilms\AdminBundle\EventListener\MenuItemListListener'
+services:
+    mf.admin.listener.menu:
+        class: '%mf.admin.listener.menu.class%'
+        tags:
+            - { name: kernel.event_listener, event:theme.sidebar_setup_menu, method:onSetupMenu }
+
+    mf.admin.install.assets:
+        class: MatutinoFilms\AdminBundle\Command\InstallAssetsCommand
+        calls:
+          - [setContainer, ["@service_container"] ]
+
+    # NAMER
+    mf.admin.naming.document:
+        class: MatutinoFilms\AdminBundle\Naming\DocumentNamer
+        tags:
+          - { name: 'namer' }
+
+    mf.admin.naming.document.directory:
+        class: MatutinoFilms\AdminBundle\Naming\DocumentDirectoryNamer
+        tags:
+          - { name: 'namer' }
+
+    mf.admin.naming.microsite.file:
+        class: MatutinoFilms\AdminBundle\Naming\MicrositeFileNamer
+        tags:
+          - { name: 'namer' }
+
+    mf.admin.naming.video.image.file:
+        class: MatutinoFilms\AdminBundle\Naming\VideoImageFileNamer
+        tags:
+          - { name: 'namer' }
+
+    #
+    # ENTITY ADMIN
+    #
+
+    # USER - USER
+    mf.admin.user:
+        class: 'MatutinoFilms\AdminBundle\Admin\User\UserAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\UserBundle\Entity\User'
+            - 'AdminBundle:User\UserAdmin'
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Users', label: 'Users' }
+        public: true
+
+    # USER - VIDEO
+    mf.admin.user.video:
+        class: 'MatutinoFilms\AdminBundle\Admin\User\VideoAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\UserBundle\Entity\Video'
+            - 'AdminBundle:User\VideoAdmin'
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Users', label: 'Video' }
+        public: true
+
+
+    # USER - GROUP
+    mf.admin.user.group:
+        class: 'MatutinoFilms\AdminBundle\Admin\User\GroupAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\UserBundle\Entity\Group'
+            - 'AdminBundle:User\GroupAdmin'
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Users', label: 'Groups' }
+        public: true
+
+    # PROJECT - PROJECT
+    mf.admin.project:
+        class: 'MatutinoFilms\AdminBundle\Admin\Project\ProjectAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\ProjectBundle\Entity\Project'
+            - 'AdminBundle:Project\ProjectAdmin'
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Projects', label: 'Items' }
+        public: true
+#        calls:
+#            - [ setTemplate, [outer_list_rows_mosiac, SonataMediaBundle:MediaAdmin:list_outer_rows_mosaic.html.twig]]
+
+    # PROJECT - FORMAT
+    mf.admin.project.format:
+        class: 'MatutinoFilms\AdminBundle\Admin\Project\ProjectFormatAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\ProjectBundle\Entity\ProjectFormat'
+            - 'AdminBundle:Project\ProjectFormatAdmin'
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Format' }
+        public: true
+
+    # PROJECT - AUDIENCE
+    mf.admin.project.audience:
+        class: 'MatutinoFilms\AdminBundle\Admin\Project\ProjectAudienceAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\ProjectBundle\Entity\ProjectAudience'
+            - 'AdminBundle:Project\ProjectAudienceAdmin'
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Audience' }
+        public: true
+
+    # PROJECT - GENRE
+    mf.admin.project.genre:
+        class: 'MatutinoFilms\AdminBundle\Admin\Project\ProjectGenreAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\ProjectBundle\Entity\ProjectGenre'
+            - 'AdminBundle:Project\ProjectGenreAdmin'
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Genre' }
+        public: true
+
+    # PROJECT - RATING
+    mf.admin.project.rating:
+        class: 'MatutinoFilms\AdminBundle\Admin\Project\ProjectRatingAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\ProjectBundle\Entity\ProjectRating'
+            - 'AdminBundle:Project\ProjectRatingAdmin'
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Rating' }
+        public: true
+
+    # PROJECT -  STATUS
+    mf.admin.project.status:
+        class: 'MatutinoFilms\AdminBundle\Admin\Project\ProjectStatusAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\ProjectBundle\Entity\ProjectStatus'
+            - 'AdminBundle:Project\ProjectStatusAdmin'
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Status' }
+        public: true
+
+    # SITE - SITE
+    mf.admin.site:
+        class: 'MatutinoFilms\AdminBundle\Admin\Site\SiteAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\SiteBundle\Entity\Site'
+            - 'AdminBundle:Site\SiteAdmin'
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Site', label: 'Settings' }
+        public: true
+
+    # DOCUMENT - DOCUMENT
+    mf.admin.document:
+        class: 'MatutinoFilms\AdminBundle\Admin\Document\DocumentAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\DocumentBundle\Entity\Document'
+            - 'AdminBundle:Document\DocumentAdmin'
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Documents', label: 'Documents' }
+        public: true
+
+    # DOCUMENT - TYPE
+    mf.admin.document.type:
+        class: 'MatutinoFilms\AdminBundle\Admin\Document\DocumentTypeAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\DocumentBundle\Entity\DocumentType'
+            - 'AdminBundle:Document\DocumentTypeAdmin'
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Documents', label: 'Document Types' }
+        public: true
