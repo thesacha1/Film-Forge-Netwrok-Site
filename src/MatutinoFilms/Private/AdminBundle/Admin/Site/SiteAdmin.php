@@ -10,6 +10,7 @@ use Sonata\AdminBundle\Route\RouteCollection;
 use Sonata\AdminBundle\Show\ShowMapper;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class SiteAdmin extends AbstractAdmin
 {
@@ -40,7 +41,7 @@ class SiteAdmin extends AbstractAdmin
 
     protected function configureRoutes(RouteCollection $collection)
     {
-        $collection->add('refresh', 'refresh');
+        #$collection->add('refresh', 'refresh');
     }
 
     /**
@@ -54,6 +55,12 @@ class SiteAdmin extends AbstractAdmin
                 'editable' => true
             ])
             ->add('documentEnabled', null, [
+                'editable' => true
+            ])
+            ->add('searchEnabled', null, [
+                'editable' => true
+            ])
+            ->add('enabled', null, [
                 'editable' => true
             ])
             /*->add('about')
@@ -73,9 +80,9 @@ class SiteAdmin extends AbstractAdmin
                 'actions' => array(
                     'show' => array(),
                     'edit' => array(),
-                    'refresh' => array(
+                    /*'refresh' => array(
                         'template' => 'AdminBundle:Site:list__action_refresh.html.twig'
-                    )
+                    )*/
                 ),
             ))
         ;
@@ -88,15 +95,34 @@ class SiteAdmin extends AbstractAdmin
     {
         $formMapper
             ->tab('Site')
+                ->add('logoImage', VichImageType::class, [
+                    'required' => false,
+                    'allow_delete' => false
+                ])
                 ->add('title')
+                ->add('welcome', 'sonata_simple_formatter_type', [
+                    'format' => 'richhtml',
+                    'attr' => [
+                        'maxlength' => 250
+                    ]
+                ])
                 ->add('about', 'sonata_simple_formatter_type', [
                     'format' => 'richhtml',
                 ])
+                ->add('enabled')
+                ->add('url')
                 ->add('loginEnabled', CheckboxType::class, [
                     'required' => false
                 ])
                 ->add('documentEnabled', CheckboxType::class, [
                     'required' => false
+                ])
+                ->add('searchEnabled', CheckboxType::class, [
+                    'required' => false
+                ])
+                ->add('allowProfileClaim', CheckboxType::class, [
+                    'required' => false,
+                    'label' => 'Allow Profile Claim?'
                 ])
             ->end()
             ->end()

@@ -8,8 +8,13 @@
  */
 namespace MatutinoFilms\SiteBundle\Entity;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
+use MatutinoFilms\ProjectBundle\Entity\Project;
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\HttpFoundation\File\File;
+use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 /**
  * @ORM\Entity(
@@ -18,6 +23,7 @@ use Gedmo\Mapping\Annotation as Gedmo;
  * @ORM\Table(
  *     name="`site`"
  * )
+ * @Vich\Uploadable
  */
 class Site
 {
@@ -27,6 +33,64 @@ class Site
      * @ORM\GeneratedValue(strategy="AUTO")
      */
     protected $id;
+
+    /**
+     * @ORM\Column(
+     *     name="`logo`",
+     *     type="string",
+     *     length=250
+     * )
+     */
+    protected $logo;
+
+    /**
+     * @Assert\File(mimeTypes={
+     *     "image/jpeg",
+     *     "image/jpg",
+     *     "image/png"
+     * })
+     * @Vich\UploadableField(
+     *     mapping="site_logo",
+     *     fileNameProperty="logo"
+     * )
+     */
+    protected $logoImage;
+
+    /**
+     * @return mixed
+     */
+    public function getLogo()
+    {
+        return $this->logo;
+    }
+
+    /**
+     * @param mixed $logo
+     */
+    public function setLogo($logo)
+    {
+        $this->logo = $logo;
+    }
+
+    /**
+     * @return File
+     */
+    public function getLogoImage()
+    {
+        return $this->logoImage;
+    }
+
+    /**
+     * @param File $logoImage
+     */
+    public function setLogoImage(File $logoImage = null)
+    {
+        $this->logoImage = $logoImage;
+
+        if ($logoImage) {
+            $this->updated = new \DateTime('now');
+        }
+    }
 
     /**
      * @ORM\Column(name="`title`", type="string", length=150)
@@ -152,11 +216,95 @@ class Site
     protected $documentEnabled = true;
 
     /**
+     * @ORM\Column(name="search_enabled", type="boolean", options={"default": false}, nullable=true)
+     */
+    protected $searchEnabled = true;
+
+    /**
+     * @ORM\Column(name="enabled", type="boolean", options={"default": false}, nullable=true)
+     */
+    protected $enabled = true;
+
+    /**
+     * @ORM\Column(name="url", type="string", length=256, nullable=true)
+     */
+    protected $url;
+
+    /**
+     * @ORM\Column(name="allow_profile_claim", type="boolean",options={"default": false})
+     */
+    protected $allowProfileClaim = false;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
+     *     mappedBy="sites",
+     *     fetch="EXTRA_LAZY"
+     * )
+     */
+    protected $projects;
+
+    /**
+     * @ORM\Column(
+     *     name="`updated`",
+     *     type="datetime"
+     * )
+     * @Gedmo\Timestampable(on="update")
+     */
+    protected $updated;
+
+    /**
+     * @ORM\Column(
+     *     name="`created`",
+     *     type="datetime"
+     * )
+     * @Gedmo\Timestampable(on="create")
+     */
+    protected $created;
+
+    /**
+     * @return mixed
+     */
+    public function getUpdated()
+    {
+        return $this->updated;
+    }
+
+    /**
+     * @param mixed $updated
+     */
+    public function setUpdated($updated)
+    {
+        $this->updated = $updated;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getCreated()
+    {
+        return $this->created;
+    }
+
+    /**
+     * @param mixed $created
+     */
+    public function setCreated($created)
+    {
+        $this->created = $created;
+    }
+
+    /**
      * @return string
      */
     public function __toString()
     {
         return (string) $this->slug;
+    }
+
+    public function __construct()
+    {
+        $this->projects = new ArrayCollection();
     }
 
     /**
@@ -535,4 +683,117 @@ class Site
         $this->documentEnabled = $documentEnabled;
     }
 
+    /**
+     * @return mixed
+     */
+    public function getEnabled()
+    {
+        return $this->enabled;
+    }
+
+    /**
+     * @param mixed $enabled
+     */
+    public function setEnabled($enabled)
+    {
+        $this->enabled = $enabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getUrl()
+    {
+        return $this->url;
+    }
+
+    /**
+     * @param mixed $url
+     */
+    public function setUrl($url)
+    {
+        $this->url = $url;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getProjects()
+    {
+        return $this->projects;
+    }
+
+    /**
+     * @param mixed $projects
+     * @return $this
+     */
+    public function setActorProjects($projects)
+    {
+        if (0 < count($projects)) {
+            foreach ($projects as $project) {
+                $this->projects->add($project);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $project
+     * @return $this
+     */
+    public function addProject(Project $project)
+    {
+        if (null === $this->projects) {
+            $this->projects[] = $project;
+        } else {
+            if (false === $this->projects->contains($project)) {
+                $this->projects->add($project);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $project
+     */
+    public function removeProject(Project $project)
+    {
+        if (true === $this->projects->contains($project)) {
+            $this->projects->remove($project);
+        }
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getSearchEnabled()
+    {
+        return $this->searchEnabled;
+    }
+
+    /**
+     * @param mixed $searchEnabled
+     */
+    public function setSearchEnabled($searchEnabled)
+    {
+        $this->searchEnabled = $searchEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getAllowProfileClaim()
+    {
+        return $this->allowProfileClaim;
+    }
+
+    /**
+     * @param mixed $allowProfileClaim
+     */
+    public function setAllowProfileClaim($allowProfileClaim)
+    {
+        $this->allowProfileClaim = $allowProfileClaim;
+    }
 }

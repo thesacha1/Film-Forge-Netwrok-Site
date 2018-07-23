@@ -1,4 +1,6 @@
 parameters:
+    router.request_context.host:   matutinofilms.jonupton.net
+    router.request_context.scheme: http
 
 services:
     _defaults:
@@ -26,7 +28,7 @@ services:
         exclude: '../../src/MatutinoFilms/Shared/DocumentBundle/{Controller,Tests,EventListener,Validator}'
     MatutinoFilms\SiteBundle\:
         resource: '../../src/MatutinoFilms/Public/SiteBundle/*'
-        exclude: '../../src/MatutinoFilms/Public/SiteBundle/{Controller,Tests,EventListener,Validator}'
+        exclude: '../../src/MatutinoFilms/Public/SiteBundle/{Controller,Tests,Validator}'
         public: false
     MatutinoFilms\AdminBundle\:
         resource: '../../src/MatutinoFilms/Private/AdminBundle/*'
@@ -43,3 +45,9 @@ services:
             - { name: 'doctrine.event_subscriber', connection: 'matutino_films' }
         calls:
             - [ 'setAnnotationReader', [ '@annotation_reader' ] ]
+    mf.site.service.site:
+        public: true
+        class:   MatutinoFilms\SiteBundle\Service\SiteService
+#        arguments:
+#            $requestStack: @request_stack
+#            $entityManager: @doctrine.orm.entity_manager

@@ -4,6 +4,7 @@ namespace MatutinoFilms\ProjectBundle\Entity;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
+use MatutinoFilms\SiteBundle\Entity\Site;
 use MatutinoFilms\UserBundle\Entity\User;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\HttpFoundation\File\File;
@@ -16,7 +17,8 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
  * @ORM\Table(
  *     name="`project`",
  *     indexes={
- *         @ORM\Index(name="find_enabled", columns={"enabled"})
+ *         @ORM\Index(name="find_enabled", columns={"enabled"}),
+ *         @ORM\Index(name="idx_search", columns={"title"})
  *     }
  * )
  * @Vich\Uploadable
@@ -260,7 +262,7 @@ class Project
      *     fetch="EXTRA_LAZY"
      * )
      * @ORM\JoinTable(
-     *     name="project_actor"
+     *     name="rel_projects_actors",
      * )
      */
     protected $actors;
@@ -301,6 +303,18 @@ class Project
      * )
      */
     protected $status;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\SiteBundle\Entity\Site",
+     *     inversedBy="projects",
+     *     fetch="EXTRA_LAZY"
+     * )
+     * @ORM\JoinTable(
+     *     name="rel_projects_sites"
+     * )
+     */
+    protected $sites;
 
     /**
      * @ORM\Column(
@@ -468,12 +482,12 @@ class Project
         $this->audiences = new ArrayCollection();
         $this->genres = new ArrayCollection();
         $this->directors = new ArrayCollection();
-        $this->actors= new ArrayCollection();
-        $this->writers = new ArrayCollection();
         $this->actors = new ArrayCollection();
+        $this->writers = new ArrayCollection();
         $this->producers = new ArrayCollection();
         $this->collaborators = new ArrayCollection();
         $this->documents = new ArrayCollection();
+        $this->sites = new ArrayCollection();
     }
 
     /**
@@ -696,7 +710,7 @@ class Project
      */
     public function setCode($code)
     {
-        $this->vimeo = $code;
+        $this->code = $code;
     }
 
     /**
@@ -909,7 +923,7 @@ class Project
     public function removeAudience(ProjectAudience $audience)
     {
         if (true === $this->audiences->contains($audience)) {
-            $this->audiences->remove($audience);
+            $this->audiences->removeElement($audience);
         }
     }
 
@@ -957,7 +971,7 @@ class Project
     public function removeGenre(ProjectGenre $genre)
     {
         if (true === $this->genres->contains($genre)) {
-            $this->genres->remove($genre);
+            $this->genres->removeElement($genre);
         }
     }
 
@@ -1005,7 +1019,7 @@ class Project
     public function removeDirector(User $director)
     {
         if (true === $this->directors->contains($director)) {
-            $this->directors->remove($director);
+            $this->directors->removeElement($director);
         }
     }
 
@@ -1053,7 +1067,7 @@ class Project
     public function removeActor(User $actor)
     {
         if (true === $this->actors->contains($actor)) {
-            $this->actors->remove($actor);
+            $this->actors->removeElement($actor);
         }
     }
 
@@ -1066,7 +1080,7 @@ class Project
     }
 
     /**
-     * @param mixed $actors
+     * @param mixed $writers
      * @return $this
      */
     public function setWriters($writers)
@@ -1088,7 +1102,7 @@ class Project
     {
         $writer->addWriterProject($this);
 
-        if (false === $this->actors->contains($writer)) {
+        if (false === $this->writers->contains($writer)) {
             $this->writers->add($writer);
         }
 
@@ -1100,8 +1114,8 @@ class Project
      */
     public function removeWriter(User $writer)
     {
-        if (true === $this->actors->contains($writer)) {
-            $this->writers->remove($writer);
+        if (true === $this->writers->contains($writer)) {
+            $this->writers->removeElement($writer);
         }
     }
 
@@ -1216,7 +1230,7 @@ class Project
     public function removeProducer(User $producer)
     {
         if (true === $this->producers->contains($producer)) {
-            $this->producers->remove($producer);
+            $this->producers->removeElement($producer);
         }
     }
 
@@ -1266,7 +1280,7 @@ class Project
     public function removeCollaborator(User $collaborator)
     {
         if (true === $this->collaborators->contains($collaborator)) {
-            $this->collaborators->remove($collaborator);
+            $this->collaborators->removeElement($collaborator);
         }
     }
 
@@ -1445,5 +1459,54 @@ class Project
     public function setArchived($archived)
     {
         $this->archived = $archived;
+    }
+
+
+    /**
+     * @return mixed
+     */
+    public function getSites()
+    {
+        return $this->sites;
+    }
+
+    /**
+     * @param mixed $sites
+     * @return $this
+     */
+    public function setSites($sites)
+    {
+        if (0 < count($sites)) {
+            foreach ($sites as $site) {
+                $this->sites->add($site);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $site
+     * @return $this
+     */
+    public function addSite(Site $site)
+    {
+        $site->addProject($this);
+
+        if (false === $this->sites->contains($site)) {
+            $this->sites->add($site);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $site
+     */
+    public function removeSite(Site $site)
+    {
+        if (true === $this->sites->contains($site)) {
+            $this->sites->removeElement($site);
+        }
     }
 }

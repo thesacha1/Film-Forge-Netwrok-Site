@@ -5,6 +5,10 @@ services:
         class: '%mf.admin.listener.menu.class%'
         tags:
             - { name: kernel.event_listener, event:theme.sidebar_setup_menu, method:onSetupMenu }
+        calls:
+            - method: setEntityManager
+              arguments:
+                  - '@doctrine.orm.entity_manager'
 
     mf.admin.install.assets:
         class: MatutinoFilms\AdminBundle\Command\InstallAssetsCommand

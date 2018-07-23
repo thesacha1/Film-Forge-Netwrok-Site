@@ -23,7 +23,13 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
 /**
  * @ORM\Entity()
  * @ORM\Table(
- *     name="`fos_user_user`"
+ *     name="`fos_user_user`",
+ *     indexes={
+ *          @ORM\Index(
+ *              name="idx_search",
+ *              columns={"firstName", "lastName"}
+ *          )
+ *     }
  * )
  * @Vich\Uploadable
  */
@@ -66,7 +72,8 @@ class User extends BaseUser
      *     name="avatar",
      *     type="string",
      *     length=250,
-     *     options={"default": "tba.jpg"}
+     *     options={"default": "tba.jpg"},
+     *     nullable=true
      * )
      */
     protected $avatar;
@@ -381,7 +388,7 @@ class User extends BaseUser
 
 
     /**
-     * ORM\ManyToMany(
+     * @ORM\ManyToMany(
      *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
      *     mappedBy="actors",
      *     fetch="EXTRA_LAZY"
@@ -390,7 +397,7 @@ class User extends BaseUser
     protected $actorProjects;
 
     /**
-     * ORM\ManyToMany(
+     * @ORM\ManyToMany(
      *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
      *     mappedBy="writers",
      *     fetch="EXTRA_LAZY"
@@ -425,6 +432,15 @@ class User extends BaseUser
      * )
      */
     protected $videos;
+
+    /**
+     * @ORM\Column(
+     *     name="claimed",
+     *     type="boolean",
+     *     options={"default": false}
+     * )
+     */
+    protected $claimed = false;
 
     /**
      * @ORM\Column(
@@ -469,6 +485,8 @@ class User extends BaseUser
         $this->collaboratorProjects = new ArrayCollection();
         $this->documents = new ArrayCollection();
         $this->videos = new ArrayCollection();
+
+        $this->avatar = 'tba.jpg';
 
         parent::__construct();
     }
@@ -667,6 +685,20 @@ class User extends BaseUser
                 }
             }
         }
+
+        /** @var Project $project */
+        /*foreach ($projects as $project)
+        {
+            if (false === $project->getEnabled()) {
+                $projects->removeElement($project);
+            }
+            if (true === $project->getArchived()) {
+                $projects->removeElement($project);
+            }
+            if (true === $project->getPrivate()) {
+                $projects->removeElement($project);
+            }
+        }*/
 
         return $projects;
     }
@@ -927,38 +959,6 @@ class User extends BaseUser
         if (true === $this->collaboratorProjects->contains($collaboratorProject)) {
             $this->collaboratorProjects->remove($collaboratorProject);
         }
-    }
-
-    /**
-     * @return mixed
-     */
-    public function getCreated()
-    {
-        return $this->created;
-    }
-
-    /**
-     * @param mixed $created
-     */
-    public function setCreated($created)
-    {
-        $this->created = $created;
-    }
-
-    /**
-     * @return mixed
-     */
-    public function getUpdated()
-    {
-        return $this->updated;
-    }
-
-    /**
-     * @param mixed $updated
-     */
-    public function setUpdated($updated)
-    {
-        $this->updated = $updated;
     }
 
     /**
@@ -1443,5 +1443,21 @@ class User extends BaseUser
         if ($avatarObject) {
             $this->updatedAt = new \DateTime('now');
         }
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getClaimed()
+    {
+        return $this->claimed;
+    }
+
+    /**
+     * @param mixed $claimed
+     */
+    public function setClaimed($claimed)
+    {
+        $this->claimed = $claimed;
     }
 }

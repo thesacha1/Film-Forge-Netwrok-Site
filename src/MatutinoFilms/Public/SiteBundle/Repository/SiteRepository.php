@@ -9,7 +9,9 @@
 namespace MatutinoFilms\SiteBundle\Repository;
 
 use Doctrine\ORM\EntityRepository;
+use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\ORM\Query;
+use MatutinoFilms\SiteBundle\EventListener\SiteService;
 
 /**
  * Class SiteRepository
@@ -17,10 +19,17 @@ use Doctrine\ORM\Query;
  */
 class SiteRepository extends EntityRepository
 {
-    public function getSiteInfo()
+
+    public function getSiteInfo($url)
     {
         // Create query builder
         $queryBuilder = $this->createQueryBuilder('s');
+
+        $queryBuilder->where('s.enabled = :enabled');
+        $queryBuilder->andWhere('s.url = :url');
+
+        $queryBuilder->setParameter('enabled', true);
+        $queryBuilder->setParameter('url', $url);
 
         // Create Query
         $query = $queryBuilder->getQuery();

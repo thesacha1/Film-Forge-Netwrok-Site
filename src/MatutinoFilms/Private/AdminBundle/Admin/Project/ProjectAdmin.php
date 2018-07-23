@@ -55,6 +55,8 @@ class ProjectAdmin extends AbstractAdmin
             ->add('genres')
             ->add('rating')
             ->add('status')
+            ->add('format')
+            ->add('sites')
             //->add('private')
             ->add('archived')
             ->add('enabled')
@@ -120,6 +122,14 @@ class ProjectAdmin extends AbstractAdmin
                         'format' => 'richhtml',
                     ])
                 ->end()
+                ->with('Network')
+                    ->add('sites', null, [
+                        'expanded' => false,
+                        'by_reference' => false,
+                        'multiple' => true,
+                        'required' => true,
+                    ])
+                ->end()
             ->end()
             ->tab('Microsite')
                 ->add('micrositeEnabled', CheckboxType::class, [
@@ -156,7 +166,7 @@ class ProjectAdmin extends AbstractAdmin
                         'required' => false
                     ])
                 ->end()
-                ->with('Peoples')
+                ->with('People')
                     ->add('directors', null, [
                         'expanded' => false,
                         'by_reference' => false,
@@ -226,7 +236,7 @@ class ProjectAdmin extends AbstractAdmin
             ->end()
             ->tab('Images')
                 ->with('Poster')
-                    ->add('posterImage', ImageType::class, [
+                    /*->add('posterImage', ImageType::class, [
                         'required' => false,
                         'aspect_ratios' => null,
                         'cropper_options' => [
@@ -238,10 +248,14 @@ class ProjectAdmin extends AbstractAdmin
                         ], # (array): a list of options supported by cropper (default: ['autoCropArea' => 1])
                         'max_width' => 510, # (int): the max width of the cropped image send to server (default: 320)
                         'max_height' => 710
+                    ])*/
+                    ->add('posterImage', VichImageType::class, [
+                        'required' => false,
+                        'allow_delete' => false
                     ])
                 ->end()
                 ->with('Video Placeholder')
-                    ->add('videoPlaceholderImage', ImageType::class, [
+                    /*->add('videoPlaceholderImage', ImageType::class, [
                         'required' => false,
                         'aspect_ratios' => null,
                         'cropper_options' => [
@@ -253,6 +267,10 @@ class ProjectAdmin extends AbstractAdmin
                         ], # (array): a list of options supported by cropper (default: ['autoCropArea' => 1])
                         'max_width' => 1920, # (int): the max width of the cropped image send to server (default: 320)
                         'max_height' => 1080
+                    ])*/
+                    ->add('videoPlaceholderImage', VichImageType::class, [
+                        'required' => false,
+                        'allow_delete' => false
                     ])
                 ->end()
             ->end()

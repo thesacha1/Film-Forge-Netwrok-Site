@@ -1,0 +1,94 @@
+{% extends 'views/layout.html.twig' %}
+
+{% set page_class = 'documents-page' %}
+
+{% set section_navigation_enabled = true %}
+
+{% block body %}
+<div class="s-documents">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <h3 class="header">Documents</h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="list-group document-list" role="tablist">
+                    <a href="#faster-than-light" class="list-group-item list-group-item-action active" data-toggle="list" role="tab">Faster Than Light</a>
+                    <a href="#the-empire-of-havana" class="list-group-item list-group-item-action" data-toggle="list" role="tab">The Empire of Havana</a>
+                </div>
+            </div>
+            <div class="col-md-9">
+                <div class="documents-list tab-content">
+                    <div id="faster-than-light" class="tab-pane fade show active" role="tabpanel">
+                        <table class="table table-striped">
+                            <thead>
+                            <tr>
+                                <th>Date </th>
+                                <th>Type</th>
+                                <th>File Type</th>
+                                <th>Link </th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>02/11/2017 </td>
+                                <td>Dossier </td>
+                                <td><i class="fa fa-file-pdf-o"></i> PDF</td>
+                                <td> <a href="#">Download</a></td>
+                            </tr>
+                            <tr>
+                                <td>02/11/2017 </td>
+                                <td>Dossier </td>
+                                <td><i class="fa fa-file-pdf-o"></i> XLS</td>
+                                <td> <a href="#">Download</a></td>
+                            </tr>
+                            <tr>
+                                <td>02/11/2017 </td>
+                                <td>Dossier </td>
+                                <td><i class="fa fa-file-pdf-o"></i> </td>
+                                <td> <a href="#">Download</a></td>
+                            </tr>
+                            <tr>
+                                <td>02/11/2017 </td>
+                                <td>Dossier </td>
+                                <td><i class="fa fa-file-pdf-o"></i> </td>
+                                <td> <a href="#">Download</a></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="the-empire-of-havana" class="tab-pane fade show" role="tabpanel">
+                        <table class="table table-sm">
+                            <thead>
+                            <tr>
+                                <th>Date </th>
+                                <th>Type</th>
+                                <th>File Type</th>
+                                <th>Link </th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>02/11/2017 </td>
+                                <td>Dossier </td>
+                                <td><i class="fa fa-file-pdf-o"></i> PDF</td>
+                                <td> <a href="#">Download</a></td>
+                            </tr>
+                            <tr>
+                                <td>02/11/2017 </td>
+                                <td>Dossier </td>
+                                <td><i class="fa fa-file-pdf-o"></i> XLS</td>
+                                <td> <a href="#">Download</a></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

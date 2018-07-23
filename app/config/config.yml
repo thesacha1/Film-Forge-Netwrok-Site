@@ -40,6 +40,7 @@ twig:
         - 'SonataCoreBundle:Form:datepicker.html.twig'
     globals:
         google_analytics_code: '%google.analytics.code%'
+        site: "@mf.site.service.site"
     #paths:
     #    '%kernel.project_dir%/app/Resources/themes/matutinothemes': 'matutinofilms'
 
@@ -56,6 +57,7 @@ doctrine:
                 user: '%database.matutino_films.user%'
                 password: '%database.matutino_films.password%'
                 charset: 'UTF8'
+                server_version: 5.7.22-0ubuntu0.16.04.1
         types:
             json: 'Sonata\Doctrine\Types\JsonType'
     orm:
@@ -111,6 +113,11 @@ tmdb_symfony:
 vich_uploader:
     db_driver: 'orm'
     mappings:
+        site_logo:
+            uri_prefix: '/img/site'
+            upload_destination: '%kernel.root_dir%/../web/img/site'
+            delete_on_remove: false
+            delete_on_update: false
         project_poster:
             uri_prefix: '/img/projects/poster'
             upload_destination: '%kernel.root_dir%/../web/img/projects/poster'
@@ -184,7 +191,7 @@ assetic:
 #            session: ~
 liip_theme:
     themes:
-        - 'matutinofilms'
+        - 'matutino-films'
     active_theme: '%active_theme%'
     autodetect_theme: false
     assetic_integration: true
@@ -227,7 +234,6 @@ fos_user:
 
 sonata_admin:
     title: 'Matutino Films'
-    title_logo: 'assets/img/logo/logo.png'
     templates:
         layout: 'AdminBundle:Template:layout.html.twig'
     options:
@@ -239,25 +245,16 @@ sonata_admin:
         use_stickyforms:      true
         form_type:            standard
         dropdown_number_groups_per_colums:  2
-        title_mode:           single_image # One of "single_text"; "single_image"; "both"
-
-        # Enable locking when editing an object, if the corresponding object manager supports it.
+        title_mode:           single_text # One of "single_text"; "single_image"; "both"
         lock_protection:      false
-
-        # Enable automatic registration of annotations with JMSDiExtraBundle
         enable_jms_di_extra_autoregistration: true
     security:
        handler: sonata.admin.security.handler.role
     assets:
         stylesheets:
-
-            # Defaults:
-            #- bundles/sonatacore/vendor/bootstrap/dist/css/bootstrap.min.css
             - theme/bootstrap/css/bootstrap.min.css
             - bundles/sonatacore/vendor/components-font-awesome/css/font-awesome.min.css
             - bundles/sonatacore/vendor/ionicons/css/ionicons.min.css
-            #- bundles/sonataadmin/vendor/admin-lte/dist/css/AdminLTE.min.css
-            #- bundles/sonataadmin/vendor/admin-lte/dist/css/skins/skin-black.min.css
             - theme/dist/css/AdminLTE.min.css
             - theme/dist/css/skins/skin-blue.min.css
             - bundles/sonataadmin/vendor/iCheck/skins/square/blue.css
@@ -266,10 +263,6 @@ sonata_admin:
             - bundles/sonatacore/vendor/select2/select2.css
             - bundles/sonatacore/vendor/select2-bootstrap-css/select2-bootstrap.min.css
             - bundles/sonataadmin/vendor/x-editable/dist/bootstrap3-editable/css/bootstrap-editable.css
-            #- bundles/sonataadmin/css/styles.css
-            #- bundles/sonataadmin/css/layout.css
-            #- bundles/sonataadmin/css/tree.css
-            #- bundles/sonataadmin/css/colors.css
             - bundles/sonataformatter/markitup/skins/sonata/style.css
             - bundles/sonataformatter/markitup/sets/markdown/style.css
             - bundles/sonataformatter/markitup/sets/html/style.css
@@ -279,10 +272,7 @@ sonata_admin:
             - assets/css/admin.css
             - assets/plugins/cropper/cropper.css
             - bundles/prestaimage/css/cropper.css
-
         javascripts:
-
-            # Defaults:
             - theme/plugins/jQuery/jquery-2.2.3.min.js
             - bundles/sonataadmin/vendor/jquery.scrollTo/jquery.scrollTo.min.js
             - bundles/sonatacore/vendor/moment/min/moment.min.js
@@ -311,7 +301,8 @@ sonata_admin:
             - bundles/sonatacore/vendor/moment/min/moment-with-locales.min.js
             - https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js
             - https://oss.maxcdn.com/respond/1.4.2/respond.min.js
-            - assets/plugins/cropper/cropper.js
+            - vendors/cropper/dist/cropper.js
+            - bundles/admin/js/admin.js
             - bundles/prestaimage/js/cropper.js
             - bundles/fosjsrouting/js/router.js
 
@@ -380,3 +371,12 @@ sonata_doctrine_orm_admin:
                 project_active: AdminBundle:Project:list_feature.html.twig
                 project_enabled: AdminBundle:Project:list_feature.html.twig
                 project_private: AdminBundle:Project:list_private.html.twig
+
+presta_sitemap:
+    defaults:
+        priority: 1
+        changefreq: daily
+        lastmod: now
+    timetolive: 3600
+    route_annotation_listener: true
+    items_by_set: 50000

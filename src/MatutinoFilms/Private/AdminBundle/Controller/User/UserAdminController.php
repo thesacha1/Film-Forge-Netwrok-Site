@@ -3,7 +3,7 @@
 namespace MatutinoFilms\AdminBundle\Controller\User;
 
 use MatutinoFilms\AdminBundle\Controller\BaseCRUDController;
-use MatutinoFilms\SystemBundle\Service\IMDB;
+use MatutinoFilms\SystemBundle\Api\IMDB;
 use MatutinoFilms\UserBundle\Entity\User;
 use MatutinoFilms\UserBundle\Entity\Video;
 use MatutinoFilms\UserBundle\MetaData\VideoTypeMetaData;
@@ -22,8 +22,8 @@ class UserAdminController extends BaseCRUDController
 
     private function getImdbImage(User $object)
     {
-        $imdb = IMDB::instance();
-        $imdb->setApiKey('1063a423');
+        /*$imdb = IMDB::instance();
+        $imdb->setApiKey('1063a423');*/
 
         /** @var Video $video */
         foreach($object->getVideos() as $video) {
@@ -185,7 +185,7 @@ class UserAdminController extends BaseCRUDController
 
                 try {
 
-                    $this->getTrailer($submittedObject->getVideos());
+                    #$this->getTrailer($submittedObject->getVideos());
 
                     //$this->getImdbImage($submittedObject);
                     $existingObject = $this->admin->update($submittedObject);

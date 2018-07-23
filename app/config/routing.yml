@@ -25,6 +25,9 @@ fos_js_routing:
 presta_image:
     resource: "@PrestaImageBundle/Resources/config/routing.yml"
 
+presta_sitemap:
+    resource: "@PrestaSitemapBundle/Resources/config/routing.yml"
+
 fos_user:
     resource: '@FOSUserBundle/Resources/config/routing/all.xml'
 

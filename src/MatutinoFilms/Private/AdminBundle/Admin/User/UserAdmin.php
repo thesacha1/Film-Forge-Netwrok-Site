@@ -18,6 +18,8 @@ use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\UserBundle\Admin\Entity\UserAdmin as BaseUserAdmin;
 use Sonata\UserBundle\Form\Type\UserGenderListType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\LocaleType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\TimezoneType;
@@ -25,6 +27,7 @@ use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class UserAdmin extends BaseUserAdmin
 {
+    protected $translationDomain = 'admin';
     protected $baseRouteName = 'user';
     protected $baseRoutePattern = 'user';
     /**
@@ -76,7 +79,7 @@ class UserAdmin extends BaseUserAdmin
         $formMapper
             ->tab('User')
                 ->with('General')
-                    ->add('avatarObject', ImageType::class, [
+                   /* ->add('avatarObject', ImageType::class, [
                         'required' => false,
                         'aspect_ratios' => 1,
                         'cropper_options' => [
@@ -92,85 +95,149 @@ class UserAdmin extends BaseUserAdmin
                         'preview_width' => 500, # (int): the max width of the cropped image send to server (default: 320)
                         'preview_height' => 500,
                         'upload_mimetype' => 'image/jpg'
+                    ])*/
+                   ->add('avatarObject', VichImageType::class, [
+                       'required' => false,
+                       'allow_delete' => false,
+                       'label' => 'Profile Picture'
                     ])
-                    ->add('username')
-                    ->add('email')
+                    ->add('username', TextType::class, [
+                        'label' => 'Username'
+                    ])
+                    ->add('email', EmailType::class, [
+                        'label' => 'Email'
+                    ])
                     ->add('emailEnabled', CheckboxType::class, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Show Email?'
                     ])
-                    ->add('plainPassword', TextType::class, array(
+                    ->add('plainPassword', TextType::class, [
                         'required' => (!$this->getSubject() || is_null($this->getSubject()->getId())),
-                    ))
+                        'label' => 'Password'
+                    ])
                 ->end()
                 ->with('Profile')
+                    ->add('claimed', CheckboxType::class, [
+                        'required' => false,
+                        'label' => 'Profile Claimed?'
+                    ])
                     ->add('dateOfBirth', 'sonata_type_date_picker', [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Date of Birth'
                     ])
                     ->add('firstname', TextType::class, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'First Name'
                     ])
                     ->add('lastname', TextType::class, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Last Name'
                     ])
                     ->add('shortBiography', 'sonata_simple_formatter_type', [
                         'format' => 'richhtml',
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Biography (Short)',
+                        'attr' => [
+                            'maxlength' => 512
+                        ]
                     ])
                     ->add('biography', 'sonata_simple_formatter_type', [
                         'format' => 'richhtml',
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Biography'
                     ])
-                    ->add('gender', UserGenderListType::class, [
+                    ->add('gender', ChoiceType::class, [
                         'required' => true,
-                        'translation_domain' => $this->getTranslationDomain(),
+                        'choices' => [
+                            'Male' => 'm',
+                            'Female' => 'f'
+                        ],
+                        'label' => 'Gender',
+
                     ])
                     ->add('locale', LocaleType::class, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Language'
                     ])
                     ->add('timezone', TimezoneType::class, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Timezone'
                     ])
                     ->add('phone', TextType::class, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Phone'
                     ])
                     ->add('phoneEnabled', CheckboxType::class, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Show Phone?'
                     ])
                 ->end()
-                ->with('Social')
+            ->end()
+            ->tab('Social')
+                ->with('Sites')
                     ->add('website', $urlType, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Website'
                     ])
                     ->add('websiteEnabled', CheckboxType::class, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Show Website?'
                     ])
-                    ->add('facebook', null, array('required' => false))
+                    ->add('facebook', TextType::class, [
+                        'required' => false,
+                        'label' => 'Facebook'
+                    ])
                     ->add('facebookEnabled', CheckboxType::class, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Show Facebook?'
                     ])
-                    ->add('twitter', null, array('required' => false))
+                    ->add('twitter', TextType::class, [
+                        'required' => false,
+                        'label' => 'Twitter'
+                    ])
                     ->add('twitterEnabled', CheckboxType::class, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Show Twitter?'
                     ])
-                    ->add('vimeo', null, array('required' => false))
+                    ->add('vimeo', TextType::class, [
+                        'required' => false,
+                        'label' => 'Vimeo'
+                    ])
                     ->add('vimeoEnabled', CheckboxType::class, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Show Vimeo?'
                     ])
-                    ->add('youtube', null, array('required' => false))
+                    ->add('youtube', TextType::class, [
+                        'required' => false,
+                        'label' => 'YouTube'
+                    ])
                     ->add('youtubeEnabled', CheckboxType::class, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Show YouTube?'
                     ])
-                    ->add('instagram', null, array('required' => false))
+                    ->add('instagram', TextType::class, [
+                        'required' => false,
+                        'label' => 'Instagram'
+                    ])
                     ->add('instagramEnabled', CheckboxType::class, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Show Instagram?'
                     ])
-                    ->add('linkedIn', null, array('required' => false))
+                    ->add('linkedIn', TextType::class, [
+                        'required' => false,
+                        'label' => 'LinkedIn'
+                    ])
                     ->add('linkedInEnabled', CheckboxType::class, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Show LinkedIn?'
                     ])
-                    ->add('imdb', null, array('required' => false))
+                    ->add('imdb', TextType::class, [
+                        'required' => false,
+                        'label' => 'IMDB'
+                    ])
                     ->add('imdbEnabled', CheckboxType::class, [
-                        'required' => false
+                        'required' => false,
+                        'label' => 'Show IMDB?'
                     ])
                 ->end()
                 /*->with('Videos')
@@ -185,27 +252,31 @@ class UserAdmin extends BaseUserAdmin
             ->end()
             ->tab('Security')
                 ->with('Status')
-                    ->add('enabled', null, array('required' => false))
+                    ->add('enabled', CheckboxType::class, [
+                        'required' => false,
+                        'label' => 'Enabled'
+                    ])
                 ->end()
                 ->with('Groups')
-                    ->add('groups', $modelType, array(
+                    ->add('groups', $modelType, [
                         'required' => false,
                         'expanded' => true,
                         'multiple' => true,
-                    ))
+                        'label' => 'Group'
+                    ])
                 ->end()
                 ->with('Roles')
-                    ->add('roles', $securityRolesType, array(
-                        'label' => 'form.label_roles',
+                    ->add('roles', $securityRolesType, [
+                        'label' => 'Roles',
                         'expanded' => true,
                         'multiple' => true,
                         'required' => false,
-                    ))
+                    ])
                 ->end()
-                ->with('Keys')
+                /*->with('Keys')
                     ->add('token', null, array('required' => false))
                     ->add('twoStepVerificationCode', null, array('required' => false))
-                ->end()
+                ->end()*/
             ->end();
 
     }

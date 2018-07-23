@@ -1,16 +1,16 @@
 parameters:
     framework.trusted_hosts:
         - '127.0.0.1'
-        - 'matutino.jonupton.net'
+        - 'matutinofilms.jonupton.net'
         - 'matutinofilms.com'
     default.locale: en
     active_theme: matutinofilms
     database.default_connection: matutino_films
-    database.matutino_films.host: rds-ews-dev.cnmj82dw3dge.ap-southeast-1.rds.amazonaws.com
+    database.matutino_films.host: localhost
     database.matutino_films.port: 3306
-    database.matutino_films.name: jonupton
-    database.matutino_films.user: jonupton
-    database.matutino_films.password: '!!C0v3nt4y$$'
+    database.matutino_films.name: matutinofilms
+    database.matutino_films.user: matutinofilms
+    database.matutino_films.password: yhxoNnkyxlRACleDJod8
     mailer.transport: smtp
     mailer.host: 127.0.0.1
     mailer.user: null
