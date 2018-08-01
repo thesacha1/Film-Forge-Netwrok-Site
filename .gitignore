@@ -26,6 +26,12 @@
 !/web/app.php
 !/web/app_dev.php
 !/web/robots.txt
+!/web/img/people/
+/web/img/people/*
+!/web/img/projects/
+/web/img/projects/*
+!/web/img/videos/
+/web/img/videos/*
 
 # PHPUnit
 /app/phpunit.xml

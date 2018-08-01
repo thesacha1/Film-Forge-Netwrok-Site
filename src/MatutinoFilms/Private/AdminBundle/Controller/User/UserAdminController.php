@@ -3,7 +3,7 @@
 namespace MatutinoFilms\AdminBundle\Controller\User;
 
 use MatutinoFilms\AdminBundle\Controller\BaseCRUDController;
-use MatutinoFilms\SystemBundle\Service\IMDB;
+use MatutinoFilms\SystemBundle\Api\IMDB;
 use MatutinoFilms\UserBundle\Entity\User;
 use MatutinoFilms\UserBundle\Entity\Video;
 use MatutinoFilms\UserBundle\MetaData\VideoTypeMetaData;
@@ -11,6 +11,7 @@ use Sonata\AdminBundle\Exception\LockException;
 use Sonata\AdminBundle\Exception\ModelManagerException;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Form\Form;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\File\Exception\AccessDeniedException;
 use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -22,8 +23,8 @@ class UserAdminController extends BaseCRUDController
 
     private function getImdbImage(User $object)
     {
-        $imdb = IMDB::instance();
-        $imdb->setApiKey('1063a423');
+        /*$imdb = IMDB::instance();
+        $imdb->setApiKey('1063a423');*/
 
         /** @var Video $video */
         foreach($object->getVideos() as $video) {
@@ -180,35 +181,61 @@ class UserAdminController extends BaseCRUDController
 
             // persist if the form was valid and if in preview mode the preview was approved
             if ($isFormValid && (!$this->isInPreviewMode() || $this->isPreviewApproved())) {
+
+                /** @var User $submittedObject */
                 $submittedObject = $form->getData();
                 $this->admin->setSubject($submittedObject);
 
                 try {
 
-                    $this->getTrailer($submittedObject->getVideos());
+                    $avatarObject = $submittedObject->getAvatarObject();
+                    $imageValid = true;
 
-                    //$this->getImdbImage($submittedObject);
-                    $existingObject = $this->admin->update($submittedObject);
+                    if ($avatarObject != null) {
 
-                    if ($this->isXmlHttpRequest()) {
-                        return $this->renderJson([
-                            'result' => 'ok',
-                            'objectId' => $objectId,
-                            'objectName' => $this->escapeHtml($this->admin->toString($existingObject)),
-                        ], 200, []);
+                        $mimeTypes = [
+                            'image/jpg',
+                            'image/jpeg',
+                            'image/png'
+                        ];
+
+                        if (false === in_array($avatarObject->getMimeType(), $mimeTypes)) {
+                            $imageValid = false;
+                            $form->get('avatarObject')->addError(new FormError('Invalid image type. Image must be one of the following types: jpg, png'));
+                        }
+                        $info = getimagesize($avatarObject);
+                        list($x, $y) = $info;
+
+                        if ($x !== $y) {
+                            $imageValid = false;
+                            $form->get('avatarObject')->addError(new FormError('Invalid image dimension. The image must be a square'));
+                        }
+
                     }
 
-                    $this->addFlash(
-                        'sonata_flash_success',
-                        $this->trans(
-                            'flash_edit_success',
-                            ['%name%' => $this->escapeHtml($this->admin->toString($existingObject))],
-                            'SonataAdminBundle'
-                        )
-                    );
+                    if ($imageValid == true) {
+                        $existingObject = $this->admin->update($submittedObject);
 
-                    // redirect to edit mode
-                    return $this->redirectTo($existingObject);
+                        if ($this->isXmlHttpRequest()) {
+                            return $this->renderJson([
+                                'result' => 'ok',
+                                'objectId' => $objectId,
+                                'objectName' => $this->escapeHtml($this->admin->toString($existingObject)),
+                            ], 200, []);
+                        }
+
+                        $this->addFlash(
+                            'sonata_flash_success',
+                            $this->trans(
+                                'flash_edit_success',
+                                ['%name%' => $this->escapeHtml($this->admin->toString($existingObject))],
+                                'SonataAdminBundle'
+                            )
+                        );
+
+                        // redirect to edit mode
+                        return $this->redirectTo($existingObject);
+                    }
                 } catch (ModelManagerException $e) {
                     $this->handleModelManagerException($e);
 
@@ -219,6 +246,8 @@ class UserAdminController extends BaseCRUDController
                         '%link_start%' => '<a href="'.$this->admin->generateObjectUrl('edit', $existingObject).'">',
                         '%link_end%' => '</a>',
                     ], 'SonataAdminBundle'));
+                } catch (\Exception $e) {
+                    $isFormValid = false;
                 }
             }
 
@@ -311,27 +340,56 @@ class UserAdminController extends BaseCRUDController
                 $this->admin->checkAccess('create', $submittedObject);
 
                 try {
-                    $this->getImdbImage($submittedObject);
-                    $newObject = $this->admin->create($submittedObject);
 
-                    if ($this->isXmlHttpRequest()) {
-                        return $this->renderJson(array(
-                            'result' => 'ok',
-                            'objectId' => $this->admin->getNormalizedIdentifier($newObject),
-                        ), 200, array());
+                    $avatarObject = $submittedObject->getAvatarObject();
+                    $imageValid = true;
+
+                    if ($avatarObject != null) {
+
+                        $mimeTypes = [
+                            'image/jpg',
+                            'image/jpeg',
+                            'image/png'
+                        ];
+
+                        if (false === in_array($avatarObject->getMimeType(), $mimeTypes)) {
+                            $imageValid = false;
+                            $form->get('avatarObject')->addError(new FormError('Invalid image type. Image must be one of the following types: jpg, png'));
+                        }
+                        $info = getimagesize($avatarObject);
+                        list($x, $y) = $info;
+
+                        if ($x !== $y) {
+                            $imageValid = false;
+                            $form->get('avatarObject')->addError(new FormError('Invalid image dimension. The image must be a square'));
+                        }
+
                     }
 
-                    $this->addFlash(
-                        'sonata_flash_success',
-                        $this->trans(
-                            'flash_create_success',
-                            array('%name%' => $this->escapeHtml($this->admin->toString($newObject))),
-                            'SonataAdminBundle'
-                        )
-                    );
+                    if ($imageValid == true) {
 
-                    // redirect to edit mode
-                    return $this->redirectTo($newObject);
+                        $this->getImdbImage($submittedObject);
+                        $newObject = $this->admin->create($submittedObject);
+
+                        if ($this->isXmlHttpRequest()) {
+                            return $this->renderJson(array(
+                                'result' => 'ok',
+                                'objectId' => $this->admin->getNormalizedIdentifier($newObject),
+                            ), 200, array());
+                        }
+
+                        $this->addFlash(
+                            'sonata_flash_success',
+                            $this->trans(
+                                'flash_create_success',
+                                array('%name%' => $this->escapeHtml($this->admin->toString($newObject))),
+                                'SonataAdminBundle'
+                            )
+                        );
+
+                        // redirect to edit mode
+                        return $this->redirectTo($newObject);
+                    }
                 } catch (ModelManagerException $e) {
                     $this->handleModelManagerException($e);
 

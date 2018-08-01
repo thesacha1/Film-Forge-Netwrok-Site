@@ -16,7 +16,9 @@ use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 /**
- * @ORM\Entity()
+ * @ORM\Entity(
+ *     repositoryClass="MatutinoFilms\UserBundle\Repository\VideoRepository"
+ * )
  * @ORM\Table(
  *     name="`user_video`",
  *     indexes={
@@ -163,6 +165,7 @@ class Video
      *     name="image",
      *     type="string",
      *     length=250,
+     *     nullable=true,
      *     options={"default": "placeholder.jpg"}
      * )
      */

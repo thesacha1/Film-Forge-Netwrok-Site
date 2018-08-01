@@ -43,6 +43,7 @@ class AppKernel extends Kernel
             new Tmdb\SymfonyBundle\TmdbSymfonyBundle(),
             new Doctrine\Bundle\DoctrineCacheBundle\DoctrineCacheBundle(),
             new Avanzu\AdminThemeBundle\AvanzuAdminThemeBundle(),
+            new Presta\SitemapBundle\PrestaSitemapBundle(),
             # SHARED
             #new MatutinoFilms\ThemeBundle\ThemeBundle(),
             new MatutinoFilms\UserBundle\UserBundle(),

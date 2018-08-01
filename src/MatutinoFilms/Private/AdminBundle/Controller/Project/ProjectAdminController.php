@@ -16,8 +16,6 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 class ProjectAdminController extends BaseSortableCRUDController
 {
 
-    //exec("php bin/console cache:clear --env=prod");
-
     /**
      * Edit action.
      *
@@ -69,16 +67,9 @@ class ProjectAdminController extends BaseSortableCRUDController
                 $this->admin->setSubject($submittedObject);
 
                 try {
+
+
                     $existingObject = $this->admin->update($submittedObject);
-
-                   /* $process = new Process('/var/www/jonupton/matutino-films/bin/prod_cache.sh');
-                    $process->run();
-
-                    if (!$process->isSuccessful()) {
-                        throw new ProcessFailedException($process);
-                    }
-
-                    dump($process->getOutput());*/
 
                     if ($this->isXmlHttpRequest()) {
                         return $this->renderJson(array(

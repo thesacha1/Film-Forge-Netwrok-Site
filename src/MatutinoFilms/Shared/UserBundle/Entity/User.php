@@ -17,13 +17,20 @@ use MatutinoFilms\ProjectBundle\Entity\Project;
 use Sonata\UserBundle\Entity\BaseUser;
 use Sonata\UserBundle\Model\UserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
-use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 /**
- * @ORM\Entity()
+ * @ORM\Entity(
+ *     repositoryClass="MatutinoFilms\UserBundle\Repository\UserRepository"
+ * )
  * @ORM\Table(
- *     name="`fos_user_user`"
+ *     name="`fos_user_user`",
+ *     indexes={
+ *          @ORM\Index(
+ *              name="idx_search",
+ *              columns={"firstName", "lastName"}
+ *          )
+ *     }
  * )
  * @Vich\Uploadable
  */
@@ -66,16 +73,21 @@ class User extends BaseUser
      *     name="avatar",
      *     type="string",
      *     length=250,
-     *     options={"default": "tba.jpg"}
+     *     options={"default": "tba.jpg"},
+     *     nullable=true
      * )
      */
     protected $avatar;
 
     /**
-     * @Assert\File(mimeTypes={
-     *     "image/jpeg",
-     *     "image/png",
-     * })
+     * @Assert\Image(
+     *     mimeTypes={
+     *          "image/gif",
+     *          "image/png"
+     *     },
+     *     allowLandscape=false,
+     *     allowPortrait=false
+     * )
      * @Vich\UploadableField(
      *     mapping="user_avatar",
      *     fileNameProperty="avatar"
@@ -381,7 +393,7 @@ class User extends BaseUser
 
 
     /**
-     * ORM\ManyToMany(
+     * @ORM\ManyToMany(
      *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
      *     mappedBy="actors",
      *     fetch="EXTRA_LAZY"
@@ -390,7 +402,7 @@ class User extends BaseUser
     protected $actorProjects;
 
     /**
-     * ORM\ManyToMany(
+     * @ORM\ManyToMany(
      *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
      *     mappedBy="writers",
      *     fetch="EXTRA_LAZY"
@@ -421,10 +433,29 @@ class User extends BaseUser
      *     targetEntity="MatutinoFilms\UserBundle\Entity\Video",
      *     mappedBy="user",
      *     cascade={"persist", "remove"},
-     *     orphanRemoval=true
+     *     orphanRemoval=true,
+     *     fetch="EXTRA_LAZY"
      * )
      */
     protected $videos;
+
+    /**
+     * @ORM\Column(
+     *     name="claimed",
+     *     type="boolean",
+     *     options={"default": false}
+     * )
+     */
+    protected $claimed = false;
+
+    /**
+     * @ORM\Column(
+     *     name="profile_enabled",
+     *     type="boolean",
+     *     options={"default": true}
+     * )
+     */
+    protected $profileEnabled = true;
 
     /**
      * @ORM\Column(
@@ -469,6 +500,8 @@ class User extends BaseUser
         $this->collaboratorProjects = new ArrayCollection();
         $this->documents = new ArrayCollection();
         $this->videos = new ArrayCollection();
+
+        $this->avatar = 'tba.jpg';
 
         parent::__construct();
     }
@@ -621,7 +654,7 @@ class User extends BaseUser
         if (false === is_null($this->producerProjects)) {
             if ($this->producerProjects->count() > 0) {
                 foreach ($this->producerProjects as $project) {
-                    if (false === $projects->contains($project)) {
+                    if (false === $projects->contains($project) && $project->getEnabled() === true) {
                         $projects->add($project);
                     }
                 }
@@ -631,7 +664,7 @@ class User extends BaseUser
         if (false === is_null($this->directorProjects)) {
             if ($this->directorProjects->count() > 0) {
                 foreach ($this->directorProjects as $project) {
-                    if (false === $projects->contains($project)) {
+                    if (false === $projects->contains($project) && $project->getEnabled() === true) {
                         $projects->add($project);
                     }
                 }
@@ -641,7 +674,7 @@ class User extends BaseUser
         if (false === is_null($this->writerProjects)) {
             if ($this->writerProjects->count() > 0) {
                 foreach ($this->writerProjects as $project) {
-                    if (false === $projects->contains($project)) {
+                    if (false === $projects->contains($project) && $project->getEnabled() === true) {
                         $projects->add($project);
                     }
                 }
@@ -651,7 +684,7 @@ class User extends BaseUser
         if (false === is_null($this->actorProjects)) {
             if ($this->actorProjects->count() > 0) {
                 foreach ($this->actorProjects as $project) {
-                    if (false === $projects->contains($project)) {
+                    if (false === $projects->contains($project) && $project->getEnabled() === true) {
                         $projects->add($project);
                     }
                 }
@@ -661,14 +694,15 @@ class User extends BaseUser
         if (false === is_null($this->collaboratorProjects)) {
             if ($this->collaboratorProjects->count() > 0) {
                 foreach ($this->collaboratorProjects as $project) {
-                    if (false === $projects->contains($project)) {
+                    if (false === $projects->contains($project) && $project->getEnabled() === true) {
                         $projects->add($project);
                     }
                 }
             }
         }
 
-        return $projects;
+        $sort = new Criteria(null, ['position' => Criteria::ASC]);
+        return $projects->matching($sort);
     }
 
     /**
@@ -927,38 +961,6 @@ class User extends BaseUser
         if (true === $this->collaboratorProjects->contains($collaboratorProject)) {
             $this->collaboratorProjects->remove($collaboratorProject);
         }
-    }
-
-    /**
-     * @return mixed
-     */
-    public function getCreated()
-    {
-        return $this->created;
-    }
-
-    /**
-     * @param mixed $created
-     */
-    public function setCreated($created)
-    {
-        $this->created = $created;
-    }
-
-    /**
-     * @return mixed
-     */
-    public function getUpdated()
-    {
-        return $this->updated;
-    }
-
-    /**
-     * @param mixed $updated
-     */
-    public function setUpdated($updated)
-    {
-        $this->updated = $updated;
     }
 
     /**
@@ -1443,5 +1445,37 @@ class User extends BaseUser
         if ($avatarObject) {
             $this->updatedAt = new \DateTime('now');
         }
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getClaimed()
+    {
+        return $this->claimed;
+    }
+
+    /**
+     * @param mixed $claimed
+     */
+    public function setClaimed($claimed)
+    {
+        $this->claimed = $claimed;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getProfileEnabled()
+    {
+        return $this->profileEnabled;
+    }
+
+    /**
+     * @param mixed $profileEnabled
+     */
+    public function setProfileEnabled($profileEnabled)
+    {
+        $this->profileEnabled = $profileEnabled;
     }
 }

@@ -1,0 +1,16 @@
+.col.personal {
+  margin-left:20px;
+}
+
+.profile-edit {
+  margin-top:20px;
+}
+
+.profile-edit fieldset.name label {
+  width:100%;
+}
+
+.profile-edit .form-group {
+  clear:both;
+}
+

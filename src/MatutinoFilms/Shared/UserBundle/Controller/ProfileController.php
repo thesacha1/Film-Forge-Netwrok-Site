@@ -11,6 +11,7 @@
 
 namespace MatutinoFilms\UserBundle\Controller;
 
+
 use FOS\UserBundle\Event\FilterUserResponseEvent;
 use FOS\UserBundle\Event\FormEvent;
 use FOS\UserBundle\Event\GetResponseUserEvent;
@@ -23,9 +24,12 @@ use MatutinoFilms\UserBundle\Form\Type\ProfileType;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
+use JMS\DiExtraBundle\Annotation\Inject;
+use JMS\DiExtraBundle\Annotation\InjectParams;
+use JMS\DiExtraBundle\Annotation\Service;
 
 /**
  * Controller managing the user profile.
@@ -35,10 +39,24 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 class ProfileController extends BaseProfileController
 {
     /**
+     * @InjectParams({
+     *     "eventDispatcher" = @Inject("event_dispatcher"),
+     *     "formFactory" = @Inject("fos_user.profile.form.factory"),
+     *     "userManager" = @Inject("fos_user.user_manager")
+     * })
+     */
+    public function __construct(EventDispatcherInterface $eventDispatcher, FactoryInterface $formFactory, UserManagerInterface $userManager)
+    {
+        parent::__construct($eventDispatcher, $formFactory, $userManager);
+    }
+
+    /**
      * Show the user.
      */
     /**
-     * @Template(template="views/profile/show.html.twig")
+     * @Template(
+     *     template="views/profile/show.html.twig"
+     * )
      */
     public function showAction()
     {
@@ -59,15 +77,21 @@ class ProfileController extends BaseProfileController
     }
 
     /**
+     * @Route(
+     *     "profile/edit",
+     *     name="profile_edit"
+     * )
      * @Template(
      *     template="views/profile/edit.html.twig"
      * )
      */
     public function editAction(Request $request)
     {
+        $siteService = $this->get('mf.site.service.site');
+
         $entityManager = $this->getDoctrine()->getManager();
 
-        if (false === $siteInfo->getLoginEnabled()) {
+        if (false === $siteService->getSite()->getLoginEnabled()) {
             return $this->redirectToRoute('site_index');
         }
 

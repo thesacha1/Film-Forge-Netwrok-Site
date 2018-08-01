@@ -2,7 +2,7 @@
 <html>
 <head>
 
-    <title>{% block avanzu_login_title %}AdminLTE 2 | Log in{% endblock %}</title>
+    <title>{% block avanzu_login_title %}Network | Log in{% endblock %}</title>
 
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -32,7 +32,7 @@
 {% block avanzu_login_box %}
     <div class="login-box">
         <div class="login-logo">
-            <a href="{{ path('sonata_admin_dashboard') }}">{% block avanzu_logo_login %}<b>Admin</b>LTE{% endblock %}</a>
+            <a href="{{ path('sonata_admin_dashboard') }}">Network</a>
         </div>
         <!-- /.login-logo -->
         <div class="login-box-body">
@@ -85,7 +85,7 @@
                 </div>
                 <!-- /.social-auth-links -->
             {% endblock %}#}
-            {% block avanzu_login_actions %}
+            {#{% block avanzu_login_actions %}
                 {% block avanzu_login_action_password %}
                 <a href="#">
                     {{ 'I forgot my password'|trans({}, 'AvanzuAdminTheme') }}
@@ -97,7 +97,7 @@
                     {{ 'Register a new membership'|trans({}, 'AvanzuAdminTheme') }}
                 </a>
                 {% endblock avanzu_login_action_register %}
-            {% endblock %}
+            {% endblock %}#}
         </div>
         <!-- /.login-box-body -->
     </div>

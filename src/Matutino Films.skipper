@@ -1,0 +1,1398 @@
+<?xml version="1.0"?>
+<skipper version="3.2.13.1414" mvc="Symfony" orm="Doctrine2" name="Matutino Films" uuid="a2fe584e-a7e4-4ffb-80a3-cad4e0d2b511">
+  <module name="\MatutinoFilms/Public/SiteBundle/Entity" local-name="MatutinoFilms/Public/SiteBundle/Entity" namespace="\MatutinoFilms\SiteBundle\Entity" local-namespace="\MatutinoFilms\SiteBundle\Entity" export-format="Doctrine2Php" export-path="MatutinoFilms/Public/SiteBundle/Entity" uuid="1dced1e7-3e72-423e-b6e8-67690d6c9835">
+    <entity name="\MatutinoFilms\SiteBundle\Entity\Site" local-name="Site" namespace="\MatutinoFilms\SiteBundle\Entity" uuid="edac7e82-ed80-458d-896f-0c375706b3ec">
+      <field name="id" type="integer" required="true" primary="true" uuid="d412a8a7-8033-4d39-9d52-5262e3adcfc9">
+        <orm-attributes>
+          <attribute name="generator">
+            <attribute name="strategy">AUTO</attribute>
+          </attribute>
+        </orm-attributes>
+      </field>
+      <field name="title" type="string" size="150" uuid="5802efba-8185-4304-b395-20e56143c342">
+        <orm-attributes>
+          <attribute name="column">`title`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="slug" type="string" size="128" uuid="97c7c2fc-73da-4a15-a538-8fafa9e96df2">
+        <orm-attributes>
+          <attribute name="column">`slug`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="welcome" type="text" size="250" uuid="72fb34a2-c65b-4050-8d6c-4b5b2378f89b">
+        <orm-attributes>
+          <attribute name="column">`welcome`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="about" type="text" uuid="86211a75-1be3-4f62-a227-9f4ed14b4c3d">
+        <orm-attributes>
+          <attribute name="column">`about`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="address" type="string" size="250" uuid="5c6c9de1-e1ba-43af-9914-535715884833">
+        <orm-attributes>
+          <attribute name="column">`address`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="telephone" type="string" size="25" uuid="5ec220d2-0b74-47f3-8685-37f1dd53641e">
+        <orm-attributes>
+          <attribute name="column">`telephone`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="mobile" type="string" size="25" uuid="9bb3bb11-87b3-4b74-8c10-e3db91c811fe">
+        <orm-attributes>
+          <attribute name="column">`mobile`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="email" type="string" size="150" uuid="2702b0b8-6fc2-4109-9ccd-adf46c68e163">
+        <orm-attributes>
+          <attribute name="column">`email`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="imdb" type="string" size="150" uuid="2c4a2425-9898-4449-bf1b-fb7242984a37">
+        <orm-attributes>
+          <attribute name="column">`imdb`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="imdbType" type="string" size="150" uuid="a93848cc-c71c-4aad-84db-c3ab9e70d410">
+        <orm-attributes>
+          <attribute name="column">`imdb_type`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="twitter" type="string" size="150" uuid="65a4143d-38fe-4c47-819f-abe5b40008fd">
+        <orm-attributes>
+          <attribute name="column">`twitter`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="facebook" type="string" size="150" uuid="b609792f-95f0-42fb-b673-385ab2e4413a">
+        <orm-attributes>
+          <attribute name="column">`facebook`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="appearIn" type="string" size="150" uuid="a412a140-ac08-4f14-9318-a5699ffe2655">
+        <orm-attributes>
+          <attribute name="column">`appear_in`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="maintenanceMode" type="boolean" default="false" uuid="e710d074-c6ed-4978-be43-1aeed511447b">
+        <orm-attributes>
+          <attribute name="column">`maintenance_mode`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="imdbEnabled" type="boolean" default="false" uuid="7da18fdb-1d05-4658-bd2a-1914e92e61e3">
+        <orm-attributes>
+          <attribute name="column">`imdb_enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="twitterEnabled" type="boolean" default="false" uuid="1f27dac6-84e0-4d99-a50b-4f34dc55ff7f">
+        <orm-attributes>
+          <attribute name="column">`twitter_enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="facebookEnabled" type="boolean" default="false" uuid="93f27a6f-2676-4b4c-9f0a-d9d7c164af53">
+        <orm-attributes>
+          <attribute name="column">`facebook_enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="emailEnabled" type="boolean" default="false" uuid="db58418b-ec27-4fca-a397-658cc715a063">
+        <orm-attributes>
+          <attribute name="column">`email_enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="telephoneEnabled" type="boolean" default="false" uuid="319119c4-67a9-453a-a3b6-aa41008e40ba">
+        <orm-attributes>
+          <attribute name="column">`telephone_enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="appearInEnabled" type="boolean" default="false" uuid="c8189010-16ff-4b1e-88c0-1fe5d48422fe">
+        <orm-attributes>
+          <attribute name="column">`appear_in_enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="mobileEnabled" type="boolean" uuid="8147c69d-9067-4074-ae97-a34e360ec029">
+        <orm-attributes>
+          <attribute name="column">`mobile_enabled`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="loginEnabled" type="boolean" default="false" uuid="0f2f4e2c-a470-4c00-87d2-fdd63abe9c2b">
+        <orm-attributes>
+          <attribute name="column">login_enabled</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="documentEnabled" type="boolean" default="false" uuid="7ba0d260-d733-4604-8268-866a1e6fcddf">
+        <orm-attributes>
+          <attribute name="column">document_enabled</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <orm-attributes>
+        <attribute name="repository-class">MatutinoFilms\SiteBundle\Repository\SiteRepository</attribute>
+        <attribute name="table">`site`</attribute>
+        <attribute name="export-file-name">Site.php</attribute>
+        <attribute name="Gedmo">
+          <attribute name="Sluggable">
+            <attribute name="Slug">slug</attribute>
+            <attribute name="Updatable">true</attribute>
+            <attribute name="Fields">
+              <attribute name="Field">title</attribute>
+            </attribute>
+          </attribute>
+        </attribute>
+      </orm-attributes>
+    </entity>
+  </module>
+  <module name="\MatutinoFilms/Shared/DocumentBundle/Entity" local-name="MatutinoFilms/Shared/DocumentBundle/Entity" namespace="\MatutinoFilms\DocumentBundle\Entity" local-namespace="\MatutinoFilms\DocumentBundle\Entity" export-format="Doctrine2Php" export-path="MatutinoFilms/Shared/DocumentBundle/Entity" uuid="10540f55-7815-43e9-a50f-0333ad1b9a4e">
+    <entity name="\MatutinoFilms\DocumentBundle\Entity\Document" local-name="Document" namespace="\MatutinoFilms\DocumentBundle\Entity" uuid="dd1d648f-1c92-4f4d-9799-de8d3f0c394d">
+      <field name="id" type="integer" required="true" primary="true" uuid="27fd5f85-fa8b-4335-9bb6-1e134620cff7">
+        <orm-attributes>
+          <attribute name="generator">
+            <attribute name="strategy">AUTO</attribute>
+          </attribute>
+        </orm-attributes>
+      </field>
+      <field name="slug" type="string" size="128" uuid="a26deaad-54d5-4302-ac37-cca839362db1">
+        <orm-attributes>
+          <attribute name="column">`slug`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="title" type="string" size="150" uuid="886e4377-aa97-4164-9685-db5a70e910b9">
+        <orm-attributes>
+          <attribute name="column">`title`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="fileType" type="string" size="50" uuid="581787cf-d0a6-4af8-acfc-d4ed4413b101">
+        <orm-attributes>
+          <attribute name="column">`file_type`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="file" type="string" size="250" uuid="83deb5c8-a636-4427-8d31-cec23a67f911">
+        <orm-attributes>
+          <attribute name="column">`file`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="enabled" type="boolean" default="false" uuid="69128c20-afca-4f53-8a47-6def88d2d41a">
+        <orm-attributes>
+          <attribute name="column">`enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="updated" type="datetime" uuid="7fec13fe-9e88-4acd-8466-be58782582be">
+        <orm-attributes>
+          <attribute name="column">`updated`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="created" type="datetime" uuid="df3f2c1c-a89e-45ba-871b-57e31398c15c">
+        <orm-attributes>
+          <attribute name="column">`created`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="`project_id`" uuid="f3afe626-24c6-40d9-9db2-a456880df429"/>
+      <field name="`type_id`" uuid="98ef7ee6-d189-46be-9778-cf4c9ec773e7"/>
+      <index name="idx_enabled">
+        <index-field name="enabled"/>
+      </index>
+      <orm-attributes>
+        <attribute name="repository-class">MatutinoFilms\DocumentBundle\Repository\DocumentRepository</attribute>
+        <attribute name="table">`document`</attribute>
+        <attribute name="export-file-name">Document.php</attribute>
+        <attribute name="Gedmo">
+          <attribute name="Sluggable">
+            <attribute name="Slug">slug</attribute>
+            <attribute name="Updatable">true</attribute>
+            <attribute name="Fields">
+              <attribute name="Field">title</attribute>
+            </attribute>
+          </attribute>
+          <attribute name="Timestampable">
+            <attribute name="Fields">
+              <attribute name="Field">
+                <attribute name="Name">updated</attribute>
+                <attribute name="On">update</attribute>
+              </attribute>
+              <attribute name="Field">
+                <attribute name="Name">created</attribute>
+                <attribute name="On">create</attribute>
+              </attribute>
+            </attribute>
+          </attribute>
+        </attribute>
+      </orm-attributes>
+    </entity>
+    <association from="\MatutinoFilms\DocumentBundle\Entity\Document" to="\MatutinoFilms\ProjectBundle\Entity\Project" owner-alias="documents" inverse-alias="project" many-owner="true" many-inverse="false" uuid="3b0cb36e-8319-4543-b98b-cab66785e47b">
+      <association-field from="`project_id`" to="id"/>
+      <orm-attributes>
+        <attribute name="side-owning">
+          <attribute name="fetch">EAGER</attribute>
+        </attribute>
+        <attribute name="side-inverse">
+          <attribute name="cascade">
+            <attribute name="cascade-persist">true</attribute>
+          </attribute>
+        </attribute>
+      </orm-attributes>
+    </association>
+    <association from="\MatutinoFilms\DocumentBundle\Entity\Document" to="\MatutinoFilms\DocumentBundle\Entity\DocumentType" owner-alias="" inverse-alias="type" many-owner="true" many-inverse="false" uuid="fc675889-8f24-4578-9fe0-2c89cc4ed8a1">
+      <association-field from="`type_id`" to="id"/>
+      <orm-attributes>
+        <attribute name="side-owning">
+          <attribute name="fetch">EXTRA_LAZY</attribute>
+        </attribute>
+        <attribute name="side-inverse"/>
+      </orm-attributes>
+    </association>
+    <entity name="\MatutinoFilms\DocumentBundle\Entity\documents_users" local-name="documents_users" namespace="\MatutinoFilms\DocumentBundle\Entity" uuid="3c6945cd-5ae2-46c5-bb18-bf5364a8854f">
+      <field name="id" type="integer" required="true" unique="true" primary="true" uuid="28314673-038b-4f12-9654-8a0995350e02"/>
+      <field name="Document_id" type="integer" uuid="7ce1b5fa-5149-40b1-ad42-a5308c9fa4c7"/>
+      <field name="User_id" type="integer" uuid="6b68253e-9dcb-4108-9014-eb02dc8cc01b"/>
+    </entity>
+    <many-to-many mn-entity="\MatutinoFilms\DocumentBundle\Entity\documents_users" uuid="7c145882-0ac8-4862-a5ed-44a984b24b1b">
+      <many-to-many-entity name="\MatutinoFilms\DocumentBundle\Entity\Document" owning-side="true" alias="documents" uuid="4b0aeb92-62f8-46b8-a6cc-b6a6e2ef0500">
+        <many-to-many-field from="Document_id" to="id"/>
+        <orm-attributes>
+          <attribute name="fetch">EXTRA_LAZY</attribute>
+        </orm-attributes>
+      </many-to-many-entity>
+      <many-to-many-entity name="\MatutinoFilms\UserBundle\Entity\User" owning-side="false" alias="users" uuid="d55460ee-1621-492b-a0f5-f4a5eaff33df">
+        <many-to-many-field from="User_id" to="id"/>
+        <orm-attributes>
+          <attribute name="fetch">EXTRA_LAZY</attribute>
+        </orm-attributes>
+      </many-to-many-entity>
+    </many-to-many>
+    <entity name="\MatutinoFilms\DocumentBundle\Entity\DocumentType" local-name="DocumentType" namespace="\MatutinoFilms\DocumentBundle\Entity" uuid="f3173d8d-5ffa-42c8-a33d-53e780abf04f">
+      <field name="id" type="integer" required="true" primary="true" uuid="8ba55904-2bb6-4730-9d1a-5b3a231bf9bb">
+        <orm-attributes>
+          <attribute name="generator">
+            <attribute name="strategy">AUTO</attribute>
+          </attribute>
+        </orm-attributes>
+      </field>
+      <field name="slug" type="string" size="128" uuid="bf77296f-0f46-43cd-bdee-11ef0ee5dfa6">
+        <orm-attributes>
+          <attribute name="column">`slug`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="label" type="string" size="150" uuid="9005fe7f-709a-4cf3-8565-22dbe6dcbfa4">
+        <orm-attributes>
+          <attribute name="column">`label`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="enabled" type="boolean" default="false" uuid="7520ec59-e59e-4ab8-bc28-5c26b540d321">
+        <orm-attributes>
+          <attribute name="column">`enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="updated" type="datetime" uuid="2f038cf5-0e95-40cd-bb07-d411ba40e685">
+        <orm-attributes>
+          <attribute name="column">`updated`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="created" type="datetime" uuid="020f335c-e5ef-495e-a79c-5af0445759c5">
+        <orm-attributes>
+          <attribute name="column">`created`</attribute>
+        </orm-attributes>
+      </field>
+      <index name="find_enabled">
+        <index-field name="enabled"/>
+      </index>
+      <orm-attributes>
+        <attribute name="table">`document_type`</attribute>
+        <attribute name="export-file-name">DocumentType.php</attribute>
+        <attribute name="Gedmo">
+          <attribute name="Sluggable">
+            <attribute name="Slug">slug</attribute>
+            <attribute name="Updatable">true</attribute>
+            <attribute name="Fields">
+              <attribute name="Field">label</attribute>
+            </attribute>
+          </attribute>
+          <attribute name="Timestampable">
+            <attribute name="Fields">
+              <attribute name="Field">
+                <attribute name="Name">updated</attribute>
+                <attribute name="On">update</attribute>
+              </attribute>
+              <attribute name="Field">
+                <attribute name="Name">created</attribute>
+                <attribute name="On">create</attribute>
+              </attribute>
+            </attribute>
+          </attribute>
+        </attribute>
+      </orm-attributes>
+    </entity>
+  </module>
+  <module name="\MatutinoFilms/Shared/ProjectBundle/Entity" local-name="MatutinoFilms/Shared/ProjectBundle/Entity" namespace="\MatutinoFilms\ProjectBundle\Entity" local-namespace="\MatutinoFilms\ProjectBundle\Entity" export-format="Doctrine2Php" export-path="MatutinoFilms/Shared/ProjectBundle/Entity" uuid="a195e8bf-20bf-4fae-8bad-85bbdcbafa9d">
+    <entity name="\MatutinoFilms\ProjectBundle\Entity\Project" local-name="Project" namespace="\MatutinoFilms\ProjectBundle\Entity" uuid="10524846-1e9b-4fae-a587-ebfd56ef271d">
+      <field name="id" type="integer" required="true" primary="true" uuid="110c64e8-8e90-41f2-87ec-828e990c25c8">
+        <orm-attributes>
+          <attribute name="generator">
+            <attribute name="strategy">AUTO</attribute>
+          </attribute>
+        </orm-attributes>
+      </field>
+      <field name="slug" type="string" size="128" uuid="be6bef4d-ec7b-4deb-a5c1-022d5fe2f8f6">
+        <orm-attributes>
+          <attribute name="column">`slug`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="title" type="string" size="150" uuid="9ea74c00-fbd1-439a-9243-67ba382900a3">
+        <orm-attributes>
+          <attribute name="column">`title`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="subTitle" type="string" size="150" uuid="8556e612-8c97-478a-a343-c4b787746062">
+        <orm-attributes>
+          <attribute name="column">`sub_title`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="logLine" type="text" uuid="7dc56147-2630-4d12-a74d-32335af4afcf">
+        <orm-attributes>
+          <attribute name="column">`log_line`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="micrositeEnabled" type="boolean" default="false" uuid="795d7254-986e-4c6b-aded-cfee42705e00">
+        <orm-attributes>
+          <attribute name="column">`microsite_enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="micrositeTemplate" type="string" size="100" uuid="684232bc-ef6f-4e9d-b5c0-11616ba59cdc">
+        <orm-attributes>
+          <attribute name="column">`microsite_template`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="micrositeStyle" type="string" size="100" uuid="7a5bfbeb-6a44-406d-8dac-792a7d71086f">
+        <orm-attributes>
+          <attribute name="column">`microsite_style`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="micrositeScript" type="string" size="100" uuid="37b72ea0-07a9-4d8c-a848-987461713195">
+        <orm-attributes>
+          <attribute name="column">`microsite_script`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="micrositeBackground" type="string" size="100" uuid="7a070d65-88a7-4b28-bd48-c17962284c9b">
+        <orm-attributes>
+          <attribute name="column">`microsite_background`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="synopsis" type="text" uuid="3d223d4f-7a1b-41cc-bfa5-55de51366e85">
+        <orm-attributes>
+          <attribute name="column">`synopsis`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="poster" type="string" size="250" uuid="11be6503-5353-4017-a032-314c0dba6a4a">
+        <orm-attributes>
+          <attribute name="column">`poster`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="videoPlaceholder" type="string" size="250" uuid="349e9f72-8d55-42f4-85e3-c75665212c8e">
+        <orm-attributes>
+          <attribute name="column">`video_placeholder`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="videoType" type="string" size="250" uuid="743f8db8-5dac-42dd-b02a-c009e2ca2d1b">
+        <orm-attributes>
+          <attribute name="column">`video_type`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="code" type="string" size="250" uuid="76069231-1c2c-43cb-92cc-4ce31252b8e9">
+        <orm-attributes>
+          <attribute name="column">`code`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="feature" type="boolean" default="false" uuid="63625b80-f1a3-40f5-82ed-e24a877dee97">
+        <orm-attributes>
+          <attribute name="column">`feature`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="position" type="integer" uuid="c9a50415-a0ff-47d7-aafd-550acafd1b3f">
+        <orm-attributes>
+          <attribute name="column">position</attribute>
+        </orm-attributes>
+      </field>
+      <field name="enabled" type="boolean" default="false" uuid="eb39e650-26c5-44d6-9ab0-88478779a6da">
+        <orm-attributes>
+          <attribute name="column">`enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="archived" type="boolean" default="false" uuid="9721ebf2-ca83-456b-942c-84aa9d2ed439">
+        <orm-attributes>
+          <attribute name="column">archived</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="private" type="boolean" default="false" uuid="5fc42037-9b55-4a69-a11f-c22553c59e4c">
+        <orm-attributes>
+          <attribute name="column">`private`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="releaseDate" type="datetime" default="NULL" uuid="578e9029-1d27-4acd-aa33-ae5741247590">
+        <orm-attributes>
+          <attribute name="column">`release_date`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="updated" type="datetime" uuid="7014d436-2204-44e7-872a-523d9ca4becb">
+        <orm-attributes>
+          <attribute name="column">`updated`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="created" type="datetime" uuid="a128d2c0-d5e1-4e4b-acf9-4eb4839678c5">
+        <orm-attributes>
+          <attribute name="column">`created`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="`format_id`" uuid="46676e97-f0da-4151-bfa0-dad1c9f99d2e"/>
+      <field name="`rating_id`" uuid="a0dd644e-f80b-4e0b-ba80-1310b3fa8aa0"/>
+      <field name="`status_id`" uuid="e9396b66-bfc4-411f-a45b-1048f27c3147"/>
+      <index name="find_enabled">
+        <index-field name="enabled"/>
+      </index>
+      <orm-attributes>
+        <attribute name="repository-class">MatutinoFilms\ProjectBundle\Repository\ProjectRepository</attribute>
+        <attribute name="table">`project`</attribute>
+        <attribute name="export-file-name">Project.php</attribute>
+        <attribute name="Gedmo">
+          <attribute name="Sluggable">
+            <attribute name="Slug">slug</attribute>
+            <attribute name="Updatable">true</attribute>
+            <attribute name="Fields">
+              <attribute name="Field">title</attribute>
+              <attribute name="Field">subTitle</attribute>
+            </attribute>
+          </attribute>
+          <attribute name="Timestampable">
+            <attribute name="Fields">
+              <attribute name="Field">
+                <attribute name="Name">updated</attribute>
+                <attribute name="On">update</attribute>
+              </attribute>
+              <attribute name="Field">
+                <attribute name="Name">created</attribute>
+                <attribute name="On">create</attribute>
+              </attribute>
+            </attribute>
+          </attribute>
+          <attribute name="Sortable">
+            <attribute name="SortablePosition">position</attribute>
+          </attribute>
+        </attribute>
+      </orm-attributes>
+    </entity>
+    <association from="\MatutinoFilms\ProjectBundle\Entity\Project" to="\MatutinoFilms\ProjectBundle\Entity\ProjectFormat" owner-alias="" inverse-alias="format" many-owner="true" many-inverse="false" uuid="5a389859-8836-457e-9150-feeb224594ee">
+      <association-field from="`format_id`" to="id"/>
+      <orm-attributes>
+        <attribute name="side-owning">
+          <attribute name="cascade">
+            <attribute name="cascade-persist">true</attribute>
+          </attribute>
+          <attribute name="fetch">EAGER</attribute>
+        </attribute>
+        <attribute name="side-inverse"/>
+      </orm-attributes>
+    </association>
+    <association from="\MatutinoFilms\ProjectBundle\Entity\Project" to="\MatutinoFilms\ProjectBundle\Entity\ProjectRating" owner-alias="" inverse-alias="rating" many-owner="true" many-inverse="false" uuid="410e83bd-9b8c-4b23-9053-fae4c4ddda13">
+      <association-field from="`rating_id`" to="id"/>
+      <orm-attributes>
+        <attribute name="side-owning">
+          <attribute name="cascade">
+            <attribute name="cascade-persist">true</attribute>
+          </attribute>
+          <attribute name="fetch">EAGER</attribute>
+        </attribute>
+        <attribute name="side-inverse"/>
+      </orm-attributes>
+    </association>
+    <association from="\MatutinoFilms\ProjectBundle\Entity\Project" to="\MatutinoFilms\ProjectBundle\Entity\ProjectStatus" owner-alias="" inverse-alias="status" many-owner="true" many-inverse="false" uuid="6721bede-483f-46ae-8d56-0059127d65f5">
+      <association-field from="`status_id`" to="`id`"/>
+      <orm-attributes>
+        <attribute name="side-owning">
+          <attribute name="cascade">
+            <attribute name="cascade-persist">true</attribute>
+          </attribute>
+          <attribute name="fetch">EAGER</attribute>
+        </attribute>
+        <attribute name="side-inverse"/>
+      </orm-attributes>
+    </association>
+    <entity name="\MatutinoFilms\ProjectBundle\Entity\rel_projects_audiences" local-name="rel_projects_audiences" namespace="\MatutinoFilms\ProjectBundle\Entity" uuid="2b210005-5e28-404c-8473-7415a651ff25">
+      <field name="id" type="integer" required="true" unique="true" primary="true" uuid="c2d998f9-a21c-4ee0-ad22-7005e8680188"/>
+      <field name="Project_id" type="integer" uuid="450bf936-b85c-4b83-a18f-6be19d41e7a3"/>
+      <field name="ProjectAudience_id" type="integer" uuid="68b5fc75-e1da-4f09-b4cd-9b832eaf098f"/>
+    </entity>
+    <many-to-many mn-entity="\MatutinoFilms\ProjectBundle\Entity\rel_projects_audiences" uuid="75af924a-4a81-4630-9c8f-48b32a6fc220">
+      <many-to-many-entity name="\MatutinoFilms\ProjectBundle\Entity\Project" owning-side="true" uuid="37fdbd3f-d0de-4b78-b059-a5515368882c">
+        <many-to-many-field from="Project_id" to="id"/>
+        <orm-attributes>
+          <attribute name="cascade">
+            <attribute name="cascade-persist">true</attribute>
+          </attribute>
+          <attribute name="fetch">EXTRA_LAZY</attribute>
+        </orm-attributes>
+      </many-to-many-entity>
+      <many-to-many-entity name="\MatutinoFilms\ProjectBundle\Entity\ProjectAudience" owning-side="false" alias="audiences" uuid="7df5416d-78ff-42cb-a2a6-2a56a1248b49">
+        <many-to-many-field from="ProjectAudience_id" to="id"/>
+      </many-to-many-entity>
+    </many-to-many>
+    <entity name="\MatutinoFilms\ProjectBundle\Entity\rel_projects_genres" local-name="rel_projects_genres" namespace="\MatutinoFilms\ProjectBundle\Entity" uuid="45b647ae-f503-4fa9-8f3f-f0e2b18e7832">
+      <field name="id" type="integer" required="true" unique="true" primary="true" uuid="072467aa-8f69-48cf-a5d5-ee74142a128e"/>
+      <field name="Project_id" type="integer" uuid="6b7410ad-74ca-4dc6-b249-fcb321bfdceb"/>
+      <field name="ProjectGenre_id" type="integer" uuid="063bbcd9-46c5-4277-851b-0c01b5b065eb"/>
+    </entity>
+    <many-to-many mn-entity="\MatutinoFilms\ProjectBundle\Entity\rel_projects_genres" uuid="1705940a-6847-4095-bebe-79f3bb1dbbdb">
+      <many-to-many-entity name="\MatutinoFilms\ProjectBundle\Entity\Project" owning-side="true" uuid="357cdde9-dce6-4d8e-a5b3-bfb818751ef0">
+        <many-to-many-field from="Project_id" to="id"/>
+        <orm-attributes>
+          <attribute name="fetch">EXTRA_LAZY</attribute>
+        </orm-attributes>
+      </many-to-many-entity>
+      <many-to-many-entity name="\MatutinoFilms\ProjectBundle\Entity\ProjectGenre" owning-side="false" alias="genres" uuid="f1117a3a-d488-463d-9b1d-53ca87ed2777">
+        <many-to-many-field from="ProjectGenre_id" to="id"/>
+      </many-to-many-entity>
+    </many-to-many>
+    <entity name="\MatutinoFilms\ProjectBundle\Entity\rel_projects_directors" local-name="rel_projects_directors" namespace="\MatutinoFilms\ProjectBundle\Entity" uuid="d401f5b2-20dc-4100-b930-dc48731e86ea">
+      <field name="id" type="integer" required="true" unique="true" primary="true" uuid="53b82251-23f3-4b31-8342-2b363a778b60"/>
+      <field name="Project_id" type="integer" uuid="64571523-9fa5-41b1-9426-81b3a46c42a9"/>
+      <field name="User_id" type="integer" uuid="e7b9499f-ba5b-42f0-aaef-0790cfc8703d"/>
+    </entity>
+    <many-to-many mn-entity="\MatutinoFilms\ProjectBundle\Entity\rel_projects_directors" uuid="2c8ffd0e-6fb8-46d5-ad8e-24facfdba438">
+      <many-to-many-entity name="\MatutinoFilms\ProjectBundle\Entity\Project" owning-side="true" alias="directorProjects" uuid="92e0ea02-ea40-41ac-a66b-04db643ecd4b">
+        <many-to-many-field from="Project_id" to="id"/>
+        <orm-attributes>
+          <attribute name="fetch">EXTRA_LAZY</attribute>
+        </orm-attributes>
+      </many-to-many-entity>
+      <many-to-many-entity name="\MatutinoFilms\UserBundle\Entity\User" owning-side="false" alias="directors" uuid="79bb5da5-a350-4c1b-b9c3-d5a539af0e5a">
+        <many-to-many-field from="User_id" to="id"/>
+        <orm-attributes>
+          <attribute name="fetch">EXTRA_LAZY</attribute>
+        </orm-attributes>
+      </many-to-many-entity>
+    </many-to-many>
+    <entity name="\MatutinoFilms\ProjectBundle\Entity\rel_projects_producers" local-name="rel_projects_producers" namespace="\MatutinoFilms\ProjectBundle\Entity" uuid="f028d1ef-8a99-4c63-92a5-39a01a23a620">
+      <field name="id" type="integer" required="true" unique="true" primary="true" uuid="b24a03d6-77c3-4f6a-903d-8b2fb44a47ea"/>
+      <field name="Project_id" type="integer" uuid="0f707907-c97d-4d59-8706-7c87cf32a983"/>
+      <field name="User_id" type="integer" uuid="5a7a693f-80bd-4bde-b950-9ef70bde2153"/>
+    </entity>
+    <many-to-many mn-entity="\MatutinoFilms\ProjectBundle\Entity\rel_projects_producers" uuid="ef46b4ba-300c-48c9-96e7-908ceb58d3d1">
+      <many-to-many-entity name="\MatutinoFilms\ProjectBundle\Entity\Project" owning-side="true" alias="producerProjects" uuid="c829585a-cb75-4773-a609-a00cf14c76b9">
+        <many-to-many-field from="Project_id" to="id"/>
+        <orm-attributes>
+          <attribute name="fetch">EXTRA_LAZY</attribute>
+        </orm-attributes>
+      </many-to-many-entity>
+      <many-to-many-entity name="\MatutinoFilms\UserBundle\Entity\User" owning-side="false" alias="producers" uuid="96847600-cb2a-433d-bc95-7203bedaad2f">
+        <many-to-many-field from="User_id" to="id"/>
+        <orm-attributes>
+          <attribute name="fetch">EXTRA_LAZY</attribute>
+        </orm-attributes>
+      </many-to-many-entity>
+    </many-to-many>
+    <entity name="\MatutinoFilms\ProjectBundle\Entity\rel_projects_actors" local-name="rel_projects_actors" namespace="\MatutinoFilms\ProjectBundle\Entity" uuid="b47c7f36-4bd9-4cab-b577-a9d5ecaf50f7">
+      <field name="id" type="integer" required="true" unique="true" primary="true" uuid="1ef33431-d62a-4fc4-90a4-71865c4dd8a4"/>
+      <field name="Project_id" type="integer" uuid="f02708f3-4a59-434e-a492-47afa7c5bd1b"/>
+      <field name="User_id" type="integer" uuid="1da5f825-3548-42e0-91ba-345ad940941d"/>
+    </entity>
+    <many-to-many mn-entity="\MatutinoFilms\ProjectBundle\Entity\rel_projects_actors" uuid="b68f6e6f-9b58-46f9-a9bd-3c4148f47815">
+      <many-to-many-entity name="\MatutinoFilms\ProjectBundle\Entity\Project" owning-side="true" alias="actorProjects" uuid="71ff4ec0-4d8b-4b67-a18f-f0c134a1327b">
+        <many-to-many-field from="Project_id" to="id"/>
+        <orm-attributes>
+          <attribute name="fetch">EXTRA_LAZY</attribute>
+        </orm-attributes>
+      </many-to-many-entity>
+      <many-to-many-entity name="\MatutinoFilms\UserBundle\Entity\User" owning-side="false" alias="actors" uuid="b2440ac7-5ae9-4296-aff6-d24ea18883c5">
+        <many-to-many-field from="User_id" to="id"/>
+      </many-to-many-entity>
+    </many-to-many>
+    <entity name="\MatutinoFilms\ProjectBundle\Entity\rel_projects_writers" local-name="rel_projects_writers" namespace="\MatutinoFilms\ProjectBundle\Entity" uuid="56fb74a9-071a-4374-98b2-558b1299b93e">
+      <field name="id" type="integer" required="true" unique="true" primary="true" uuid="78c9d759-58c1-4a71-8dcb-58af501786cc"/>
+      <field name="Project_id" type="integer" uuid="bc039948-86bb-4c84-afc1-843ed89837dd"/>
+      <field name="User_id" type="integer" uuid="5325b782-cad0-450b-b89d-373fb5e96c75"/>
+    </entity>
+    <many-to-many mn-entity="\MatutinoFilms\ProjectBundle\Entity\rel_projects_writers" uuid="d1f93dfe-86b3-40c4-a9fe-ac94525b5ab4">
+      <many-to-many-entity name="\MatutinoFilms\ProjectBundle\Entity\Project" owning-side="true" alias="writerProjects" uuid="3ad88666-b47a-4903-9870-2640048a23c2">
+        <many-to-many-field from="Project_id" to="id"/>
+        <orm-attributes>
+          <attribute name="fetch">EXTRA_LAZY</attribute>
+        </orm-attributes>
+      </many-to-many-entity>
+      <many-to-many-entity name="\MatutinoFilms\UserBundle\Entity\User" owning-side="false" alias="writers" uuid="6371f503-cf7d-40ed-bae6-ce7c36c4aec4">
+        <many-to-many-field from="User_id" to="id"/>
+      </many-to-many-entity>
+    </many-to-many>
+    <entity name="\MatutinoFilms\ProjectBundle\Entity\rel_projects_collaborators" local-name="rel_projects_collaborators" namespace="\MatutinoFilms\ProjectBundle\Entity" uuid="efec9efa-41ee-4d6d-b8ec-5842757009c9">
+      <field name="id" type="integer" required="true" unique="true" primary="true" uuid="b4167c81-3b94-42f2-a245-33bc6207e032"/>
+      <field name="Project_id" type="integer" uuid="7808d4f0-a1bf-4348-a257-816d5a4d0179"/>
+      <field name="User_id" type="integer" uuid="61a77385-6926-446a-885b-71a30912dd4c"/>
+    </entity>
+    <many-to-many mn-entity="\MatutinoFilms\ProjectBundle\Entity\rel_projects_collaborators" uuid="a5c84f35-6569-4737-a76f-8f0d9aee9b20">
+      <many-to-many-entity name="\MatutinoFilms\ProjectBundle\Entity\Project" owning-side="true" alias="collaboratorProjects" uuid="14b56a56-24f6-4aaf-834f-346625b51deb">
+        <many-to-many-field from="Project_id" to="id"/>
+        <orm-attributes>
+          <attribute name="fetch">EXTRA_LAZY</attribute>
+        </orm-attributes>
+      </many-to-many-entity>
+      <many-to-many-entity name="\MatutinoFilms\UserBundle\Entity\User" owning-side="false" alias="collaborators" uuid="88e51123-858d-4afa-b3a1-fec491fb2cb0">
+        <many-to-many-field from="User_id" to="id"/>
+        <orm-attributes>
+          <attribute name="fetch">EXTRA_LAZY</attribute>
+        </orm-attributes>
+      </many-to-many-entity>
+    </many-to-many>
+    <entity name="\MatutinoFilms\ProjectBundle\Entity\ProjectAudience" local-name="ProjectAudience" namespace="\MatutinoFilms\ProjectBundle\Entity" uuid="ac35c103-5c59-4cd0-ae5f-ab2f4d3e9658">
+      <field name="id" type="integer" required="true" primary="true" uuid="c9fe33c1-9f29-46cc-85f7-d3b07c5d6991">
+        <orm-attributes>
+          <attribute name="generator">
+            <attribute name="strategy">AUTO</attribute>
+          </attribute>
+        </orm-attributes>
+      </field>
+      <field name="slug" type="string" size="128" uuid="d1a27ecc-8b2f-4e22-93fb-7166edbec722">
+        <orm-attributes>
+          <attribute name="column">`slug`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="label" type="string" size="150" uuid="436b1845-3072-4493-9ff5-02cfb5ddd81d">
+        <orm-attributes>
+          <attribute name="column">`label`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="enabled" type="boolean" default="false" uuid="88bd44d8-810d-4e41-b831-8a506ecfa23c">
+        <orm-attributes>
+          <attribute name="column">`enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="updated" type="datetime" uuid="e515777c-f95e-4154-a935-f0c0602c7095">
+        <orm-attributes>
+          <attribute name="column">`updated`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="created" type="datetime" uuid="f7978afc-bca5-406f-a047-0acf45df6503">
+        <orm-attributes>
+          <attribute name="column">`created`</attribute>
+        </orm-attributes>
+      </field>
+      <index name="idx_slug">
+        <index-field name="slug"/>
+      </index>
+      <index name="idx_enabled">
+        <index-field name="enabled"/>
+      </index>
+      <index name="idx_slug_enabled">
+        <index-field name="slug"/>
+        <index-field name="enabled"/>
+      </index>
+      <orm-attributes>
+        <attribute name="repository-class">MatutinoFilms\ProjectBundle\Repository\ProjectAudienceRepository</attribute>
+        <attribute name="table">`project_audience`</attribute>
+        <attribute name="export-file-name">ProjectAudience.php</attribute>
+        <attribute name="Gedmo">
+          <attribute name="Sluggable">
+            <attribute name="Slug">slug</attribute>
+            <attribute name="Updatable">true</attribute>
+            <attribute name="Fields">
+              <attribute name="Field">label</attribute>
+            </attribute>
+          </attribute>
+          <attribute name="Timestampable">
+            <attribute name="Fields">
+              <attribute name="Field">
+                <attribute name="Name">updated</attribute>
+                <attribute name="On">update</attribute>
+              </attribute>
+              <attribute name="Field">
+                <attribute name="Name">created</attribute>
+                <attribute name="On">create</attribute>
+              </attribute>
+            </attribute>
+          </attribute>
+        </attribute>
+      </orm-attributes>
+    </entity>
+    <entity name="\MatutinoFilms\ProjectBundle\Entity\ProjectFormat" local-name="ProjectFormat" namespace="\MatutinoFilms\ProjectBundle\Entity" uuid="cb88169d-0f97-4c1d-b1e6-4456d4585c65">
+      <field name="id" type="integer" required="true" primary="true" uuid="3b47ed8b-1dc8-4759-b88d-7918c6e0d9aa">
+        <orm-attributes>
+          <attribute name="generator">
+            <attribute name="strategy">AUTO</attribute>
+          </attribute>
+        </orm-attributes>
+      </field>
+      <field name="slug" type="string" size="128" uuid="b635f5df-6ff5-4ddf-a197-cdb8e4c00f21">
+        <orm-attributes>
+          <attribute name="column">`slug`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="label" type="string" size="150" uuid="05ae1f43-643e-47c2-aeb1-a6679cd94248">
+        <orm-attributes>
+          <attribute name="column">`label`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="enabled" type="boolean" default="false" uuid="3c8ec551-0ed8-4ad9-9239-8a25554b6a1a">
+        <orm-attributes>
+          <attribute name="column">`enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="updated" type="datetime" uuid="44785e8c-38c5-4742-a50f-dbe2cc079d61">
+        <orm-attributes>
+          <attribute name="column">`updated`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="created" type="datetime" uuid="decb9bf2-e88a-411e-9a6f-0c668eda8811">
+        <orm-attributes>
+          <attribute name="column">`created`</attribute>
+        </orm-attributes>
+      </field>
+      <index name="idx_enabled">
+        <index-field name="enabled"/>
+      </index>
+      <orm-attributes>
+        <attribute name="table">`project_format`</attribute>
+        <attribute name="export-file-name">ProjectFormat.php</attribute>
+        <attribute name="Gedmo">
+          <attribute name="Sluggable">
+            <attribute name="Slug">slug</attribute>
+            <attribute name="Updatable">true</attribute>
+            <attribute name="Fields">
+              <attribute name="Field">label</attribute>
+            </attribute>
+          </attribute>
+          <attribute name="Timestampable">
+            <attribute name="Fields">
+              <attribute name="Field">
+                <attribute name="Name">updated</attribute>
+                <attribute name="On">update</attribute>
+              </attribute>
+              <attribute name="Field">
+                <attribute name="Name">created</attribute>
+                <attribute name="On">create</attribute>
+              </attribute>
+            </attribute>
+          </attribute>
+        </attribute>
+      </orm-attributes>
+    </entity>
+    <entity name="\MatutinoFilms\ProjectBundle\Entity\ProjectGenre" local-name="ProjectGenre" namespace="\MatutinoFilms\ProjectBundle\Entity" uuid="5182013f-7cb5-465a-a532-833e118fdc23">
+      <field name="id" type="integer" required="true" primary="true" uuid="08ce8957-d59f-4af9-bf70-5fb5111bee6e">
+        <orm-attributes>
+          <attribute name="generator">
+            <attribute name="strategy">AUTO</attribute>
+          </attribute>
+        </orm-attributes>
+      </field>
+      <field name="slug" type="string" size="128" uuid="5a65e030-d63f-4d39-8dd0-9fd417145d4b">
+        <orm-attributes>
+          <attribute name="column">`slug`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="label" type="string" size="150" uuid="c82c9daa-1f4a-4231-83e6-e72855b28f86">
+        <orm-attributes>
+          <attribute name="column">`label`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="enabled" type="boolean" default="false" uuid="56208b26-7d60-4cd9-a3e0-a867af50284d">
+        <orm-attributes>
+          <attribute name="column">`enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="updated" type="datetime" uuid="6875db90-bdac-4ea0-973c-95875a1d08e8">
+        <orm-attributes>
+          <attribute name="column">`updated`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="created" type="datetime" uuid="4a651220-f218-494e-ac9f-36ddfd3d6e6f">
+        <orm-attributes>
+          <attribute name="column">`created`</attribute>
+        </orm-attributes>
+      </field>
+      <index name="idx_enabled">
+        <index-field name="enabled"/>
+      </index>
+      <index name="idx_slug_enabled">
+        <index-field name="slug"/>
+        <index-field name="enabled"/>
+      </index>
+      <orm-attributes>
+        <attribute name="repository-class">MatutinoFilms\ProjectBundle\Repository\ProjectGenreRepository</attribute>
+        <attribute name="table">`project_genre`</attribute>
+        <attribute name="export-file-name">ProjectGenre.php</attribute>
+        <attribute name="Gedmo">
+          <attribute name="Sluggable">
+            <attribute name="Slug">slug</attribute>
+            <attribute name="Updatable">true</attribute>
+            <attribute name="Fields">
+              <attribute name="Field">label</attribute>
+            </attribute>
+          </attribute>
+          <attribute name="Timestampable">
+            <attribute name="Fields">
+              <attribute name="Field">
+                <attribute name="Name">updated</attribute>
+                <attribute name="On">update</attribute>
+              </attribute>
+              <attribute name="Field">
+                <attribute name="Name">created</attribute>
+                <attribute name="On">create</attribute>
+              </attribute>
+            </attribute>
+          </attribute>
+        </attribute>
+      </orm-attributes>
+    </entity>
+    <entity name="\MatutinoFilms\ProjectBundle\Entity\ProjectRating" local-name="ProjectRating" namespace="\MatutinoFilms\ProjectBundle\Entity" uuid="9b407a5e-8ce1-4cfb-9bee-b823b7a7c4fe">
+      <field name="id" type="integer" required="true" primary="true" uuid="8ff3ca68-cb24-47bd-b7ba-bd694fbe358a">
+        <orm-attributes>
+          <attribute name="generator">
+            <attribute name="strategy">AUTO</attribute>
+          </attribute>
+        </orm-attributes>
+      </field>
+      <field name="slug" type="string" size="128" uuid="54414933-b663-4863-a521-e63572f6bca7">
+        <orm-attributes>
+          <attribute name="column">`slug`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="label" type="string" size="150" uuid="ab3e5148-34c1-48da-a4b8-f94e6d999421">
+        <orm-attributes>
+          <attribute name="column">`label`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="enabled" type="boolean" default="false" uuid="16c30794-53b5-4aea-9915-721296050a60">
+        <orm-attributes>
+          <attribute name="column">`enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="updated" type="datetime" uuid="a8a4d6c4-23e4-4b4a-bebd-cf3c9a8dc035">
+        <orm-attributes>
+          <attribute name="column">`updated`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="created" type="datetime" uuid="88683a0b-cb3d-46bd-af67-633c17a1d820">
+        <orm-attributes>
+          <attribute name="column">`created`</attribute>
+        </orm-attributes>
+      </field>
+      <index name="idx_enabled">
+        <index-field name="enabled"/>
+      </index>
+      <orm-attributes>
+        <attribute name="table">`project_rating`</attribute>
+        <attribute name="export-file-name">ProjectRating.php</attribute>
+        <attribute name="Gedmo">
+          <attribute name="Sluggable">
+            <attribute name="Slug">slug</attribute>
+            <attribute name="Updatable">true</attribute>
+            <attribute name="Fields">
+              <attribute name="Field">label</attribute>
+            </attribute>
+          </attribute>
+          <attribute name="Timestampable">
+            <attribute name="Fields">
+              <attribute name="Field">
+                <attribute name="Name">updated</attribute>
+                <attribute name="On">update</attribute>
+              </attribute>
+              <attribute name="Field">
+                <attribute name="Name">created</attribute>
+                <attribute name="On">create</attribute>
+              </attribute>
+            </attribute>
+          </attribute>
+        </attribute>
+      </orm-attributes>
+    </entity>
+    <entity name="\MatutinoFilms\ProjectBundle\Entity\ProjectStatus" local-name="ProjectStatus" namespace="\MatutinoFilms\ProjectBundle\Entity" uuid="c9744123-f9cc-48de-a4b0-5d13db11d309">
+      <field name="id" type="integer" required="true" primary="true" uuid="cece2f04-b434-41c0-be70-73ca0beeb1a2">
+        <orm-attributes>
+          <attribute name="generator">
+            <attribute name="strategy">AUTO</attribute>
+          </attribute>
+        </orm-attributes>
+      </field>
+      <field name="slug" type="string" size="128" uuid="958395a6-391c-4bbb-bd7b-932441d61cf8">
+        <orm-attributes>
+          <attribute name="column">`slug`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="label" type="string" size="150" uuid="5dc5d4e2-d415-4976-8eb1-49e4a2843cd9">
+        <orm-attributes>
+          <attribute name="column">`label`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="enabled" type="boolean" default="false" uuid="faed1b01-af83-4458-a8ef-a71cbc7423f3">
+        <orm-attributes>
+          <attribute name="column">`enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="updated" type="datetime" uuid="997afb07-8b81-41e5-bfe7-a710d13087a1">
+        <orm-attributes>
+          <attribute name="column">`updated`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="created" type="datetime" uuid="04608710-8b2d-4f5a-8dbc-acf43ca6d0eb">
+        <orm-attributes>
+          <attribute name="column">`created`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="`id`" type="integer" required="true" unique="true" primary="true" auto-increment="true" uuid="57dae773-f77b-4816-aa05-a033c8898c3b"/>
+      <index name="idx_enabled">
+        <index-field name="enabled"/>
+      </index>
+      <orm-attributes>
+        <attribute name="table">`project_status`</attribute>
+        <attribute name="export-file-name">ProjectStatus.php</attribute>
+        <attribute name="Gedmo">
+          <attribute name="Sluggable">
+            <attribute name="Slug">slug</attribute>
+            <attribute name="Updatable">true</attribute>
+            <attribute name="Fields">
+              <attribute name="Field">label</attribute>
+            </attribute>
+          </attribute>
+          <attribute name="Timestampable">
+            <attribute name="Fields">
+              <attribute name="Field">
+                <attribute name="Name">updated</attribute>
+                <attribute name="On">update</attribute>
+              </attribute>
+              <attribute name="Field">
+                <attribute name="Name">created</attribute>
+                <attribute name="On">create</attribute>
+              </attribute>
+            </attribute>
+          </attribute>
+        </attribute>
+      </orm-attributes>
+    </entity>
+  </module>
+  <module name="\MatutinoFilms/Shared/UserBundle/Entity" local-name="MatutinoFilms/Shared/UserBundle/Entity" namespace="\MatutinoFilms\UserBundle\Entity" local-namespace="\MatutinoFilms\UserBundle\Entity" export-format="Doctrine2Php" export-path="MatutinoFilms/Shared/UserBundle/Entity" uuid="7b7c7d35-33ae-4835-b6a4-a5d40edfd27a">
+    <entity name="\MatutinoFilms\UserBundle\Entity\Group" local-name="Group" namespace="\MatutinoFilms\UserBundle\Entity" uuid="4bf732ae-5d46-4af1-9111-5de36c7eb628">
+      <field name="id" type="integer" required="true" primary="true" uuid="e280034e-d9d2-4623-bd81-924bf05b61ae">
+        <orm-attributes>
+          <attribute name="generator">
+            <attribute name="strategy">AUTO</attribute>
+          </attribute>
+        </orm-attributes>
+      </field>
+      <orm-attributes>
+        <attribute name="table">`fos_user_group`</attribute>
+        <attribute name="export-file-name">Group.php</attribute>
+      </orm-attributes>
+    </entity>
+    <entity name="\MatutinoFilms\UserBundle\Entity\User" local-name="User" namespace="\MatutinoFilms\UserBundle\Entity" uuid="2970b117-edfc-41a3-a5ba-1b9c359589e4">
+      <field name="id" type="integer" required="true" primary="true" uuid="1b7b6ab9-8ec6-46a6-9bc6-4525b4b3927d">
+        <orm-attributes>
+          <attribute name="generator">
+            <attribute name="strategy">AUTO</attribute>
+          </attribute>
+        </orm-attributes>
+      </field>
+      <field name="twoStepVerificationCode" type="string" size="255" default="null" uuid="5d128e0d-2c1d-4aad-8d5a-4af9e5c2485a">
+        <orm-attributes>
+          <attribute name="column">two_step_code</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="dateOfBirth" type="datetime" default="null" uuid="90e66333-12dc-485c-a7d3-4af4c17345db">
+        <orm-attributes>
+          <attribute name="column">date_of_birth</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="avatar" type="string" size="250" default="tba.jpg" uuid="2093a6aa-dc74-4e1a-aeb5-8b4e4a18638e">
+        <orm-attributes>
+          <attribute name="column">avatar</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="firstname" type="string" size="64" default="null" uuid="392eb05d-c31b-4285-9be1-a6c47ee9bf38">
+        <orm-attributes>
+          <attribute name="column">firstname</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="lastname" type="string" size="64" default="null" uuid="b48da4ba-af69-43dd-9065-e16349d7e1f2">
+        <orm-attributes>
+          <attribute name="column">lastname</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="gender" type="string" size="1" default="null" uuid="33d74dad-12fb-48bc-81e7-c669230d3e0f">
+        <orm-attributes>
+          <attribute name="column">gender</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="locale" type="string" size="8" default="null" uuid="5f73a206-2474-4fc2-8a2d-a41011effe9e">
+        <orm-attributes>
+          <attribute name="column">locale</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="timezone" type="string" size="64" default="null" uuid="df5ea476-5361-4c38-b0d4-e9c9000d9416">
+        <orm-attributes>
+          <attribute name="column">timezone</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="phone" type="string" size="64" default="null" uuid="2dd2babc-a2f9-4245-8842-c8551e36d3b2">
+        <orm-attributes>
+          <attribute name="column">phone</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="token" type="string" size="255" default="null" uuid="71b906cd-6a5e-4bb8-b374-b1489883a662">
+        <orm-attributes>
+          <attribute name="column">token</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="emailEnabled" type="boolean" default="false" uuid="51496d5c-2a8c-4dae-851f-f99992aca300">
+        <orm-attributes>
+          <attribute name="column">email_enabled</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="website" type="string" size="64" default="null" uuid="972254b5-be42-4275-bd02-63193920c44c">
+        <orm-attributes>
+          <attribute name="column">website</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="websiteEnabled" type="boolean" default="false" uuid="9a88a580-f5fd-4f05-935f-37bb1c593689">
+        <orm-attributes>
+          <attribute name="column">website_enabled</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="shortBiography" type="string" size="512" default="null" uuid="d7fc00fd-f0e1-4fae-bf5d-ed8844ac72fd">
+        <orm-attributes>
+          <attribute name="column">short_biography</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="biography" type="text" default="null" uuid="4ca48091-d452-4a2c-89c5-b5a2ed625ed7">
+        <orm-attributes>
+          <attribute name="column">biography</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="phoneEnabled" type="boolean" default="false" uuid="a19e039b-d702-45d3-98e1-c7faf17b5022">
+        <orm-attributes>
+          <attribute name="column">phone_enabled</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="facebook" type="string" size="255" default="null" uuid="af64f868-983a-41af-9a02-c2d743301324">
+        <orm-attributes>
+          <attribute name="column">facebook</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="facebookEnabled" type="boolean" default="false" uuid="f8453180-6a3d-4e21-a3f8-993456690e29">
+        <orm-attributes>
+          <attribute name="column">facebook_enabled</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="twitter" type="string" size="255" default="null" uuid="179fb580-85ed-47a9-b780-e6c9922db2ba">
+        <orm-attributes>
+          <attribute name="column">twitter</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="twitterEnabled" type="boolean" default="false" uuid="3e46736b-0aaf-4a0b-b18e-3ffa089bda03">
+        <orm-attributes>
+          <attribute name="column">twitter_enabled</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="instagram" type="string" size="255" default="null" uuid="914e82d6-0158-4b98-a8d9-6695ccfe95f7">
+        <orm-attributes>
+          <attribute name="column">instagram</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="instagramEnabled" type="boolean" default="false" uuid="9778642b-bffb-4438-8264-21cf920f00ea">
+        <orm-attributes>
+          <attribute name="column">instagram_enabled</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="vimeo" type="string" size="100" default="null" uuid="fd259770-4662-48aa-9286-cefa4a664ee9">
+        <orm-attributes>
+          <attribute name="column">vimeo</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="vimeoEnabled" type="boolean" default="false" uuid="5fa3bdfb-9cb0-41cc-8c6c-189bfdfb880e">
+        <orm-attributes>
+          <attribute name="column">vimeo_enabled</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="youtube" type="string" size="100" default="null" uuid="8a406b9c-36ce-4270-a9f6-8c7ec4b7b295">
+        <orm-attributes>
+          <attribute name="column">youtube</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="youtubeEnabled" type="boolean" default="false" uuid="21993601-177c-4c8e-a521-1086c16cf609">
+        <orm-attributes>
+          <attribute name="column">youtube_enabled</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="linkedIn" type="string" size="100" default="null" uuid="fde9650f-69d0-42b3-9c38-755db70c21d8">
+        <orm-attributes>
+          <attribute name="column">linked_in</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="linkedInEnabled" type="boolean" default="false" uuid="da6c9070-34a3-4513-959c-d657fa9b511e">
+        <orm-attributes>
+          <attribute name="column">linked_in_enabled</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="imdb" type="string" size="100" default="null" uuid="40774d57-82eb-447a-9902-7b6f3ea07a53">
+        <orm-attributes>
+          <attribute name="column">imdb</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="imdbEnabled" type="boolean" default="false" uuid="4dcdcb56-b1f0-4cf7-b7ea-70e0779ed9df">
+        <orm-attributes>
+          <attribute name="column">imdb_enabled</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="createdAt" type="datetime" uuid="55071cff-b4f2-4815-94be-e2eb2be952d9">
+        <orm-attributes>
+          <attribute name="column">created</attribute>
+        </orm-attributes>
+      </field>
+      <field name="updatedAt" type="datetime" uuid="9665f002-6ee9-47d2-a6b9-0e37a67ee8d0">
+        <orm-attributes>
+          <attribute name="column">updated</attribute>
+        </orm-attributes>
+      </field>
+      <orm-attributes>
+        <attribute name="table">`fos_user_user`</attribute>
+        <attribute name="export-file-name">User.php</attribute>
+        <attribute name="Gedmo">
+          <attribute name="Timestampable">
+            <attribute name="Fields">
+              <attribute name="Field">
+                <attribute name="Name">createdAt</attribute>
+                <attribute name="On">create</attribute>
+              </attribute>
+              <attribute name="Field">
+                <attribute name="Name">updatedAt</attribute>
+                <attribute name="On">update</attribute>
+              </attribute>
+            </attribute>
+          </attribute>
+        </attribute>
+      </orm-attributes>
+    </entity>
+    <entity name="\MatutinoFilms\UserBundle\Entity\Video" local-name="Video" namespace="\MatutinoFilms\UserBundle\Entity" uuid="a29bfd9d-4d08-447b-be29-d9f29186acc1">
+      <field name="id" type="integer" required="true" primary="true" uuid="89f5f9be-aeef-4862-be72-4956b7fb285e">
+        <orm-attributes>
+          <attribute name="generator">
+            <attribute name="strategy">AUTO</attribute>
+          </attribute>
+        </orm-attributes>
+      </field>
+      <field name="slug" type="string" size="128" uuid="a570e45d-0fba-478e-b268-a5fdcc3795f2">
+        <orm-attributes>
+          <attribute name="column">`slug`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="label" type="string" size="150" uuid="46c9cece-42ef-4888-8f48-b4ae3bcc49a8">
+        <orm-attributes>
+          <attribute name="column">`label`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="type" type="string" size="100" required="true" uuid="81d862ba-3128-4f90-8a01-c6f8d511fa04">
+        <orm-attributes>
+          <attribute name="column">`type`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="source" type="string" size="100" uuid="8dc1b2a6-bb78-4f75-a012-95ad8b0dbd29">
+        <orm-attributes>
+          <attribute name="column">source</attribute>
+        </orm-attributes>
+      </field>
+      <field name="sourceId" type="string" size="100" uuid="64b367b5-15d5-4a12-a558-5ddadd7e576e">
+        <orm-attributes>
+          <attribute name="column">source_id</attribute>
+        </orm-attributes>
+      </field>
+      <field name="plugin" type="string" size="100" uuid="e1f1ad32-02f5-436a-ae65-392b4bf78b15">
+        <orm-attributes>
+          <attribute name="column">plugin</attribute>
+        </orm-attributes>
+      </field>
+      <field name="code" type="string" size="512" uuid="084642e6-dff8-40d3-a62f-ad8bfb68620b">
+        <orm-attributes>
+          <attribute name="column">code</attribute>
+        </orm-attributes>
+      </field>
+      <field name="link" type="string" size="100" default="none" uuid="f11d9578-67cf-424f-a529-4d0b09b7d262">
+        <orm-attributes>
+          <attribute name="column">link</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="linkType" type="string" size="100" uuid="05ad7a94-d65a-4396-a31c-6552dd518d2b">
+        <orm-attributes>
+          <attribute name="column">link_type</attribute>
+        </orm-attributes>
+      </field>
+      <field name="linkCode" type="string" size="100" uuid="ddcdca2b-1e8d-4477-abb7-dff26c80f474">
+        <orm-attributes>
+          <attribute name="column">link_code</attribute>
+        </orm-attributes>
+      </field>
+      <field name="image" type="string" size="250" default="placeholder.jpg" uuid="a8caa518-d311-4316-b633-12135a894a87">
+        <orm-attributes>
+          <attribute name="column">image</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="useIMDB" type="boolean" default="false" uuid="fd03ea5d-e699-4ee7-9038-d6e7d7c8de98">
+        <orm-attributes>
+          <attribute name="column">use_imdb</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="enabled" type="boolean" default="false" uuid="333db7c0-218e-453f-8b74-b3961855f134">
+        <orm-attributes>
+          <attribute name="column">`enabled`</attribute>
+          <attribute name="options"/>
+        </orm-attributes>
+      </field>
+      <field name="updated" type="datetime" uuid="119a98dc-b7b5-4000-a1d1-39e8093c08ca">
+        <orm-attributes>
+          <attribute name="column">`updated`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="created" type="datetime" uuid="6c374678-b812-47f2-8d47-5496c1c2a23b">
+        <orm-attributes>
+          <attribute name="column">`created`</attribute>
+        </orm-attributes>
+      </field>
+      <field name="user_id" uuid="ee8f8ee4-0ece-4327-b138-365648293690"/>
+      <index name="idx_slug">
+        <index-field name="slug"/>
+      </index>
+      <index name="idx_slug_enabled">
+        <index-field name="slug"/>
+        <index-field name="enabled"/>
+      </index>
+      <orm-attributes>
+        <attribute name="table">`user_video`</attribute>
+        <attribute name="export-file-name">Video.php</attribute>
+        <attribute name="Gedmo">
+          <attribute name="Sluggable">
+            <attribute name="Slug">slug</attribute>
+            <attribute name="Updatable">true</attribute>
+            <attribute name="Fields">
+              <attribute name="Field">label</attribute>
+            </attribute>
+          </attribute>
+          <attribute name="Timestampable">
+            <attribute name="Fields">
+              <attribute name="Field">
+                <attribute name="Name">updated</attribute>
+                <attribute name="On">update</attribute>
+              </attribute>
+              <attribute name="Field">
+                <attribute name="Name">created</attribute>
+                <attribute name="On">create</attribute>
+              </attribute>
+            </attribute>
+          </attribute>
+        </attribute>
+      </orm-attributes>
+    </entity>
+    <association from="\MatutinoFilms\UserBundle\Entity\Video" to="\MatutinoFilms\UserBundle\Entity\User" owner-alias="videos" inverse-alias="user" many-owner="true" many-inverse="false" uuid="339b7ce3-605c-4d3a-a6a8-2884f8287a34">
+      <association-field from="user_id" to="id"/>
+      <orm-attributes>
+        <attribute name="side-owning">
+          <attribute name="cascade">
+            <attribute name="cascade-persist">true</attribute>
+          </attribute>
+          <attribute name="fetch">EXTRA_LAZY</attribute>
+        </attribute>
+        <attribute name="side-inverse">
+          <attribute name="cascade">
+            <attribute name="cascade-persist">true</attribute>
+            <attribute name="cascade-remove">true</attribute>
+          </attribute>
+          <attribute name="orphan-removal">true</attribute>
+        </attribute>
+      </orm-attributes>
+    </association>
+  </module>
+  <visual-data>
+    <association uuid="339b7ce3-605c-4d3a-a6a8-2884f8287a34" color="#0A783D"/>
+    <association uuid="3b0cb36e-8319-4543-b98b-cab66785e47b" color="#C774AF"/>
+    <association uuid="410e83bd-9b8c-4b23-9053-fae4c4ddda13" color="#00B4D0"/>
+    <association uuid="5a389859-8836-457e-9150-feeb224594ee" color="#2E63AF"/>
+    <association uuid="6721bede-483f-46ae-8d56-0059127d65f5" color="#A8A8A8"/>
+    <association uuid="fc675889-8f24-4578-9fe0-2c89cc4ed8a1" color="#8A54A2"/>
+    <entity uuid="10524846-1e9b-4fae-a587-ebfd56ef271d" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="20" position-y="40" size-x="0" size-x2="159" size-y="0" size-y2="381"/>
+    <entity uuid="2970b117-edfc-41a3-a5ba-1b9c359589e4" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="233" position-y="40" size-x="0" size-x2="173" size-y="0" size-y2="479"/>
+    <entity uuid="2b210005-5e28-404c-8473-7415a651ff25" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="230" position-y="40" size-x="0" size-x2="137" size-y="0" size-y2="59"/>
+    <entity uuid="3c6945cd-5ae2-46c5-bb18-bf5364a8854f" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="173" position-y="40" size-x="0" size-x2="113" size-y="0" size-y2="59"/>
+    <entity uuid="45b647ae-f503-4fa9-8f3f-f0e2b18e7832" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="435" position-y="40" size-x="0" size-x2="125" size-y="0" size-y2="59"/>
+    <entity uuid="4bf732ae-5d46-4af1-9111-5de36c7eb628" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="73" position-y="40" size-x="0" size-x2="67" size-y="0" size-y2="31"/>
+    <entity uuid="5182013f-7cb5-465a-a532-833e118fdc23" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="50" position-y="882" size-x="0" size-x2="99" size-y="0" size-y2="101"/>
+    <entity uuid="56fb74a9-071a-4374-98b2-558b1299b93e" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="248" position-y="461" size-x="0" size-x2="100" size-y="0" size-y2="59"/>
+    <entity uuid="9b407a5e-8ce1-4cfb-9bee-b823b7a7c4fe" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="249" position-y="882" size-x="0" size-x2="99" size-y="0" size-y2="101"/>
+    <entity uuid="a29bfd9d-4d08-447b-be29-d9f29186acc1" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="477" position-y="40" size-x="0" size-x2="110" size-y="0" size-y2="255"/>
+    <entity uuid="ac35c103-5c59-4cd0-ae5f-ab2f4d3e9658" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="647" position-y="461" size-x="0" size-x2="99" size-y="0" size-y2="101"/>
+    <entity uuid="b47c7f36-4bd9-4cab-b577-a9d5ecaf50f7" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="49" position-y="461" size-x="0" size-x2="100" size-y="0" size-y2="59"/>
+    <entity uuid="c9744123-f9cc-48de-a4b0-5d13db11d309" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="448" position-y="882" size-x="0" size-x2="99" size-y="0" size-y2="115"/>
+    <entity uuid="cb88169d-0f97-4c1d-b1e6-4456d4585c65" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="846" position-y="461" size-x="0" size-x2="99" size-y="0" size-y2="101"/>
+    <entity uuid="d401f5b2-20dc-4100-b930-dc48731e86ea" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="645" position-y="40" size-x="0" size-x2="102" size-y="0" size-y2="59"/>
+    <entity uuid="dd1d648f-1c92-4f4d-9799-de8d3f0c394d" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="26" position-y="40" size-x="0" size-x2="101" size-y="0" size-y2="157"/>
+    <entity uuid="edac7e82-ed80-458d-896f-0c375706b3ec" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="20" position-y="40" size-x="0" size-x2="138" size-y="0" size-y2="353"/>
+    <entity uuid="efec9efa-41ee-4d6d-b8ec-5842757009c9" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="437" position-y="461" size-x="0" size-x2="121" size-y="0" size-y2="59"/>
+    <entity uuid="f028d1ef-8a99-4c63-92a5-39a01a23a620" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="841" position-y="40" size-x="0" size-x2="108" size-y="0" size-y2="59"/>
+    <entity uuid="f3173d8d-5ffa-42c8-a33d-53e780abf04f" bg-color="#FFFFFF" hdr-color="#D2D2D2" position-x="27" position-y="237" size-x="0" size-x2="99" size-y="0" size-y2="101"/>
+    <many-to-many-association uuid="1705940a-6847-4095-bebe-79f3bb1dbbdb" color="#F4931F"/>
+    <many-to-many-association uuid="2c8ffd0e-6fb8-46d5-ad8e-24facfdba438" color="#B31F24"/>
+    <many-to-many-association uuid="75af924a-4a81-4630-9c8f-48b32a6fc220" color="#CDC32B"/>
+    <many-to-many-association uuid="7c145882-0ac8-4862-a5ed-44a984b24b1b" color="#61D351"/>
+    <many-to-many-association uuid="a5c84f35-6569-4737-a76f-8f0d9aee9b20" color="#00B4D0"/>
+    <many-to-many-association uuid="b68f6e6f-9b58-46f9-a9bd-3c4148f47815" color="#8A54A2"/>
+    <many-to-many-association uuid="d1f93dfe-86b3-40c4-a9fe-ac94525b5ab4" color="#2E63AF"/>
+    <many-to-many-association uuid="ef46b4ba-300c-48c9-96e7-908ceb58d3d1" color="#C774AF"/>
+    <module uuid="10540f55-7815-43e9-a50f-0333ad1b9a4e" bg-color="#E7F3E7" position-x="1145" position-y="689" size-x="0" size-x2="306" size-y="0" size-y2="414"/>
+    <module uuid="1dced1e7-3e72-423e-b6e8-67690d6c9835" bg-color="#E7F5FD" position-x="1145" position-y="1203" size-x="0" size-x2="178" size-y="0" size-y2="413"/>
+    <module uuid="7b7c7d35-33ae-4835-b6a4-a5d40edfd27a" bg-color="#FEEFE3" position-x="1145" position-y="50" size-x="0" size-x2="639" size-y="0" size-y2="539"/>
+    <module uuid="a195e8bf-20bf-4fae-8bad-85bbdcbafa9d" bg-color="#FEFCE8" position-x="50" position-y="50" size-x="0" size-x2="995" size-y="0" size-y2="1283"/>
+    <project uuid="a2fe584e-a7e4-4ffb-80a3-cad4e0d2b511" size-x="0" size-x2="1834" size-y="0" size-y2="1666"/>
+  </visual-data>
+</skipper>

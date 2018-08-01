@@ -3,6 +3,7 @@
 namespace MatutinoFilms\ProjectBundle\Controller;
 
 use MatutinoFilms\ProjectBundle\Entity\Project;
+use MatutinoFilms\UserBundle\Model\UserTypeModel;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
@@ -14,8 +15,17 @@ class ProjectController extends Controller
 {
 
     /**
-     * @Template(template="views/project/past.html.twig")
-     * @Route("/projects/past", name="project_past")
+     * @Route(
+     *     "/projects/past",
+     *     name="project_past",
+     *     options={
+     *          "sitemap" = true,
+     *          "section" = "site"
+     *     }
+     * )
+     * @Template(
+     *     template="views/project/past.html.twig"
+     * )
      */
     public function pastAction()
     {
@@ -43,16 +53,46 @@ class ProjectController extends Controller
 
     /**
      * @Route(
-     *     "/projects/{type}/{slug}",
-     *     name="project_index",
+     *     "/projects",
+     *     name="project_index"
+     * )
+     * @Template(
+     *     template="views/project/index.html.twig"
+     * )
+     */
+    public function indexAction()
+    {
+        $entityManager = $this
+            ->getDoctrine()
+            ->getManager();
+
+        $projects = $entityManager
+            ->getRepository('ProjectBundle:Project')
+            ->getProjects([
+                'private' => false,
+                'archived' => false,
+                'enabled' => true,
+            ]);
+
+        return [
+            'projects' => $projects
+        ];
+    }
+
+    /**
+     * @Route(
+     *     "/projects/filter/{type}/{slug}",
+     *     name="project_filter",
      *     defaults={
-     *          "type": "status",
+     *          "type": null,
      *          "slug": null
      *      }
      * )
-     * @Template(template="views/project/index.html.twig")
+     * @Template(
+     *     template="views/project/filter.html.twig"
+     * )
      */
-    public function indexAction($type, $slug)
+    public function filterAction($type, $slug)
     {
         $entityManager = $this
             ->getDoctrine()
@@ -66,7 +106,9 @@ class ProjectController extends Controller
                 'archived' => false
             ]);
 
-
+        if (true === is_null($type)) {
+            $type = 'status';
+        }
 
         $filterIds = [];
         foreach($projects as $project) {
@@ -110,9 +152,11 @@ class ProjectController extends Controller
         ];
     }
 
-
     /**
-     * @Route("/project/{slug}", name="project_item")
+     * @Route(
+     *     "/project/{slug}",
+     *     name="project_item"
+     * )
      */
     public function itemAction($slug)
     {
@@ -126,6 +170,11 @@ class ProjectController extends Controller
             ->getProject([
                 'slug' => $slug
             ]);
+
+        $actors = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_ACTOR);
+        $writers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_WRITER);
+        $producers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_PRODUCER);
+        $directors = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_DIRECTOR);
 
         if (null === $project) {
             throw new NotFoundHttpException('Cannot find project');
@@ -142,7 +191,11 @@ class ProjectController extends Controller
         //dump($project);exit;
 
         return $this->render($baseTemplate, [
-            'project' => $project
+            'project' => $project,
+            'actors' => $actors,
+            'writers' => $writers,
+            'producers' => $producers,
+            'directors' => $directors
         ]);
     }
 

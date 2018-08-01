@@ -43,6 +43,7 @@ class VideoAdminController extends BaseCRUDController
 
                 if (null !== $data = $imdb->execute())
                 {
+                    var_dump($data);exit;
                     $plugin = null;
                     $code = null;
 

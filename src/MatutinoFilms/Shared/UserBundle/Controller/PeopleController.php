@@ -2,6 +2,7 @@
 
 namespace MatutinoFilms\UserBundle\Controller;
 
+use MatutinoFilms\UserBundle\Entity\User;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
@@ -10,9 +11,13 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 class PeopleController extends Controller
 {
     /**
-     * Displays the full cast or crew for a project
-     * @Route("/person/{username}", name="people_item")
-     * @Template(template="views/people/item.html.twig")
+     * @Route(
+     *     "/person/{username}",
+     *     name="people_item"
+     * )
+     * @Template(
+     *     template="views/people/item.html.twig"
+     * )
      */
     public function itemAction($username)
     {
@@ -23,22 +28,25 @@ class PeopleController extends Controller
         $user = $entityManager
             ->getRepository('UserBundle:User')
             ->findOneBy([
-                'username' => $username
+                'username' => $username,
+                'profileEnabled' => true
             ]);
 
-        /*$projects = $entityManager
-            ->getRepository('ProjectBundle:Project')
-            ->getProjects([
-                'enabled' => true,
-                'private' => false,
-                'active' => true
-            ]);*/
+        $videos = $entityManager->getRepository('UserBundle:Video')->getEnabledVideos($user);
+
+        if (false === $user instanceof User) {
+            throw new NotFoundHttpException('Cannot find person');
+        }
+
 
         $projects = $user->getProjects();
 
+
         return [
             'user' => $user,
-            'projects' => $projects
+            'projects' => $projects,
+            'videos' => $videos
         ];
     }
+
 }

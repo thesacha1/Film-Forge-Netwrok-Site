@@ -5,6 +5,10 @@ services:
         class: '%mf.admin.listener.menu.class%'
         tags:
             - { name: kernel.event_listener, event:theme.sidebar_setup_menu, method:onSetupMenu }
+        calls:
+            - method: setEntityManager
+              arguments:
+                  - '@doctrine.orm.entity_manager'
 
     mf.admin.install.assets:
         class: MatutinoFilms\AdminBundle\Command\InstallAssetsCommand
@@ -138,6 +142,17 @@ services:
             - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Status' }
         public: true
 
+    # NETWORK
+    mf.admin.network:
+        class: 'MatutinoFilms\AdminBundle\Admin\Site\NetworkAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\SiteBundle\Entity\Network'
+            - ~
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Network', label: 'Config' }
+        public: true
+
     # SITE - SITE
     mf.admin.site:
         class: 'MatutinoFilms\AdminBundle\Admin\Site\SiteAdmin'
@@ -146,7 +161,7 @@ services:
             - 'MatutinoFilms\SiteBundle\Entity\Site'
             - 'AdminBundle:Site\SiteAdmin'
         tags:
-            - { name: 'sonata.admin', manager_type: 'orm', group: 'Site', label: 'Settings' }
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Network', label: 'Sites' }
         public: true
 
     # DOCUMENT - DOCUMENT

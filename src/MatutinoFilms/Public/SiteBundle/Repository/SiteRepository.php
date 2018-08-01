@@ -9,18 +9,28 @@
 namespace MatutinoFilms\SiteBundle\Repository;
 
 use Doctrine\ORM\EntityRepository;
+use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\ORM\Query;
+use Gedmo\Sortable\Entity\Repository\SortableRepository;
+use MatutinoFilms\SiteBundle\EventListener\SiteService;
 
 /**
  * Class SiteRepository
  * Namespace MatutinoFilms\SiteBundle\Repository
  */
-class SiteRepository extends EntityRepository
+class SiteRepository extends SortableRepository
 {
-    public function getSiteInfo()
+
+    public function getSiteInfo($url)
     {
         // Create query builder
         $queryBuilder = $this->createQueryBuilder('s');
+
+        $queryBuilder->where('s.enabled = :enabled');
+        $queryBuilder->andWhere('s.url = :url');
+
+        $queryBuilder->setParameter('enabled', true);
+        $queryBuilder->setParameter('url', $url);
 
         // Create Query
         $query = $queryBuilder->getQuery();

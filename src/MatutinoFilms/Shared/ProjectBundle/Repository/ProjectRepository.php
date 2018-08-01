@@ -11,6 +11,10 @@ namespace MatutinoFilms\ProjectBundle\Repository;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\Query;
+use JMS\DiExtraBundle\Annotation as DI;
+use MatutinoFilms\ProjectBundle\Entity\Project;
+use MatutinoFilms\SiteBundle\Entity\Site;
+use MatutinoFilms\SiteBundle\Service\SiteService;
 
 /**
  * Class ProjectRepository
@@ -19,13 +23,45 @@ use Doctrine\ORM\Query;
 class ProjectRepository extends EntityRepository
 {
     /**
+     * @var SiteService
+     */
+    private $siteService;
+
+    /**
+     * @var Site
+     */
+    private $site;
+
+    /**
+     * @DI\InjectParams({
+     *     "siteService" = @DI\Inject("mf.site.service.site"),
+     * })
+     */
+    public function setSiteService(SiteService $siteService)
+    {
+        $this->siteService = $siteService;
+        $this->site = $siteService->getSite();
+    }
+
+
+
+    /**
      * @param array $parameters
+     * @param string $order
+     * @param string $orderDir
      * @return array
+     * @throws Query\QueryException
      */
     public function getProjects(array $parameters = [], $order = 'position', $orderDir = 'ASC')
     {
         // Create query builder
         $queryBuilder = $this->createQueryBuilder('p');
+
+        // Add sites join condition
+        $queryBuilder->innerJoin('p.sites', 's');
+        $queryBuilder->where(
+            $queryBuilder->expr()->eq('s.id', $this->site->getId())
+        );
 
         // Check if parameters have been set
         if (0 < count($parameters)) {
@@ -70,6 +106,12 @@ class ProjectRepository extends EntityRepository
         // Create query builder
         $queryBuilder = $this->createQueryBuilder('p');
 
+        // Add sites join condition
+        $queryBuilder->innerJoin('p.sites', 's');
+        $queryBuilder->where(
+            $queryBuilder->expr()->eq('s.id', $this->site->getId())
+        );
+
         // Check if parameters have been set
         if (0 < count($audiences)) {
 
@@ -100,36 +142,49 @@ class ProjectRepository extends EntityRepository
 
     /**
      * @param array $parameters
-     * @return array
+     * @return mixed
+     * @throws Query\QueryException
+     * @throws \Doctrine\ORM\NoResultException
+     * @throws \Doctrine\ORM\NonUniqueResultException
      */
     public function getProject(array $parameters = [])
     {
-        // Create query builder
-        $queryBuilder = $this->createQueryBuilder('p');
+        try {
+            // Create query builder
+            $queryBuilder = $this->createQueryBuilder('p');
 
-        // Check if parameters have been set
-        if (0 < count($parameters)) {
+            // Add sites join condition
+            $queryBuilder->innerJoin('p.sites', 's');
+            $queryBuilder->where(
+                $queryBuilder->expr()->eq('s.id', $this->site->getId())
+            );
 
-            // Start Criteria
-            $criteria = Criteria::create();
+            // Check if parameters have been set
+            if (0 < count($parameters)) {
 
-            // Loop parameters and add criteria
-            foreach ($parameters as $key => $value) {
-                $criteria->where(Criteria::expr()->eq('p.' . $key, $value));
+                // Start Criteria
+                $criteria = Criteria::create();
+
+                // Loop parameters and add criteria
+                foreach ($parameters as $key => $value) {
+                    $criteria->where(Criteria::expr()->eq('p.' . $key, $value));
+                }
+
+                // Add criteria to Query Builder
+                $queryBuilder->addCriteria($criteria);
             }
 
-            // Add criteria to Query Builder
-            $queryBuilder->addCriteria($criteria);
+            // Create Query
+            $query = $queryBuilder->getQuery();
+
+            // Get object list
+            $data = $query->getSingleResult(Query::HYDRATE_OBJECT);
+
+            // Return data
+            return $data;
+        } catch (\Exception $e) {
+            return null;
         }
-
-        // Create Query
-        $query = $queryBuilder->getQuery();
-
-        // Get object list
-        $data = $query->getSingleResult(Query::HYDRATE_OBJECT);
-
-        // Return data
-        return $data;
     }
 
 
@@ -165,6 +220,12 @@ class ProjectRepository extends EntityRepository
         // Create query builder
         $queryBuilder = $this->createQueryBuilder('p');
 
+        // Add sites join condition
+        $queryBuilder->innerJoin('p.sites', 's');
+        $queryBuilder->where(
+            $queryBuilder->expr()->eq('s.id', $this->site->getId())
+        );
+
         // Start Criteria
         $criteria = Criteria::create();
 
@@ -194,6 +255,12 @@ class ProjectRepository extends EntityRepository
     {
         // Create query builder
         $queryBuilder = $this->createQueryBuilder('p');
+
+        // Add sites join condition
+        $queryBuilder->innerJoin('p.sites', 's');
+        $queryBuilder->where(
+            $queryBuilder->expr()->eq('s.id', $this->site->getId())
+        );
 
         // Start Criteria
         $criteria = Criteria::create();

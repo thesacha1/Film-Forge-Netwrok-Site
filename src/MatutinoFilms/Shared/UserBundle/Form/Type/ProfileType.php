@@ -8,12 +8,14 @@
 
 namespace MatutinoFilms\UserBundle\Form\Type;
 
+use Ivory\CKEditorBundle\Form\Type\CKEditorType;
 use MatutinoFilms\UserBundle\Entity\User;
 use Sonata\CoreBundle\Form\Type\DatePickerType;
 use Sonata\UserBundle\Model\UserInterface;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\UrlType;
@@ -31,7 +33,16 @@ class ProfileType extends AbstractType
     {
         $builder
             ->add('avatarObject', VichFileType::class, [
-                'required' => false
+                'required' => false,
+                'label' => 'Profile Picture'
+            ])
+            ->add('email', EmailType::class, [
+                'required' => true,
+                'label' => 'Email'
+            ])
+            ->add('emailEnabled', CheckboxType::class, [
+                'required' => false,
+                'label' => 'Show Email?'
             ])
             ->add('gender', ChoiceType::class, array(
                 'required' => true,
@@ -64,9 +75,13 @@ class ProfileType extends AbstractType
             ->add('websiteEnabled', CheckboxType::class, array(
                 'required' => false,
             ))
-            ->add('short_biography', TextareaType::class, array(
+            ->add('shortBiography', CKEditorType::class, [
                 'required' => false,
-            ))
+                'label' => 'Biography (Short)',
+                'attr' => [
+                    'maxlength' => 512
+                ]
+            ])
             ->add('biography', TextareaType::class, array(
                 'required' => false,
             ))
