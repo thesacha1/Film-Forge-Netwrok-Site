@@ -46,6 +46,22 @@
                                     </a>
                                 </li>
                             {% endif %}
+                            {% if site.site.getTelephoneEnabled() == true %}
+                                <li class="link-phone">
+                                    <a href="#">
+                                        <i class="icon ion-ios-telephone"></i>
+                                        {{ site.site.getTelephone() }}
+                                    </a>
+                                </li>
+                            {% endif %}
+                            {% if site.site.getMobileEnabled() == true %}
+                                <li class="link-phone">
+                                    <a href="#">
+                                        <i class="icon ion-ios-telephone-outline"></i>
+                                        {{ site.site.getMobile() }}
+                                    </a>
+                                </li>
+                            {% endif %}
                             {% if site.site.getAppearInEnabled() == true %}
                                 <li class="link-appear-in">
                                     <a href="https://appear.in/{{ site.site.getAppearIn()|raw }}" target="_blank">

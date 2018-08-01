@@ -49,7 +49,7 @@
 {% block body %}
 <div class="container-fluid profile light-background">
     <div class="row no-gutters">
-        <div class="col-xl-8 offset-xl-2">
+        <div class="container">
             <div class="text-center profile">
                 <div class="avatar">
                     <a
@@ -66,16 +66,16 @@
 
                 <h1>{{ user.getFullName() }}</h1>
 
+                {% if user.getPhoneEnabled() == true %}
+                    <p>
+                        <i class="icon ion-ios-telephone"></i> {{ user.getPhone() }}
+                    </p>
+                {% endif %}
+
                 <div class="c-social-icons large">
 
                 {% if user.getEmailEnabled() == true %}
                     <a class="btn btn-link btn-circle social-link social-email" role="button" href="mailto:{{ user.getEmail() }}" target="_blank">
-                        <i class="icon ion-android-mail"></i>
-                    </a>
-                {% endif %}
-
-                {% if user.getPhoneEnabled() == true %}
-                    <a class="btn btn-link btn-circle social-link social-telephone" role="button" href="#">
                         <i class="icon ion-android-mail"></i>
                     </a>
                 {% endif %}
@@ -129,7 +129,7 @@
                 {% endif %}
 
                 </div>
-                <div class="biography">
+                <div class="biography text-left">
                     {{ user.getBiography()|raw }}
                 </div>
             </div>

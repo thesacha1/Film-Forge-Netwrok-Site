@@ -1,3 +1,6 @@
+html {
+  padding-bottom: 20px;
+}
 body {
   font-family:'Ubuntu', sans-serif;
   font-size:12px;
@@ -61,6 +64,9 @@ iframe {
   background-color:#3c3c3c;
 }
 
+.go-to-top-container .go-to-top {
+  margin-right: 15px;
+}
 .go-to-top-container a i {
   font-size:30px;
 }

@@ -1,8 +1,10 @@
 parameters:
     framework.trusted_hosts:
-        - '127.0.0.1'
-        - 'matutinofilms.jonupton.net'
-        - 'matutinofilms.com'
+        - 127.0.0.1
+        - matutinofilms.jonupton.net
+        - matutino-films.network.jonupton.net
+        - vedado-films.network.jonupton.net
+        - matutinofilms.com
     default.locale: en
     active_theme: matutinofilms
     database.default_connection: matutino_films

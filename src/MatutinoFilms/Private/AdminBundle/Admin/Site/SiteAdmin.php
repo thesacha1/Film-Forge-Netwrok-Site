@@ -111,6 +111,8 @@ class SiteAdmin extends AbstractAdmin
                 ])
                 ->add('enabled')
                 ->add('url')
+                ->add('urlDev')
+                ->add('urlStage')
                 ->add('loginEnabled', CheckboxType::class, [
                     'required' => false
                 ])

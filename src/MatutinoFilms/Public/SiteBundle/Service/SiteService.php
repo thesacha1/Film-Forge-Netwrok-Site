@@ -9,6 +9,7 @@
 namespace MatutinoFilms\SiteBundle\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
+use MatutinoFilms\SiteBundle\Entity\Site;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 class SiteService
@@ -36,6 +37,20 @@ class SiteService
             'enabled' => true,
             'url' => $this->getHost()
         ]);
+
+        if (false === $this->site instanceof Site) {
+            $this->site = $this->entityManager->getRepository('SiteBundle:Site')->findOneBy([
+                'enabled' => true,
+                'urlDev' => $this->getHost()
+            ]);
+        }
+
+        if (false === $this->site instanceof Site) {
+            $this->site = $this->entityManager->getRepository('SiteBundle:Site')->findOneBy([
+                'enabled' => true,
+                'urlStage' => $this->getHost()
+            ]);
+        }
     }
 
     public function getHost()
