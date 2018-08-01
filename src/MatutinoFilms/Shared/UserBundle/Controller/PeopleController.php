@@ -28,8 +28,11 @@ class PeopleController extends Controller
         $user = $entityManager
             ->getRepository('UserBundle:User')
             ->findOneBy([
-                'username' => $username
+                'username' => $username,
+                'profileEnabled' => true
             ]);
+
+        $videos = $entityManager->getRepository('UserBundle:Video')->getEnabledVideos($user);
 
         if (false === $user instanceof User) {
             throw new NotFoundHttpException('Cannot find person');
@@ -41,7 +44,8 @@ class PeopleController extends Controller
 
         return [
             'user' => $user,
-            'projects' => $projects
+            'projects' => $projects,
+            'videos' => $videos
         ];
     }
 

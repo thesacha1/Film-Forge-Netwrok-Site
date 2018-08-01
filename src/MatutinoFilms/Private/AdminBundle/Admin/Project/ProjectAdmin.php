@@ -9,6 +9,7 @@ use MatutinoFilms\ProjectBundle\Entity\ProjectGenre;
 use MatutinoFilms\ProjectBundle\Entity\ProjectRating;
 use MatutinoFilms\ProjectBundle\Entity\ProjectStatus;
 use MatutinoFilms\UserBundle\Entity\User;
+use MatutinoFilms\UserBundle\Model\UserOrderModel;
 use Presta\ImageBundle\Form\Type\ImageType;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
@@ -39,10 +40,10 @@ class ProjectAdmin extends AbstractAdmin
     protected $baseRouteName = 'project';
     protected $baseRoutePattern = 'project';
 
-    /*protected function configureRoutes(RouteCollection $collection)
+    protected function configureRoutes(RouteCollection $collection)
     {
         $collection->add('move', $this->getRouterIdParameter().'/move/{position}');
-    }*/
+    }
 
     /**
      * @param DatagridMapper $datagridMapper
@@ -82,11 +83,11 @@ class ProjectAdmin extends AbstractAdmin
                     'show' => array(),
                     'edit' => array(),
                     'delete' => array(),
-                    /*'move' => array(
+                    'move' => array(
                         'template' => 'AdminBundle:Project:list_position.html.twig',
                         'enable_top_bottom_buttons' => true,
-                        'enable_draggable_button' => false,
-                    ),*/
+                        'enable_draggable_button' => true,
+                    ),
                 ),
             ))
         ;
@@ -102,6 +103,9 @@ class ProjectAdmin extends AbstractAdmin
         if ($this->getSubject()->getId()) {
             $dataVideoType = $this->getSubject()->getVideoType();
         }
+
+        $personOrderDefault = UserOrderModel::ORDER_LAST_NAME;
+        $personOrderOptions = UserOrderModel::$choices;
 
         $formMapper
             ->tab('Information')
@@ -165,33 +169,83 @@ class ProjectAdmin extends AbstractAdmin
                     ->add('releaseDate', 'sonata_type_date_picker', [
                         'required' => false
                     ])
+                    ->add('imdb', TextType::class, [
+                        'required' => false
+                    ])
+                    ->add('imdbEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                    ->add('website', TextType::class, [
+                        'required' => false
+                    ])
+                    ->add('websiteEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
                 ->end()
-                ->with('People')
+            ->end()
+            ->tab('People')
+                ->with('Directors')
                     ->add('directors', null, [
                         'expanded' => false,
                         'by_reference' => false,
                         'multiple' => true,
                         'required' => false,
                     ])
+                    ->add('directorEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                    ->add('directorOrder', ChoiceType::class, [
+                        'empty_data' => $personOrderDefault,
+                        'choices' => $personOrderOptions
+                    ])
+                ->end()
+                ->with('Producers')
                     ->add('producers', null, [
                         'expanded' => false,
                         'by_reference' => false,
                         'multiple' => true,
                         'required' => false,
                     ])
+                    ->add('producerEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                    ->add('producerOrder', ChoiceType::class, [
+                        'empty_data' => $personOrderDefault,
+                        'choices' => $personOrderOptions
+                    ])
+                ->end()
+                ->with('Actors')
                     ->add('actors', null, [
                         'expanded' => false,
                         'by_reference' => false,
                         'multiple' => true,
                         'required' => false,
                     ])
+                    ->add('actorEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                    ->add('actorOrder', ChoiceType::class, [
+                        'empty_data' => $personOrderDefault,
+                        'choices' => $personOrderOptions
+                    ])
+                ->end()
+                ->with('Writers')
                     ->add('writers', null, [
                         'expanded' => false,
                         'by_reference' => false,
                         'multiple' => true,
                         'required' => false,
                     ])
+                    ->add('writerEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                    ->add('writerOrder', ChoiceType::class, [
+                        'empty_data' => $personOrderDefault,
+                        'choices' => $personOrderOptions
+                    ])
                 ->end()
+            ->end()
+            ->tab('Categories')
                 ->with('Format')
                     ->add('format', 'sonata_type_model_list', array(
                         'btn_add'       => 'Add Format',      //Specify a custom label

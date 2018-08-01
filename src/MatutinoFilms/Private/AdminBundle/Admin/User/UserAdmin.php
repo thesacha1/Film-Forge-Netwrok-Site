@@ -117,6 +117,10 @@ class UserAdmin extends BaseUserAdmin
                     ])
                 ->end()
                 ->with('Profile')
+                    ->add('profileEnabled', CheckboxType::class, [
+                        'required' => false,
+                        'label' => 'Show Profile?'
+                    ])
                     ->add('claimed', CheckboxType::class, [
                         'required' => false,
                         'label' => 'Profile Claimed?'

@@ -3,65 +3,29 @@
 {% set page_class = 'project-index-page' %}
 {% set section_navigation_enabled = true %}
 
-{% block javascripts %}
-    {{ parent() }}
-    {% javascripts
-        'assets/js/filtr.js'
-    %}
-        <script type="text/javascript" src="{{ asset_url }}"></script>
-    {% endjavascripts %}
-{% endblock javascripts %}
-
 {% block body %}
-<div id="c-project-filter" class="dark-background">
-    <div class="s-projects">
+    <div class="project-list">
         <div class="container">
             <div class="row">
-                <div class="col-md-12 section-heading">
-                    <h3 class="text-center">Check out what we're working on</h3></div>
+                <div class="col section-heading">
+                    <h1>Projects</h1></div>
             </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="filter-options text-center">
-                        <span class="text-uppercase text-muted">
-                            <strong>Filters: </strong>
-                        </span>
-                        <a href="{{ path('project_index', {'type': 'status'}) }}">Status</a>
-                        <a href="{{ path('project_index', {'type': 'format'}) }}">Format</a>
-                        <a href="{{ path('project_index', {'type': 'genre'}) }}">Genre</a>
-                        <a href="{{ path('project_index', {'type': 'audience'}) }}">Audience</a>
-                        {#<a href="{{ path('project_index', {'type': 'rating'}) }}">Rating</a>#}
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="filtr-controls">
-                        {#<span{% if slug is null or slug is not defined %} class="active"{% endif %} data-filter="all">ALL</span>#}
-                        <span class="active" data-filter="all">ALL</span>
-                    {% if show_tba == true %}
-                        <span data-filter="0">TBA</span>
-                    {% endif %}
+        </div>
 
-                        {% for filter in filters %}
-                            {% if filter.getId() in filter_ids %}
-                                {#<span {% if slug is not null and filter.getSlug() == slug %} class="active"{% endif %} data-filter="{{ filter.getId() }}">{{ filter.getLabel() }}</span>#}
-                                <span data-filter="{{ filter.getId() }}">{{ filter.getLabel() }}</span>
-                            {% endif %}
-                        {% endfor %}
-                    </div>
-                </div>
-            </div>
-            <div class="row filtr-container">
+        <div class="container">
+            <div class="row article projects">
+
                 {% for project in projects %}
-                    <div class="col-6 col-sm-4 col-md-3 filtr-item" data-category="{{ project.getDetailIds(type)|join(', ') }}">
+                    <div class="col-sm-6 col-md-4 item text-center">
                         <a href="{{ path('project_item', {'slug': project.getSlug()}) }}">
-                            <img class="img-fluid" src="{{ asset('img/projects/placeholder/' ~ project.getVideoPlaceholder()) }}" alt="{{ project.getTitle() }}" data-caption="{{ project.getTitle() }}" />
+                            <img class="img-thumbnail img-fluid" src="{{ asset('img/projects/placeholder/' ~ project.getVideoPlaceholder()) }}">
                         </a>
+                        <h6 class="name">{{ project.getTitle() }}</h6>
+                        <p class="description">{{ project.getLogLine()|raw }}</p>
                     </div>
                 {% endfor %}
+
             </div>
         </div>
     </div>
-</div>
 {% endblock body %}

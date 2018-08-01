@@ -57,6 +57,18 @@
   font-weight:bold;
 }
 
+.project-list .project .details ul li .detail-value-synopsis {
+    text-transform: none;
+    font-weight: normal;
+}
+.project-list .project .details ul li .detail-label-synopsis {
+    margin-bottom: 5px;
+}
+
+.project-list .project .content {
+    padding:0 10px;
+}
+
 .project-list .project .summary {
   width: 100%;
 }
@@ -115,6 +127,9 @@
 
 .project-list .project .people ul li .avatar {
   margin-right:10px;
+  -o-object-fit: cover;
+  object-fit: cover;
+  height:120px;
   width:120px;
 }
 
@@ -136,3 +151,6 @@
   float:left;
 }
 
+.project-list .projects .item .name {
+  margin-top:10px;
+}

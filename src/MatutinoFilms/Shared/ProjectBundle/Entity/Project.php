@@ -2,10 +2,12 @@
 namespace MatutinoFilms\ProjectBundle\Entity;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use MatutinoFilms\SiteBundle\Entity\Site;
 use MatutinoFilms\UserBundle\Entity\User;
+use MatutinoFilms\UserBundle\Model\UserOrderModel;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
@@ -244,6 +246,25 @@ class Project
     protected $directors;
 
     /**
+     * @ORM\Column(
+     *      name="director_order",
+     *     type="string",
+     *     length=25
+     * )
+     */
+    protected $directorOrder = UserOrderModel::ORDER_LAST_NAME;
+
+    /**
+     * @ORM\Column(
+     *     name="director_enabled",
+     *     type="boolean",
+     *     options={"default": true},
+     *     nullable=true
+     * )
+     */
+    protected $directorEnabled = true;
+
+    /**
      * @ORM\ManyToMany(
      *     targetEntity="MatutinoFilms\UserBundle\Entity\User",
      *     inversedBy="producerProjects",
@@ -254,6 +275,25 @@ class Project
      * )
      */
     protected $producers;
+
+    /**
+     * @ORM\Column(
+     *     name="producer_order",
+     *     type="string",
+     *     length=25
+     * )
+     */
+    protected $producerOrder = UserOrderModel::ORDER_LAST_NAME;
+
+    /**
+     * @ORM\Column(
+     *     name="producer_enabled",
+     *     type="boolean",
+     *     options={"default": true},
+     *     nullable=true
+     * )
+     */
+    protected $producerEnabled = true;
 
     /**
      * @ORM\ManyToMany(
@@ -268,6 +308,25 @@ class Project
     protected $actors;
 
     /**
+     * @ORM\Column(
+     *     name="actor_order",
+     *     type="string",
+     *     length=25
+     * )
+     */
+    protected $actorOrder = UserOrderModel::ORDER_LAST_NAME;
+
+    /**
+     * @ORM\Column(
+     *     name="actor_enabled",
+     *     type="boolean",
+     *     options={"default": true},
+     *     nullable=true
+     * )
+     */
+    protected $actorEnabled = true;
+
+    /**
      * @ORM\ManyToMany(
      *     targetEntity="MatutinoFilms\UserBundle\Entity\User",
      *     inversedBy="writerProjects",
@@ -278,6 +337,27 @@ class Project
      * )
      */
     protected $writers;
+
+
+
+    /**
+     * @ORM\Column(
+     *     name="writer_order",
+     *     type="string",
+     *     length=25
+     * )
+     */
+    protected $writerOrder = UserOrderModel::ORDER_LAST_NAME;
+
+    /**
+     * @ORM\Column(
+     *     name="writer_enabled",
+     *     type="boolean",
+     *     options={"default": true},
+     *     nullable=true
+     * )
+     */
+    protected $writerEnabled = true;
 
     /**
      * @ORM\ManyToMany(
@@ -290,6 +370,25 @@ class Project
      * )
      */
     protected $collaborators;
+
+    /**
+     * @ORM\Column(
+     *     name="collaborator_order",
+     *     type="string",
+     *     length=25
+     * )
+     */
+    protected $collaboratorOrder = UserOrderModel::ORDER_LAST_NAME;
+
+    /**
+     * @ORM\Column(
+     *     name="collaborator_enabled",
+     *     type="boolean",
+     *     options={"default": true},
+     *     nullable=true
+     * )
+     */
+    protected $collaboratorEnabled = true;
 
     /**
      * @ORM\ManyToOne(
@@ -448,6 +547,50 @@ class Project
      * )
      */
     protected $releaseDate;
+
+    /**
+     * @ORM\Column(
+     *     name="`imdb`",
+     *     type="string",
+     *     length=150,
+     *     nullable=true
+     * )
+     */
+    protected $imdb;
+
+    /**
+     * @ORM\Column(
+     *     name="`imdb_enabled`",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     * )
+     */
+    protected $imdbEnabled = true;
+
+    /**
+     * @ORM\Column(
+     *     name="website",
+     *     type="string",
+     *     length=512,
+     *     nullable=true
+     * )
+     */
+    protected $website;
+
+    /**
+     * @ORM\Column(
+     *     name="website_enabled",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     * )
+     */
+    protected $websiteEnabled = true;
 
     /**
      * @ORM\Column(
@@ -980,7 +1123,9 @@ class Project
      */
     public function getDirectors()
     {
-        return $this->directors;
+        $criteria = $this->getOrderCriteria($this->directorOrder);
+
+        return $this->directors->matching($criteria);
     }
 
     /**
@@ -1021,6 +1166,13 @@ class Project
         if (true === $this->directors->contains($director)) {
             $this->directors->removeElement($director);
         }
+    }
+
+    public function getActorsOrdered()
+    {
+        $criteria = $this->getOrderCriteria($this->getActorOrder());
+
+        return $this->getActors()->matching($criteria);
     }
 
     /**
@@ -1076,7 +1228,9 @@ class Project
      */
     public function getWriters()
     {
-        return $this->writers;
+        $criteria = $this->getOrderCriteria($this->writerOrder);
+
+        return $this->writers->matching($criteria);
     }
 
     /**
@@ -1191,7 +1345,9 @@ class Project
      */
     public function getProducers()
     {
-        return $this->producers;
+        $criteria = $this->getOrderCriteria($this->producerOrder);
+
+        return $this->producers->matching($criteria);
     }
 
     /**
@@ -1241,7 +1397,9 @@ class Project
      */
     public function getCollaborators()
     {
-        return $this->collaborators;
+        $criteria = $this->getOrderCriteria($this->collaboratorOrder);
+
+        return $this->collaborators->matching($criteria);
     }
 
     /**
@@ -1508,5 +1666,254 @@ class Project
         if (true === $this->sites->contains($site)) {
             $this->sites->removeElement($site);
         }
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getImdb()
+    {
+        return $this->imdb;
+    }
+
+    /**
+     * @param mixed $imdb
+     */
+    public function setImdb($imdb)
+    {
+        $this->imdb = $imdb;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getImdbEnabled()
+    {
+        return $this->imdbEnabled;
+    }
+
+    /**
+     * @param mixed $imdbEnabled
+     */
+    public function setImdbEnabled($imdbEnabled)
+    {
+        $this->imdbEnabled = $imdbEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getWebsite()
+    {
+        return $this->website;
+    }
+
+    /**
+     * @param mixed $website
+     */
+    public function setWebsite($website)
+    {
+        $this->website = $website;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getWebsiteEnabled()
+    {
+        return $this->websiteEnabled;
+    }
+
+    /**
+     * @param mixed $websiteEnabled
+     */
+    public function setWebsiteEnabled($websiteEnabled)
+    {
+        $this->websiteEnabled = $websiteEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getDirectorOrder()
+    {
+        return $this->directorOrder;
+    }
+
+    /**
+     * @param mixed $directorOrder
+     */
+    public function setDirectorOrder($directorOrder)
+    {
+        $this->directorOrder = $directorOrder;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getDirectorEnabled()
+    {
+        return $this->directorEnabled;
+    }
+
+    /**
+     * @param mixed $directorEnabled
+     */
+    public function setDirectorEnabled($directorEnabled)
+    {
+        $this->directorEnabled = $directorEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getProducerOrder()
+    {
+        return $this->producerOrder;
+    }
+
+    /**
+     * @param mixed $producerOrder
+     */
+    public function setProducerOrder($producerOrder)
+    {
+        $this->producerOrder = $producerOrder;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getProducerEnabled()
+    {
+        return $this->producerEnabled;
+    }
+
+    /**
+     * @param mixed $producerEnabled
+     */
+    public function setProducerEnabled($producerEnabled)
+    {
+        $this->producerEnabled = $producerEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getActorOrder()
+    {
+        return $this->actorOrder;
+    }
+
+    /**
+     * @param mixed $actorOrder
+     */
+    public function setActorOrder($actorOrder)
+    {
+        $this->actorOrder = $actorOrder;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getActorEnabled()
+    {
+        return $this->actorEnabled;
+    }
+
+    /**
+     * @param mixed $actorEnabled
+     */
+    public function setActorEnabled($actorEnabled)
+    {
+        $this->actorEnabled = $actorEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getWriterOrder()
+    {
+        return $this->writerOrder;
+    }
+
+    /**
+     * @param mixed $writerOrder
+     */
+    public function setWriterOrder($writerOrder)
+    {
+        $this->writerOrder = $writerOrder;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getWriterEnabled()
+    {
+        return $this->writerEnabled;
+    }
+
+    /**
+     * @param mixed $writerEnabled
+     */
+    public function setWriterEnabled($writerEnabled)
+    {
+        $this->writerEnabled = $writerEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getCollaboratorOrder()
+    {
+        return $this->collaboratorOrder;
+    }
+
+    /**
+     * @param mixed $collaboratorOrder
+     */
+    public function setCollaboratorOrder($collaboratorOrder)
+    {
+        $this->collaboratorOrder = $collaboratorOrder;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getCollaboratorEnabled()
+    {
+        return $this->collaboratorEnabled;
+    }
+
+    /**
+     * @param mixed $collaboratorEnabled
+     */
+    public function setCollaboratorEnabled($collaboratorEnabled)
+    {
+        $this->collaboratorEnabled = $collaboratorEnabled;
+    }
+
+    private function getOrderCriteria($orderType)
+    {
+        $criteria = Criteria::create();
+
+        switch ($orderType) {
+            case UserOrderModel::ORDER_FIRST_NAME:
+                $criteria->orderBy([
+                    'firstname' => Criteria::ASC
+                ]);
+                break;
+            case UserOrderModel::ORDER_LAST_NAME:
+                $criteria->orderBy([
+                    'lastname' => Criteria::ASC
+                ]);
+                break;
+            case UserOrderModel::ORDER_CREATED:
+                $criteria->orderBy([
+                    'created' => Criteria::ASC
+                ]);
+                break;
+        }
+
+        return $criteria;
     }
 }

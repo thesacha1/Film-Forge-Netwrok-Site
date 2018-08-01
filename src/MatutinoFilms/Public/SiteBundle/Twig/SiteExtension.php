@@ -23,6 +23,11 @@ class SiteExtension extends \Twig_Extension
     public function __construct(RequestStack $request, Session $session, SiteService $siteService,  $sessionKey = null)
     {
         $request = $request->getCurrentRequest();
+
+        if (null === $request) {
+            return;
+        }
+
         $host = $request->getHost();
 
         if (false === strpos($request->getUri(), 'admin')) {

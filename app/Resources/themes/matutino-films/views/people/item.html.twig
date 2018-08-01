@@ -74,6 +74,12 @@
                     </a>
                 {% endif %}
 
+                {% if user.getPhoneEnabled() == true %}
+                    <a class="btn btn-link btn-circle social-link social-telephone" role="button" href="#">
+                        <i class="icon ion-android-mail"></i>
+                    </a>
+                {% endif %}
+
                 {% if user.getWebsiteEnabled() == true %}
                     <a class="btn btn-link btn-circle social-link social-website" role="button" href="{{ user.getWebsite() }}" target="_blank">
                         <i class="fa fa-external-link"></i>
@@ -134,21 +140,21 @@
 <div class="article-list profile-projects">
     <div class="container">
 
-        {% if user.getVideos()|length > 0 %}
+        {% if videos|length > 0 %}
 
         <div>
             <h4 class="text-center heading">Demo Reel</h4>
         </div>
         <div class="row article profile-project">
-    {% if user.getVideos()|length > 3 %}
+    {% if videos|length > 3 %}
             <div class="slick-controls">
                 <div class="prev"><i class=" fa fa-chevron-circle-left"></i></div>
                 <div class="next"><i class="fa fa-chevron-circle-right"></i></div>
             </div>
     {% endif %}
             <div class="demo-reel">
-            {% for video in user.getVideos() %}
-                <div class="{% if user.getVideos()|length < 3 %}col-sm-6 col-md-4 {% endif %}item profile-video">
+            {% for video in videos %}
+                <div class="{% if videos|length < 3 %}col-sm-6 col-md-4 {% endif %}item profile-video">
 
                     {{ get_video_plugin(video) }}
 

@@ -11,7 +11,7 @@
             </div>
             <div class="col-12 col-sm-12 col-md-12 col-lg-4 column" id="column-featured">
                 <a href="#" id="project-list" class="anchor-link"> </a>
-                <h1 class="text-lowercase">Films <a class="btn btn-link d-lg-none view-all" role="button" href="{{ path('project_index') }}">View All</a></h1>
+                <h1 class="text-lowercase">Films </h1>
                 <div class="column-content">
                     <ul class="list-group">
                         {% for feature in featured %}
@@ -24,7 +24,7 @@
                                 </a>
                             </li>
                         {% endfor %}
-                         {#   <li class="list-group-item d-none d-lg-block list-action"><a href="{{ path('project_index') }}" class="btn btn-link">View All Projects</a></li>#}
+                        <li class="list-group-item list-action"><a href="{{ path('project_index') }}" class="btn btn-link">View All Projects</a></li>
                     </ul>
                 </div>
             </div>

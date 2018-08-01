@@ -17,11 +17,12 @@ use MatutinoFilms\ProjectBundle\Entity\Project;
 use Sonata\UserBundle\Entity\BaseUser;
 use Sonata\UserBundle\Model\UserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
-use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 /**
- * @ORM\Entity()
+ * @ORM\Entity(
+ *     repositoryClass="MatutinoFilms\UserBundle\Repository\UserRepository"
+ * )
  * @ORM\Table(
  *     name="`fos_user_user`",
  *     indexes={
@@ -79,10 +80,14 @@ class User extends BaseUser
     protected $avatar;
 
     /**
-     * @Assert\File(mimeTypes={
-     *     "image/jpeg",
-     *     "image/png",
-     * })
+     * @Assert\Image(
+     *     mimeTypes={
+     *          "image/gif",
+     *          "image/png"
+     *     },
+     *     allowLandscape=false,
+     *     allowPortrait=false
+     * )
      * @Vich\UploadableField(
      *     mapping="user_avatar",
      *     fileNameProperty="avatar"
@@ -428,7 +433,8 @@ class User extends BaseUser
      *     targetEntity="MatutinoFilms\UserBundle\Entity\Video",
      *     mappedBy="user",
      *     cascade={"persist", "remove"},
-     *     orphanRemoval=true
+     *     orphanRemoval=true,
+     *     fetch="EXTRA_LAZY"
      * )
      */
     protected $videos;
@@ -441,6 +447,15 @@ class User extends BaseUser
      * )
      */
     protected $claimed = false;
+
+    /**
+     * @ORM\Column(
+     *     name="profile_enabled",
+     *     type="boolean",
+     *     options={"default": true}
+     * )
+     */
+    protected $profileEnabled = true;
 
     /**
      * @ORM\Column(
@@ -639,7 +654,7 @@ class User extends BaseUser
         if (false === is_null($this->producerProjects)) {
             if ($this->producerProjects->count() > 0) {
                 foreach ($this->producerProjects as $project) {
-                    if (false === $projects->contains($project)) {
+                    if (false === $projects->contains($project) && $project->getEnabled() === true) {
                         $projects->add($project);
                     }
                 }
@@ -649,7 +664,7 @@ class User extends BaseUser
         if (false === is_null($this->directorProjects)) {
             if ($this->directorProjects->count() > 0) {
                 foreach ($this->directorProjects as $project) {
-                    if (false === $projects->contains($project)) {
+                    if (false === $projects->contains($project) && $project->getEnabled() === true) {
                         $projects->add($project);
                     }
                 }
@@ -659,7 +674,7 @@ class User extends BaseUser
         if (false === is_null($this->writerProjects)) {
             if ($this->writerProjects->count() > 0) {
                 foreach ($this->writerProjects as $project) {
-                    if (false === $projects->contains($project)) {
+                    if (false === $projects->contains($project) && $project->getEnabled() === true) {
                         $projects->add($project);
                     }
                 }
@@ -669,7 +684,7 @@ class User extends BaseUser
         if (false === is_null($this->actorProjects)) {
             if ($this->actorProjects->count() > 0) {
                 foreach ($this->actorProjects as $project) {
-                    if (false === $projects->contains($project)) {
+                    if (false === $projects->contains($project) && $project->getEnabled() === true) {
                         $projects->add($project);
                     }
                 }
@@ -679,28 +694,15 @@ class User extends BaseUser
         if (false === is_null($this->collaboratorProjects)) {
             if ($this->collaboratorProjects->count() > 0) {
                 foreach ($this->collaboratorProjects as $project) {
-                    if (false === $projects->contains($project)) {
+                    if (false === $projects->contains($project) && $project->getEnabled() === true) {
                         $projects->add($project);
                     }
                 }
             }
         }
 
-        /** @var Project $project */
-        /*foreach ($projects as $project)
-        {
-            if (false === $project->getEnabled()) {
-                $projects->removeElement($project);
-            }
-            if (true === $project->getArchived()) {
-                $projects->removeElement($project);
-            }
-            if (true === $project->getPrivate()) {
-                $projects->removeElement($project);
-            }
-        }*/
-
-        return $projects;
+        $sort = new Criteria(null, ['position' => Criteria::ASC]);
+        return $projects->matching($sort);
     }
 
     /**
@@ -1459,5 +1461,21 @@ class User extends BaseUser
     public function setClaimed($claimed)
     {
         $this->claimed = $claimed;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getProfileEnabled()
+    {
+        return $this->profileEnabled;
+    }
+
+    /**
+     * @param mixed $profileEnabled
+     */
+    public function setProfileEnabled($profileEnabled)
+    {
+        $this->profileEnabled = $profileEnabled;
     }
 }

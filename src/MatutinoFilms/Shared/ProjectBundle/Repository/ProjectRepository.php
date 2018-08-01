@@ -12,6 +12,7 @@ use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\Query;
 use JMS\DiExtraBundle\Annotation as DI;
+use MatutinoFilms\ProjectBundle\Entity\Project;
 use MatutinoFilms\SiteBundle\Entity\Site;
 use MatutinoFilms\SiteBundle\Service\SiteService;
 
@@ -41,6 +42,8 @@ class ProjectRepository extends EntityRepository
         $this->siteService = $siteService;
         $this->site = $siteService->getSite();
     }
+
+
 
     /**
      * @param array $parameters

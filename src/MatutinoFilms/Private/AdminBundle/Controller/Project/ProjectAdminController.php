@@ -16,8 +16,6 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 class ProjectAdminController extends BaseSortableCRUDController
 {
 
-    //exec("php bin/console cache:clear --env=prod");
-
     /**
      * Edit action.
      *

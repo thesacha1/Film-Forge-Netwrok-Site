@@ -57,43 +57,11 @@ class Site
     protected $logoImage;
 
     /**
-     * @return mixed
-     */
-    public function getLogo()
-    {
-        return $this->logo;
-    }
-
-    /**
-     * @param mixed $logo
-     */
-    public function setLogo($logo)
-    {
-        $this->logo = $logo;
-    }
-
-    /**
-     * @return File
-     */
-    public function getLogoImage()
-    {
-        return $this->logoImage;
-    }
-
-    /**
-     * @param File $logoImage
-     */
-    public function setLogoImage(File $logoImage = null)
-    {
-        $this->logoImage = $logoImage;
-
-        if ($logoImage) {
-            $this->updated = new \DateTime('now');
-        }
-    }
-
-    /**
-     * @ORM\Column(name="`title`", type="string", length=150)
+     * @ORM\Column(
+     *     name="`title`",
+     *     type="string",
+     *     length=150
+     * )
      */
     protected $title;
 
@@ -111,127 +79,272 @@ class Site
     protected $slug;
 
     /**
-     * @ORM\Column(name="`welcome`", type="text", length=250, nullable=true)
+     * @ORM\Column(
+     *     name="`welcome`",
+     *     type="text",
+     *     length=250,
+     *     nullable=true
+     * )
      */
     protected $welcome;
 
     /**
-     * @ORM\Column(name="`about`", type="text", nullable=true)
+     * @ORM\Column(
+     *     name="`about`",
+     *     type="text",
+     *     nullable=true
+     * )
      */
     protected $about;
 
     /**
-     * @ORM\Column(name="`address`", type="string", length=250, nullable=true)
+     * @ORM\Column(
+     *     name="`address`",
+     *     type="string",
+     *     length=250,
+     *     nullable=true
+     * )
      */
     protected $address;
 
     /**
-     * @ORM\Column(name="`telephone`", type="string", length=25, nullable=true)
+     * @ORM\Column(
+     *     name="`telephone`",
+     *     type="string",
+     *     length=25,
+     *     nullable=true
+     * )
      */
     protected $telephone;
 
     /**
-     * @ORM\Column(name="`mobile`", type="string", length=25, nullable=true)
+     * @ORM\Column(
+     *     name="`mobile`",
+     *     type="string",
+     *     length=25,
+     *     nullable=true
+     * )
      */
     protected $mobile;
 
     /**
-     * @ORM\Column(name="`email`", type="string", length=150, nullable=true)
+     * @ORM\Column(
+     *     name="`email`",
+     *     type="string",
+     *     length=150,
+     *     nullable=true
+     * )
      */
     protected $email;
 
     /**
-     * @ORM\Column(name="`imdb`", type="string", length=150, nullable=true)
+     * @ORM\Column(
+     *     name="`imdb`",
+     *     type="string",
+     *     length=150,
+     *     nullable=true
+     * )
      */
     protected $imdb;
 
     /**
-     * @ORM\Column(name="`imdb_type`", type="string", length=150, nullable=true)
+     * @ORM\Column(
+     *     name="`imdb_type`",
+     *     type="string",
+     *     length=150,
+     *     nullable=true
+     * )
      */
     protected $imdbType;
 
     /**
-     * @ORM\Column(name="`twitter`", type="string", length=150, nullable=true)
+     * @ORM\Column(
+     *     name="`twitter`",
+     *     type="string",
+     *     length=150,
+     *     nullable=true
+     * )
      */
     protected $twitter;
 
     /**
-     * @ORM\Column(name="`facebook`", type="string", length=150, nullable=true)
+     * @ORM\Column(
+     *     name="`facebook`",
+     *     type="string",
+     *     length=150,
+     *     nullable=true
+     * )
      */
     protected $facebook;
 
     /**
-     * @ORM\Column(name="`appear_in`", type="string", length=150, nullable=true)
+     * @ORM\Column(
+     *     name="`appear_in`",
+     *     type="string",
+     *     length=150,
+     *     nullable=true
+     * )
      */
     protected $appearIn;
 
     /**
-     * @ORM\Column(name="`maintenance_mode`", type="boolean", options={"default": false}, nullable=true)
+     * @ORM\Column(
+     *     name="`maintenance_mode`",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     * )
      */
     protected $maintenanceMode = false;
 
     /**
-     * @ORM\Column(name="`imdb_enabled`", type="boolean", options={"default": false}, nullable=true)
+     * @ORM\Column(
+     *     name="`imdb_enabled`",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     * )
      */
     protected $imdbEnabled = true;
 
     /**
-     * @ORM\Column(name="`twitter_enabled`", type="boolean", options={"default": false}, nullable=true)
+     * @ORM\Column(
+     *     name="`twitter_enabled`",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     * )
      */
     protected $twitterEnabled = true;
 
     /**
-     * @ORM\Column(name="`facebook_enabled`", type="boolean", options={"default": false}, nullable=true)
+     * @ORM\Column(
+     *     name="`facebook_enabled`",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     * )
      */
     protected $facebookEnabled = true;
 
     /**
-     * @ORM\Column(name="`email_enabled`", type="boolean", options={"default": false}, nullable=true)
+     * @ORM\Column(
+     *     name="`email_enabled`",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     * )
      */
     protected $emailEnabled = true;
 
     /**
-     * @ORM\Column(name="`telephone_enabled`", type="boolean", options={"default": false}, nullable=true)
+     * @ORM\Column(
+     *     name="`telephone_enabled`",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     * )
      */
     protected $telephoneEnabled = true;
 
     /**
-     * @ORM\Column(name="`appear_in_enabled`", type="boolean", options={"default": false}, nullable=true)
+     * @ORM\Column(
+     *     name="`appear_in_enabled`",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     *     )
      */
     protected $appearInEnabled = true;
 
     /**
-     * @ORM\Column(name="`mobile_enabled`", type="boolean")
+     * @ORM\Column(
+     *     name="`mobile_enabled`",
+     *     type="boolean"
+     * )
      */
     protected $mobileEnabled = false;
 
     /**
-     * @ORM\Column(name="login_enabled", type="boolean", options={"default": false}, nullable=true)
+     * @ORM\Column(
+     *     name="login_enabled",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     * )
      */
     protected $loginEnabled = true;
 
     /**
-     * @ORM\Column(name="document_enabled", type="boolean", options={"default": false}, nullable=true)
+     * @ORM\Column(
+     *     name="document_enabled",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     * )
      */
     protected $documentEnabled = true;
 
     /**
-     * @ORM\Column(name="search_enabled", type="boolean", options={"default": false}, nullable=true)
+     * @ORM\Column(
+     *     name="search_enabled",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     * )
      */
     protected $searchEnabled = true;
 
     /**
-     * @ORM\Column(name="enabled", type="boolean", options={"default": false}, nullable=true)
+     * @ORM\Column(
+     *     name="enabled",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     * )
      */
     protected $enabled = true;
 
     /**
-     * @ORM\Column(name="url", type="string", length=256, nullable=true)
+     * @ORM\Column(
+     *     name="url",
+     *     type="string",
+     *     length=256,
+     *     nullable=true
+     * )
      */
     protected $url;
 
     /**
-     * @ORM\Column(name="allow_profile_claim", type="boolean",options={"default": false})
+     * @ORM\Column(
+     *     name="allow_profile_claim",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     }
+     * )
      */
     protected $allowProfileClaim = false;
 
@@ -795,5 +908,41 @@ class Site
     public function setAllowProfileClaim($allowProfileClaim)
     {
         $this->allowProfileClaim = $allowProfileClaim;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getLogo()
+    {
+        return $this->logo;
+    }
+
+    /**
+     * @param mixed $logo
+     */
+    public function setLogo($logo)
+    {
+        $this->logo = $logo;
+    }
+
+    /**
+     * @return File
+     */
+    public function getLogoImage()
+    {
+        return $this->logoImage;
+    }
+
+    /**
+     * @param File $logoImage
+     */
+    public function setLogoImage(File $logoImage = null)
+    {
+        $this->logoImage = $logoImage;
+
+        if ($logoImage) {
+            $this->updated = new \DateTime('now');
+        }
     }
 }

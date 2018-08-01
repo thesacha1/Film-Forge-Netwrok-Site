@@ -60,3 +60,7 @@ iframe {
 .img-thumbnail:hover {
   background-color:#3c3c3c;
 }
+
+.go-to-top-container a i {
+  font-size:30px;
+}

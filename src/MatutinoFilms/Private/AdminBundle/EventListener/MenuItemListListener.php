@@ -38,7 +38,7 @@ class MenuItemListListener {
         // Build your menu here by constructing a MenuItemModel array
         $menuItems = array(
             $dashboard = new MenuItemModel('dashboard', 'Dashboard', 'sonata_admin_dashboard', [], 'fa fa-home'),
-            $site = new MenuItemModel('site', 'Network', false, [], 'fa fa-sitemap'),
+            $network = new MenuItemModel('network', 'Network', false, [], 'fa fa-sitemap'),
             $user = new MenuItemModel('user', 'Users', false, [], 'fa fa-address-book-o'),
             $project = new MenuItemModel('project', 'Projects', 'project_list', [], 'fa fa-folder-open-o'),
             $video = new MenuItemModel('video', 'Video', 'video_list', [], 'fa fa-film'),
@@ -49,9 +49,10 @@ class MenuItemListListener {
         $sites = $this->entityManager->getRepository('SiteBundle:Site')->findAll();
 
         // Site
-        $site->addChild(new MenuItemModel('site_list', 'List', 'site_list', [], 'fa fa-sitemap'));
+        #$network->addChild(new MenuItemModel('config', 'Config', 'network_edit', ['id' => 1], 'fa fa-sitemap'));
+        $network->addChild(new MenuItemModel('site_list', 'Sites', 'site_list', [], 'fa fa-sitemap'));
         foreach ($sites as $item) {
-            $site->addChild(new MenuItemModel($item->getSlug(), $item->getTitle(), 'site_edit', ['id' => $item->getId()], 'fa fa-home'));
+            $network->addChild(new MenuItemModel($item->getSlug(), $item->getTitle(), 'site_edit', ['id' => $item->getId()], 'fa fa-home'));
         }
         #$site->addChild(new MenuItemModel('template_list', 'Templates', 'site_template_list', [], 'fa fa-eye'));
 
