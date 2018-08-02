@@ -339,6 +339,26 @@ class Site
 
     /**
      * @ORM\Column(
+     *     name="url_dev",
+     *     type="string",
+     *     length=256,
+     *     nullable=true
+     * )
+     */
+    protected $urlDev;
+
+    /**
+     * @ORM\Column(
+     *     name="url_stage",
+     *     type="string",
+     *     length=256,
+     *     nullable=true
+     * )
+     */
+    protected $urlStage;
+
+    /**
+     * @ORM\Column(
      *     name="allow_profile_claim",
      *     type="boolean",
      *     options={
@@ -944,5 +964,37 @@ class Site
         if ($logoImage) {
             $this->updated = new \DateTime('now');
         }
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getUrlDev()
+    {
+        return $this->urlDev;
+    }
+
+    /**
+     * @param mixed $urlDev
+     */
+    public function setUrlDev($urlDev)
+    {
+        $this->urlDev = $urlDev;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getUrlStage()
+    {
+        return $this->urlStage;
+    }
+
+    /**
+     * @param mixed $urlStage
+     */
+    public function setUrlStage($urlStage)
+    {
+        $this->urlStage = $urlStage;
     }
 }
