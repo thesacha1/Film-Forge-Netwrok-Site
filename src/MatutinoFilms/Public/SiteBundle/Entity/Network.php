@@ -64,6 +64,15 @@ class Network
 
     /**
      * @ORM\Column(
+     *     name="privacy_policy",
+     *     type="text",
+     *     nullable=true
+     * )
+     */
+    protected $privacyPolicy;
+
+    /**
+     * @ORM\Column(
      *     name="`email`",
      *     type="string",
      *     length=150,
@@ -83,6 +92,18 @@ class Network
      * )
      */
     protected $maintenanceMode = false;
+
+    /**
+     * @ORM\Column(
+     *     name="network_bar_enabled",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     * )
+     */
+    protected $networkBarEnabled = false;
 
     /**
      * @ORM\Column(
@@ -268,5 +289,37 @@ class Network
     public function setCreated($created)
     {
         $this->created = $created;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getPrivacyPolicy()
+    {
+        return $this->privacyPolicy;
+    }
+
+    /**
+     * @param mixed $privacyPolicy
+     */
+    public function setPrivacyPolicy($privacyPolicy)
+    {
+        $this->privacyPolicy = $privacyPolicy;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getNetworkBarEnabled()
+    {
+        return $this->networkBarEnabled;
+    }
+
+    /**
+     * @param mixed $networkBarEnabled
+     */
+    public function setNetworkBarEnabled($networkBarEnabled)
+    {
+        $this->networkBarEnabled = $networkBarEnabled;
     }
 }

@@ -1,8 +1,9 @@
 .s-head {
   height:300px;
-  background-image:url(../../img/background/1.jpg);
+  background-color:#2a2a2c;
   background-size:cover;
-  background-position:center bottom;
+  background-position:center center;
+  background-repeat: no-repeat;
 }
 
 .s-head .c-logo {
@@ -34,7 +35,7 @@
   left:0px;
   color:transparent;
   background-size:cover;
-  background-position:bottom left;
+  background-position:center center;
   background-repeat:no-repeat;
   opacity:0;
   z-index:0;
@@ -42,28 +43,31 @@
 }
 
 .s-head .c-background-slideshow li:nth-child(1) {
-  background-image:url(../../img/background/1.jpg);
   height:inherit;
 }
 
 .s-head .c-background-slideshow li:nth-child(2) {
-  background-image:url(../../img/background/2.jpg);
-  animation-delay:6s;
+  animation-delay:5s;
 }
 
 .s-head .c-background-slideshow li:nth-child(3) {
-  background-image:url(../../img/background/3.jpg);
-  animation-delay:12s;
+  animation-delay:10s;
 }
 
 .s-head .c-background-slideshow li:nth-child(4) {
-  background-image:url(../../img/background/4.jpg);
-  animation-delay:18s;
+  animation-delay:15s;
 }
 
 .s-head .c-background-slideshow li:nth-child(5) {
-  background-image:url(../../img/background/5.jpg);
-  animation-delay:24s;
+  animation-delay:20s;
+}
+
+.s-head .c-background-slideshow li:nth-child(6) {
+  animation-delay:25s;
+}
+
+.s-head .c-background-slideshow li:nth-child(7) {
+  animation-delay:30s;
 }
 
 @keyframes backgroundSlideshowAnimation {

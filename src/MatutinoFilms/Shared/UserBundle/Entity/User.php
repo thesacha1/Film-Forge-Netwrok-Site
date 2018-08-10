@@ -459,6 +459,15 @@ class User extends BaseUser
 
     /**
      * @ORM\Column(
+     *     name="search_engine_visible",
+     *     type="boolean",
+     *     options={"default": true}
+     * )
+     */
+    protected $searchEngineVisible = true;
+
+    /**
+     * @ORM\Column(
      *     name="created",
      *     type="datetime"
      * )
@@ -1477,5 +1486,21 @@ class User extends BaseUser
     public function setProfileEnabled($profileEnabled)
     {
         $this->profileEnabled = $profileEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getSearchEngineVisible()
+    {
+        return $this->searchEngineVisible;
+    }
+
+    /**
+     * @param mixed $searchEngineVisible
+     */
+    public function setSearchEngineVisible($searchEngineVisible)
+    {
+        $this->searchEngineVisible = $searchEngineVisible;
     }
 }

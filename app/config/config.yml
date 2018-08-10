@@ -116,6 +116,8 @@ vich_uploader:
         site_logo:
             uri_prefix: '/img/site'
             upload_destination: '%kernel.root_dir%/../web/img/site'
+            directory_namer: 'mf.admin.naming.site.directory'
+            namer: 'mf.admin.naming.site.logo.file'
             delete_on_remove: false
             delete_on_update: false
         project_poster:
@@ -380,3 +382,4 @@ presta_sitemap:
     timetolive: 3600
     route_annotation_listener: true
     items_by_set: 50000
+

@@ -371,6 +371,36 @@ class ProjectAdmin extends AbstractAdmin
                     ])
                 ->end()
             ->end()
+            ->tab('Meta Tags')
+                ->add('metaKeywords', TextType::class, [
+                    'required' => false
+                ])
+                ->add('metaDescription', TextType::class, [
+                    'required' => false,
+                    'attr' => [
+                        'maxlength' => 150
+                    ]
+                ])
+                ->add('metaRobots', ChoiceType::class, [
+                    'multiple' => true,
+                    'choices' => [
+                        'index' => 'index',
+                        'noindex' => 'noindex',
+                        'follow' => 'follow',
+                        'nofollow' => 'nofollow',
+                        'all' => 'all',
+                        'noimageindex' => 'noimageindex',
+                        'noarchive' => 'noarchive',
+                        'nocache' => 'nocache',
+                        'nosnippet' => 'nosnippet',
+                        'notranslate' => 'notranslate',
+                        'noyaca' => 'noyaca',
+                        'noydir' => 'noydir'
+                    ],
+                    'required' => false
+                ])
+            ->end()
+            ->end()
             ;
     }
 

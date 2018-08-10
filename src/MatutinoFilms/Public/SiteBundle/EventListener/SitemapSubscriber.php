@@ -10,6 +10,7 @@ namespace MatutinoFilms\SiteBundle\EventListener;
 
 use Doctrine\Common\Persistence\ManagerRegistry;
 use MatutinoFilms\ProjectBundle\Entity\Project;
+use MatutinoFilms\UserBundle\Entity\User;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Presta\SitemapBundle\Event\SitemapPopulateEvent;
@@ -55,6 +56,30 @@ class SitemapSubscriber implements EventSubscriberInterface
     {
         $this->registerProjectsFeatured($event->getUrlContainer());
         $this->registerProjects($event->getUrlContainer());
+        $this->registerPeople($event->getUrlContainer());
+    }
+
+    public function registerPeople(UrlContainerInterface $urls)
+    {
+        $people = $this->doctrine->getRepository(User::class)->findBy([
+            'enabled' => true,
+            'searchEngineVisible' => true
+        ]);
+
+        foreach ($people as $person) {
+            $urls->addUrl(
+                new UrlConcrete(
+                    $this->urlGenerator->generate(
+                        'people_item',
+                        [
+                            'username' => $person->getUsername()
+                        ],
+                        UrlGeneratorInterface::ABSOLUTE_URL
+                    )
+                ),
+                'crew'
+            );
+        }
     }
 
     /**

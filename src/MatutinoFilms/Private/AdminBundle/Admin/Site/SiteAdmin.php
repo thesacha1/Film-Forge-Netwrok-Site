@@ -10,6 +10,12 @@ use Sonata\AdminBundle\Route\RouteCollection;
 use Sonata\AdminBundle\Show\ShowMapper;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+use Symfony\Component\Form\Extension\Core\Type\PasswordType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Vich\UploaderBundle\Form\Type\VichFileType;
 use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class SiteAdmin extends AbstractAdmin
@@ -99,12 +105,19 @@ class SiteAdmin extends AbstractAdmin
                     'required' => false,
                     'allow_delete' => false
                 ])
+                ->add('favicon', FileType::class, [
+                    'mapped' => false,
+                    'required' => false
+                ])
                 ->add('title')
                 ->add('welcome', 'sonata_simple_formatter_type', [
                     'format' => 'richhtml',
                     'attr' => [
                         'maxlength' => 250
                     ]
+                ])
+                ->add('welcomeMetaEnabled', CheckboxType::class, [
+                    'required' => false
                 ])
                 ->add('about', 'sonata_simple_formatter_type', [
                     'format' => 'richhtml',
@@ -157,6 +170,65 @@ class SiteAdmin extends AbstractAdmin
                     ])
                 ->end()
             ->end()
+            ->tab('Template')
+                ->with('Header')
+                    /*->add('headerType', ChoiceType::class, [
+                        'choices' => [
+                            'Images' => 'images',
+                            'Video' => 'video'
+                        ],
+                        'empty_data' => 'images'
+                    ])*/
+                    ->add('headerType', HiddenType::class, [
+                        'data' => 'images'
+                    ])
+                    ->add('headerImage1', FileType::class, [
+                        'mapped' => false,
+                        'required' => false
+                    ])
+                    ->add('headerImage1Order', TextType::class, [
+                        'mapped' => false,
+                        'required' => false
+                    ])
+                    ->add('headerImage2', FileType::class, [
+                        'mapped' => false,
+                        'required' => false
+                    ])
+                    ->add('headerImage2Order', TextType::class, [
+                        'mapped' => false,
+                        'required' => false
+                    ])
+                    ->add('headerImage3', FileType::class, [
+                        'mapped' => false,
+                        'required' => false
+                    ])
+                    ->add('headerImage3Order', TextType::class, [
+                        'mapped' => false,
+                        'required' => false
+                    ])
+                    ->add('headerImage4', FileType::class, [
+                        'mapped' => false,
+                        'required' => false
+                    ])
+                    ->add('headerImage4Order', TextType::class, [
+                        'mapped' => false,
+                        'required' => false
+                    ])
+                    ->add('headerImage5', FileType::class, [
+                        'mapped' => false,
+                        'required' => false
+                    ])
+                    ->add('headerImage5Order', TextType::class, [
+                        'mapped' => false,
+                        'required' => false
+                    ])
+                ->end()
+                ->with('Footer')
+                    ->add('footerEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                ->end()
+            ->end()
             ->tab('Social Media')
                 ->with('Twitter')
                     ->add('twitter')
@@ -172,21 +244,79 @@ class SiteAdmin extends AbstractAdmin
                 ->end()
                 ->with('IMDB')
                     ->add('imdb')
-                    ->add('imdbType', ChoiceType::class, [
-                        'choices' => [
-                            'Person' => 'name',
-                            'Company' => 'company'
-                        ]
+                    ->add('imdbType', HiddenType::class, [
+                        'data' => 'company'
                     ])
                     ->add('imdbEnabled',CheckboxType::class, [
                         'required' => false
                     ])
                 ->end()
+                ->with('Instagram')
+                    ->add('instagram')
+                    ->add('instagramEnabled',CheckboxType::class, [
+                        'required' => false
+                    ])
+                ->end()
             ->end()
-            ->tab('Maintenance')
-                ->add('maintenanceMode', CheckboxType::class, [
+            ->tab('Analytics')
+                ->with('Google')
+                    ->add('googleAnalytics', TextType::class, [
+                        'required' => false
+                    ])
+                    ->add('googleAnalyticsEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                ->end()
+            ->end()
+            ->tab('Meta Tags')
+                ->add('metaKeywords', TextType::class, [
                     'required' => false
                 ])
+                ->add('metaDescription', TextType::class, [
+                    'required' => false,
+                    'attr' => [
+                        'maxlength' => 150
+                    ]
+                ])
+                ->add('metaRobots', ChoiceType::class, [
+                    'multiple' => true,
+                    'choices' => [
+                        'index' => 'index',
+                        'noindex' => 'noindex',
+                        'follow' => 'follow',
+                        'nofollow' => 'nofollow',
+                        'all' => 'all',
+                        'noimageindex' => 'noimageindex',
+                        'noarchive' => 'noarchive',
+                        'nocache' => 'nocache',
+                        'nosnippet' => 'nosnippet',
+                        'notranslate' => 'notranslate',
+                        'noyaca' => 'noyaca',
+                        'noydir' => 'noydir'
+                    ],
+                    'required' => false
+                ])
+            ->end()
+            ->end()
+            ->tab('Settings')
+                ->with('Maintenance')
+                    ->add('maintenanceMode', CheckboxType::class, [
+                        'required' => false
+                    ])
+                ->end()
+                ->with('Protected')
+                    ->add('password', 'repeated', [
+                        'required' => false,
+                        'type' => 'password',
+                        'options' => ['translation_domain' => 'FOSUserBundle'],
+                        'first_options' => ['label' => 'form.password'],
+                        'second_options' => ['label' => 'form.password_confirmation'],
+                        'invalid_message' => 'fos_user.password.mismatch',
+                    ])
+                    ->add('passwordEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                ->end()
             ->end()
         ;
     }

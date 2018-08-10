@@ -1,5 +1,20 @@
 {% set pageConfig = [] %}
 
+{% if site.requiresPassword() == true %}
+    {% if site.passwordAuthenticated() == false %}
+        {% set background_color_class = 'light-background' %}
+        {% set showLogin = true %}
+    {% else %}
+        {% set showLogin = false %}
+    {% endif %}
+{% else %}
+    {% set showLogin = false %}
+{% endif %}
+
+{% if background_color_class is not defined %}
+    {% set background_color_class = 'dark-background' %}
+{% endif %}
+
 {% if page_class is not defined %}
     {% set page_class = null %}
 {% endif %}
@@ -22,6 +37,10 @@
     {% set section_head_enabled = true %}
 {% endif %}
 
+{% if section_network_bar_enabled is not defined %}
+    {% set section_network_bar_enabled = true %}
+{% endif %}
+
 {% if section_company_enabled is not defined %}
     {% set section_company_enabled = false %}
 {% endif %}
@@ -30,31 +49,53 @@
     {% set go_to_top = true %}
 {% endif %}
 
+{% if metaTitle is not defined %}
+    {% set metaTitle = site.site.getTitle() %}
+{% else %}
+    {% set metaTitle = site.site.getTitle() ~ ' | ' . metaTitle %}
+{% endif %}
+
+{% if metaKeywords is not defined %}
+    {% set metaKeywords = site.site.getMetaKeywords() %}
+{% endif %}
+
+{% if metaDescription is not defined %}
+    {% set metaDescription = site.site.getMetaDescription() %}
+{% endif %}
+
+{% if metaRobots is not defined %}
+    {% set metaRobots = site.site.getMetaRobots() %}
+{% endif %}
+
 <!DOCTYPE html>
 <html>
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>{{ site.site.getTitle() }}</title>
+        <title>{{ metaTitle }}</title>
+        <meta name='keywords' content='{{ metaKeywords }}'>
+        <meta name='description' content='{{ metaDescription }}'>
+        <meta name='copyright' content='{{ site.site.getTitle() }} {{ "now"|date("Y") }} '>
+        <meta name='robots' content='{{ metaRobots|join(', ') }}'>
 
 
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="apple-touch-icon" sizes="57x57" href="{{ asset('assets/img/favicon/apple-icon-57x57.png') }}">
-        <link rel="apple-touch-icon" sizes="60x60" href="{{ asset('assets/img/favicon/apple-icon-60x60.png') }}">
-        <link rel="apple-touch-icon" sizes="72x72" href="{{ asset('assets/img/favicon/apple-icon-72x72.png') }}">
-        <link rel="apple-touch-icon" sizes="76x76" href="{{ asset('assets/img/favicon/apple-icon-76x76.png') }}">
-        <link rel="apple-touch-icon" sizes="114x114" href="{{ asset('assets/img/favicon/apple-icon-114x114.png') }}">
-        <link rel="apple-touch-icon" sizes="120x120" href="{{ asset('assets/img/favicon/apple-icon-120x120.png') }}">
-        <link rel="apple-touch-icon" sizes="144x144" href="{{ asset('assets/img/favicon/apple-icon-144x144.png') }}">
-        <link rel="apple-touch-icon" sizes="152x152" href="{{ asset('assets/img/favicon/apple-icon-152x152.png') }}">
-        <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/img/favicon/apple-icon-180x180.png') }}">
-        <link rel="icon" type="image/png" sizes="192x192"  href="{{ asset('assets/img/favicon/android-icon-192x192.png') }}">
-        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/img/favicon/favicon-32x32.png') }}">
-        <link rel="icon" type="image/png" sizes="96x96" href="{{ asset('assets/img/favicon/favicon-96x96.png') }}">
-        <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/img/favicon/favicon-16x16.png') }}">
-        <link rel="manifest" href="{{ asset('assets/img/favicon/manifest.json') }}">
+        <link rel="apple-touch-icon" sizes="57x57" href="{{ asset('img/site/' ~ site.site.getSlug() ~ '/apple-icon-57x57.png') }}">
+        <link rel="apple-touch-icon" sizes="60x60" href="{{ asset('img/site/' ~ site.site.getSlug() ~ '/apple-icon-60x60.png') }}">
+        <link rel="apple-touch-icon" sizes="72x72" href="{{ asset('img/site/' ~ site.site.getSlug() ~ '/apple-icon-72x72.png') }}">
+        <link rel="apple-touch-icon" sizes="76x76" href="{{ asset('img/site/' ~ site.site.getSlug() ~ '/apple-icon-76x76.png') }}">
+        <link rel="apple-touch-icon" sizes="114x114" href="{{ asset('img/site/' ~ site.site.getSlug() ~ '/apple-icon-114x114.png') }}">
+        <link rel="apple-touch-icon" sizes="120x120" href="{{ asset('img/site/' ~ site.site.getSlug() ~ '/apple-icon-120x120.png') }}">
+        <link rel="apple-touch-icon" sizes="144x144" href="{{ asset('img/site/' ~ site.site.getSlug() ~ '/apple-icon-144x144.png') }}">
+        <link rel="apple-touch-icon" sizes="152x152" href="{{ asset('img/site/' ~ site.site.getSlug() ~ '/apple-icon-152x152.png') }}">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('img/site/' ~ site.site.getSlug() ~ '/apple-icon-180x180.png') }}">
+        <link rel="icon" type="image/png" sizes="192x192"  href="{{ asset('img/site/' ~ site.site.getSlug() ~ '/android-icon-192x192.png') }}">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('img/site/' ~ site.site.getSlug() ~ '/favicon-32x32.png') }}">
+        <link rel="icon" type="image/png" sizes="96x96" href="{{ asset('img/site/' ~ site.site.getSlug() ~ '/favicon-96x96.png') }}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('img/site/' ~ site.site.getSlug() ~ '/favicon-16x16.png') }}">
+        <link rel="manifest" href="{{ asset('img/site/' ~ site.site.getSlug() ~ '/manifest.json') }}">
         <meta name="msapplication-TileColor" content="#ffffff">
-        <meta name="msapplication-TileImage" content="{{ asset('assets/img/favicon/ms-icon-144x144.png') }}">
+        <meta name="msapplication-TileImage" content="{{ asset('img/site/' ~ site.site.getSlug() ~ '/ms-icon-144x144.png') }}">
         <meta name="theme-color" content="#ffffff">
 
         {% block stylesheets %}
@@ -71,6 +112,7 @@
                 'assets/css/section/s-head.css'
                 'assets/css/section/s-navigation.css'
                 'assets/css/section/s-company.css'
+                'assets/css/section/s-footer.css'
                 'assets/css/section/s-project-list.css'
                 'assets/css/section/s-projects.css'
                 'assets/css/section/s-security.css'
@@ -78,6 +120,9 @@
                 'assets/css/section/s-documents.css'
                 'assets/css/section/s-profile-edit.css'
                 'assets/css/section/s-profile-show.css'
+                'assets/css/section/s-login.css'
+                'assets/css/section/s-privacy-policy.css'
+                'assets/css/section/s-maintenance.css'
                 'assets/css/component/c-modal.css'
                 'assets/css/component/c-social-icons.css'
                 filter='cssrewrite'
@@ -86,6 +131,7 @@
             {% endstylesheets %}
         {% endblock %}
 
+        {% if site.site.getGoogleAnalyticsEnabled() %}
         <!-- Google Analytics -->
         <script>
             (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
@@ -93,41 +139,62 @@
                 m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
             })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
 
-            ga('create', '{{ google_analytics_code }}', 'auto');
+            ga('create', '{{ site.site.getGoogleAnalytics() }}', 'auto');
             ga('send', 'pageview');
         </script>
         <!-- End Google Analytics -->
+        {% endif %}
     </head>
 
-<body id="matutino-films" class="dark-background {% if page_class is not null %}{{ page_class }}{% endif %}" style="{% if page_style is not null %}{{ page_style }}{% endif %}">
-    {% if section_head_enabled == true %}
-        {% include 'views/template/section/s-head.html.twig' %}
-    {% endif %}
-
-    {% if section_navigation_enabled == true %}
-        {% include 'views/template/section/s-navigation.html.twig' %}
-    {% endif %}
-
-    {% if section_company_enabled == true %}
-        {% include 'views/template/section/s-company.html.twig' %}
-    {% endif %}
-
-    {% if site.site.getSearchEnabled() == true %}
-        {% include 'views/template/section/s-search.html.twig' %}
-    {% endif %}
+<body id="matutino-films" class="{{ background_color_class }} {% if page_class is not null %}{{ page_class }}{% endif %}" style="{% if page_style is not null %}{{ page_style }}{% endif %}">
 
 
-    {% block body %}{% endblock body %}
+        {#{% if section_network_bar_enabled == true %}
+            {% include 'views/template/section/s-network-bar.html.twig' %}
+        {% endif %}#}
 
-    {% if go_to_top == true %}
-        <div class="container go-to-top-container">
-            <div class="row d-block"  id="go-to-top">
-                <a href="#matutino-films" class="go-to-top float-right">
-                    <i class="fa fa-chevron-circle-up"></i>
-                </a>
-            </div>
-        </div>
-    {% endif %}
+        {% if section_head_enabled == true %}
+            {% include 'views/template/section/s-head.html.twig' %}
+        {% endif %}
+
+        {% if site.maintenanceEnabled() == true %}
+            {% include 'views/template/section/s-maintenance.html.twig' %}
+        {% else %}
+            {% if showLogin == true %}
+                {% include 'views/template/section/s-login.html.twig' %}
+            {% else %}
+
+                {% if section_navigation_enabled == true or site.requiresPassword() == true %}
+                    {% include 'views/template/section/s-navigation.html.twig' %}
+                {% endif %}
+
+                {% if section_company_enabled == true %}
+                    {% include 'views/template/section/s-company.html.twig' %}
+                {% endif %}
+
+                {% if site.site.getSearchEnabled() == true %}
+                    {% include 'views/template/section/s-search.html.twig' %}
+                {% endif %}
+
+                {% block body %}{% endblock body %}
+            {% endif %}
+
+            {% if go_to_top == true %}
+                <div class="container go-to-top-container">
+                    <div class="row d-block"  id="go-to-top">
+                        <a href="#matutino-films" class="go-to-top float-right">
+                            <i class="fa fa-chevron-circle-up"></i>
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+        {% endif %}
+
+        {% if site.site.getFooterEnabled() == true %}
+            {% include 'views/template/section/s-footer.html.twig' %}
+        {% endif %}
+
+
 {##}
     {% block javascripts %}
         {% javascripts

@@ -90,6 +90,18 @@ class Site
 
     /**
      * @ORM\Column(
+     *     name="`welcome_meta_enabled`",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     * )
+     */
+    protected $welcomeMetaEnabled = false;
+
+    /**
+     * @ORM\Column(
      *     name="`about`",
      *     type="text",
      *     nullable=true
@@ -156,6 +168,54 @@ class Site
      * )
      */
     protected $imdbType;
+
+    /**
+     * @ORM\Column(
+     *     name="instagram",
+     *     type="string",
+     *     length=255,
+     *     nullable=true,
+     *     options={
+     *          "default": null
+     *     }
+     * )
+     */
+    protected $instagram;
+
+    /**
+     * @ORM\Column(
+     *     name="instagram_enabled",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     }
+     * )
+     */
+    protected $instagramEnabled;
+
+    /**
+     * @ORM\Column(
+     *     name="password",
+     *     type="string",
+     *     length=255,
+     *     nullable=true,
+     *     options={
+     *          "default": null
+     *     }
+     * )
+     */
+    protected $password;
+
+    /**
+     * @ORM\Column(
+     *     name="password_enabled",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     }
+     * )
+     */
+    protected $passwordEnabled;
 
     /**
      * @ORM\Column(
@@ -317,6 +377,41 @@ class Site
 
     /**
      * @ORM\Column(
+     *     name="header_type",
+     *     type="string",
+     *     length=25,
+     *     nullable=true,
+     *     options={
+     *          "default": null
+     *     }
+     * )
+     */
+    protected $headerType;
+
+    /**
+     * @ORM\Column(
+     *     name="header_images",
+     *     type="json_array",
+     *     nullable=true
+     * )
+     */
+    protected $headerImages;
+
+    /**
+     * @ORM\Column(
+     *     name="header_video",
+     *     type="string",
+     *     length=255,
+     *     nullable=true,
+     *     options={
+     *          "default": null
+     *     }
+     * )
+     */
+    protected $headerVideo;
+
+    /**
+     * @ORM\Column(
      *     name="enabled",
      *     type="boolean",
      *     options={
@@ -326,6 +421,15 @@ class Site
      * )
      */
     protected $enabled = true;
+
+    /**
+     * @ORM\Column(
+     *     name="salt",
+     *     type="string",
+     *     length=32
+     * )
+     */
+    protected $salt;
 
     /**
      * @ORM\Column(
@@ -359,6 +463,66 @@ class Site
 
     /**
      * @ORM\Column(
+     *     name="google_analytics",
+     *     type="string",
+     *     length=256,
+     *     nullable=true
+     * )
+     */
+    protected $googleAnalytics;
+
+    /**
+     * @ORM\Column(
+     *     name="google_analytics_enabled",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     }
+     * )
+     */
+    protected $googleAnalyticsEnabled = false;
+
+    /**
+     * @ORM\Column(
+     *     name="meta_keywords",
+     *     type="string",
+     *     length=100,
+     *     nullable=true
+     * )
+     */
+    protected $metaKeywords;
+
+    /**
+     * @ORM\Column(
+     *     name="meta_description",
+     *     type="string",
+     *     length=150,
+     *     nullable=true
+     * )
+     */
+    protected $metaDescription;
+
+    /**
+     * @ORM\Column(
+     *     name="meta_robots",
+     *     type="json_array",
+     *     nullable=true
+     * )
+     */
+    protected $metaRobots;
+
+    /**
+     * @ORM\Column(
+     *     name="meta_copyright",
+     *     type="string",
+     *     length=256,
+     *     nullable=true
+     * )
+     */
+    protected $metaCopyright;
+
+    /**
+     * @ORM\Column(
      *     name="allow_profile_claim",
      *     type="boolean",
      *     options={
@@ -367,6 +531,17 @@ class Site
      * )
      */
     protected $allowProfileClaim = false;
+
+    /**
+     * @ORM\Column(
+     *     name="footer_enabled",
+     *     type="boolean",
+     *     options={
+     *          "default": true
+     *     }
+     * )
+     */
+    protected $footerEnabled = true;
 
     /**
      * @ORM\ManyToMany(
@@ -997,4 +1172,286 @@ class Site
     {
         $this->urlStage = $urlStage;
     }
+
+    /**
+     * @return mixed
+     */
+    public function getGoogleAnalytics()
+    {
+        return $this->googleAnalytics;
+    }
+
+    /**
+     * @param mixed $googleAnalytics
+     */
+    public function setGoogleAnalytics($googleAnalytics)
+    {
+        $this->googleAnalytics = $googleAnalytics;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getGoogleAnalyticsEnabled()
+    {
+        return $this->googleAnalyticsEnabled;
+    }
+
+    /**
+     * @param mixed $googleAnalyticsEnabled
+     */
+    public function setGoogleAnalyticsEnabled($googleAnalyticsEnabled)
+    {
+        $this->googleAnalyticsEnabled = $googleAnalyticsEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getInstagram()
+    {
+        return $this->instagram;
+    }
+
+    /**
+     * @param mixed $instagram
+     */
+    public function setInstagram($instagram)
+    {
+        $this->instagram = $instagram;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getInstagramEnabled()
+    {
+        return $this->instagramEnabled;
+    }
+
+    /**
+     * @param mixed $instagramEnabled
+     */
+    public function setInstagramEnabled($instagramEnabled)
+    {
+        $this->instagramEnabled = $instagramEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getWelcomeMetaEnabled()
+    {
+        return $this->welcomeMetaEnabled;
+    }
+
+    /**
+     * @param mixed $welcomeMetaEnabled
+     */
+    public function setWelcomeMetaEnabled($welcomeMetaEnabled)
+    {
+        $this->welcomeMetaEnabled = $welcomeMetaEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getMetaKeywords()
+    {
+        return $this->metaKeywords;
+    }
+
+    /**
+     * @param mixed $metaKeywords
+     */
+    public function setMetaKeywords($metaKeywords)
+    {
+        $this->metaKeywords = $metaKeywords;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getMetaDescription()
+    {
+        return $this->metaDescription;
+    }
+
+    /**
+     * @param mixed $metaDescription
+     */
+    public function setMetaDescription($metaDescription)
+    {
+        $this->metaDescription = $metaDescription;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getMetaRobots()
+    {
+        return $this->metaRobots;
+    }
+
+    /**
+     * @param mixed $metaRobots
+     */
+    public function setMetaRobots($metaRobots)
+    {
+        $this->metaRobots = $metaRobots;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getMetaCopyright()
+    {
+        return $this->metaCopyright;
+    }
+
+    /**
+     * @param mixed $metaCopyright
+     */
+    public function setMetaCopyright($metaCopyright)
+    {
+        $this->metaCopyright = $metaCopyright;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getPassword()
+    {
+        return $this->password;
+    }
+
+    /**
+     * @param mixed $password
+     */
+    public function setPassword($password)
+    {
+        $this->password = $password;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getPasswordEnabled()
+    {
+        return $this->passwordEnabled;
+    }
+
+    /**
+     * @param mixed $passwordEnabled
+     */
+    public function setPasswordEnabled($passwordEnabled)
+    {
+        $this->passwordEnabled = $passwordEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getSalt()
+    {
+        return $this->salt;
+    }
+
+    /**
+     * @param mixed $salt
+     */
+    public function setSalt($salt)
+    {
+        $this->salt = $salt;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getHeaderType()
+    {
+        return $this->headerType;
+    }
+
+    /**
+     * @param mixed $headerType
+     */
+    public function setHeaderType($headerType)
+    {
+        $this->headerType = $headerType;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getHeaderImages()
+    {
+        $images = new ArrayCollection($this->headerImages);
+
+        $iterator = $images->getIterator();
+
+// define ordering closure, using preferred comparison method/field
+        $iterator->uasort(function ($first, $second) {
+            return (int) $first['position'] > (int) $second['position'] ? 1 : -1;
+        });
+
+// return the ordered iterator
+        return $iterator;
+
+        #return $this->headerImages;
+    }
+
+    /**
+     * @param mixed $headerImages
+     */
+    public function setHeaderImages($headerImages)
+    {
+        $this->headerImages = $headerImages;
+    }
+
+    /**
+     * @param mixed $headerImages
+     */
+    public function getHeaderImage($position)
+    {
+        foreach($this->getHeaderImages() as $image) {
+            if ($image['position'] == $position) {
+                return $image['image'];
+            }
+        }
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getHeaderVideo()
+    {
+        return $this->headerVideo;
+    }
+
+    /**
+     * @param mixed $headerVideo
+     */
+    public function setHeaderVideo($headerVideo)
+    {
+        $this->headerVideo = $headerVideo;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getFooterEnabled()
+    {
+        return $this->footerEnabled;
+    }
+
+    /**
+     * @param mixed $footerEnabled
+     */
+    public function setFooterEnabled($footerEnabled)
+    {
+        $this->footerEnabled = $footerEnabled;
+    }
+
+
 }

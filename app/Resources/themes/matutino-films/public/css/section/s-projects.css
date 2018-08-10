@@ -416,7 +416,11 @@ body.hidden-scroll {
   font-size: 13px;
   text-transform: uppercase;
 }
-
+@media (max-width: 768px) {
+  .container.project .person {
+    margin-bottom: 10px;
+  }
+}
 
 /*
 

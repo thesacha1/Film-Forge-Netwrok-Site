@@ -26,6 +26,17 @@ services:
         tags:
           - { name: 'namer' }
 
+    mf.admin.naming.site.logo.file:
+        class: MatutinoFilms\AdminBundle\Naming\SiteLogoNamer
+        tags:
+        - { name: 'namer' }
+
+    mf.admin.naming.site.directory:
+        class: MatutinoFilms\AdminBundle\Naming\SiteDirectoryNamer
+        tags:
+        - { name: 'namer' }
+
+
     mf.admin.naming.microsite.file:
         class: MatutinoFilms\AdminBundle\Naming\MicrositeFileNamer
         tags:

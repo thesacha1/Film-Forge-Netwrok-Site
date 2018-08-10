@@ -30,5 +30,8 @@ ${APP_PATH}bin/console cache:warmup --env=prod;
 # Set permissions
 chmod -R 777 ${APP_PATH}var/cache/ ${APP_PATH}var/sessions/ ${APP_PATH}var/logs/;
 
+chown -R root:www-data ${APP_PATH}web/img;
+chmod 777 ${APP_PATH}web/img/site ${APP_PATH}web/img/site/* ${APP_PATH}web/img/people ${APP_PATH}web/img/projects ${APP_PATH}web/img/videos ;
+
 # Set ownership
 #chown -R root:root var/sessions/*

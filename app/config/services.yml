@@ -1,6 +1,6 @@
 parameters:
-    router.request_context.host:   matutinofilms.jonupton.net
-    router.request_context.scheme: http
+    router.request_context.host:   %default.host%
+    router.request_context.scheme: %default.scheme%
 
 services:
     _defaults:

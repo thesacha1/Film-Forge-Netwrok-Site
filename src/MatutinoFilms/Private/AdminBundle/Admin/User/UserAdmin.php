@@ -125,6 +125,10 @@ class UserAdmin extends BaseUserAdmin
                         'required' => false,
                         'label' => 'Profile Claimed?'
                     ])
+                    ->add('searchEngineVisible', CheckboxType::class, [
+                        'required' => false,
+                        'label' => 'Show in sitemap'
+                    ])
                     ->add('dateOfBirth', 'sonata_type_date_picker', [
                         'required' => false,
                         'label' => 'Date of Birth'

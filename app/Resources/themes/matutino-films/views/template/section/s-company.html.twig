@@ -83,11 +83,16 @@
                                 <i class="icon ion-social-facebook"></i>
                             </a>
                         {% endif %}
-{#                        {% if site.site.getImdbEnabled() == true %}
+                        {% if site.site.getImdbEnabled() == true %}
                             <a class="btn btn-link btn-circle social-link" role="button" href="http://imdb.com/{{ site.site.getImdbType()|raw }}/{{ site.site.getImdb()|raw }}" target="_blank">
                                 <i class="fa fa-imdb" style="color:#fff;"></i>
                             </a>
-                        {% endif %}#}
+                        {% endif %}
+                        {% if site.site.getInstagramEnabled() == true %}
+                            <a class="btn btn-link btn-circle social-link" role="button" href="https://www.instagram.com/{{ site.site.getInstagram() }}" target="_blank">
+                                <i class="fa fa-instagram"></i>
+                            </a>
+                        {% endif %}
                     </div>
                     {% if site.site.getLoginEnabled() == true %}
                     <div class="e-login">

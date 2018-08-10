@@ -36,7 +36,7 @@ class Project
 
     /**
      * @Gedmo\Slug(
-     *     fields={"title", "subTitle"},
+     *     fields={"title"},
      *     updatable=true
      * )
      * @ORM\Column(
@@ -498,6 +498,83 @@ class Project
      * )
      */
     protected $feature = false;
+
+    /**
+     * @ORM\Column(
+     *     name="meta_keywords",
+     *     type="string",
+     *     length=100,
+     *     nullable=true
+     * )
+     */
+    protected $metaKeywords;
+
+    /**
+     * @return mixed
+     */
+    public function getMetaKeywords()
+    {
+        return $this->metaKeywords;
+    }
+
+    /**
+     * @param mixed $metaKeywords
+     */
+    public function setMetaKeywords($metaKeywords)
+    {
+        $this->metaKeywords = $metaKeywords;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getMetaDescription()
+    {
+        return $this->metaDescription;
+    }
+
+    /**
+     * @param mixed $metaDescription
+     */
+    public function setMetaDescription($metaDescription)
+    {
+        $this->metaDescription = $metaDescription;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getMetaRobots()
+    {
+        return $this->metaRobots;
+    }
+
+    /**
+     * @param mixed $metaRobots
+     */
+    public function setMetaRobots($metaRobots)
+    {
+        $this->metaRobots = $metaRobots;
+    }
+
+    /**
+     * @ORM\Column(
+     *     name="meta_description",
+     *     type="string",
+     *     length=150,
+     *     nullable=true
+     * )
+     */
+    protected $metaDescription;
+
+    /**
+     * @ORM\Column(
+     *     name="meta_robots",
+     *     type="json_array",
+     *     nullable=true
+     * )
+     */
+    protected $metaRobots;
 
     /**
      * @Gedmo\SortablePosition

@@ -3,6 +3,9 @@
 
 {% set section_navigation_enabled = true %}
 {% set section_head_enabled = true %}
+{% set metaKeywords = project.getMetaKeywords() %}
+{% set metaDescription = project.getMetaDescription() %}
+{% set metaRobots = project.getMetaRobots() %}
 
 {% block body %}
     <div class="project-list">
@@ -34,13 +37,13 @@
                 <div class="col-12 col-md-3">
                     <div class="poster">
                         <a
-                                href="#"
-                                class="image-modal"
-                                data-toggle="modal"
-                                data-image="{{ asset('img/projects/poster/' ~ project.getPoster()) }}"
-                                data-title="{{ project.getTitle() }}"
-                                data-target="c-modal-image"
-                                title="Click here to view the poster for {{ project.getTitle() }}"
+                            href="#"
+                            class="image-modal"
+                            data-toggle="modal"
+                            data-image="{{ asset('img/projects/poster/' ~ project.getPoster()) }}"
+                            data-title="{{ project.getTitle() }}"
+                            data-target="c-modal-image"
+                            title="Click here to view the poster for {{ project.getTitle() }}"
                         >
                             <img class="img-fluid img-thumbnail" src="{{ asset('img/projects/poster/' ~ project.getPoster()) }}" alt="Click to view fullsize poster for {{ project.getTitle() }}" />
                         </a>
@@ -142,11 +145,11 @@
                                     {% for actor in actors %}
                                         <span class="float-md-right detail-value">
                                             {% if actor.getProfileEnabled() == true %}
-                                                <a href="{{ path('people_item', {'username': actor.getUsername()}) }}" class="person">
-                                                    <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ actor.getAvatar()) }}" />
+                                                <a href="{{ path('people_item', {'username': actor.getUsername()}) }}" class="person float-left">
+                                                    <img class="float-md-left avatar" src="{{ asset('img/people/' ~ actor.getAvatar()) }}" />
                                                 </a>
                                             {% else %}
-                                                <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ actor.getAvatar()) }}" />
+                                                <img class="float-md-left avatar" src="{{ asset('img/people/' ~ actor.getAvatar()) }}" />
                                             {% endif %}
 
                                             <span class="position">
@@ -181,11 +184,11 @@
                                 {% for director in directors %}
                                     <span class="float-md-right detail-value">
                                         {% if director.getProfileEnabled() == true %}
-                                            <a href="{{ path('people_item', {'username': director.getUsername()}) }}" class="person">
-                                                    <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ director.getAvatar()) }}" />
+                                            <a href="{{ path('people_item', {'username': director.getUsername()}) }}" class="person float-left">
+                                                    <img class="float-md-left avatar" src="{{ asset('img/people/' ~ director.getAvatar()) }}" />
                                                 </a>
                                             {% else %}
-                                            <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ director.getAvatar()) }}" />
+                                            <img class="float-md-left avatar" src="{{ asset('img/people/' ~ director.getAvatar()) }}" />
                                         {% endif %}
                                         <span class="position">
                                             {% if director.getProfileEnabled() == true %}
@@ -220,11 +223,11 @@
                                         <span class="float-md-right detail-value">
 
                                         {% if writer.getProfileEnabled() == true %}
-                                            <a href="{{ path('people_item', {'username': writer.getUsername()}) }}" class="person">
-                                                <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ writer.getAvatar()) }}" />
+                                            <a href="{{ path('people_item', {'username': writer.getUsername()}) }}" class="person float-left">
+                                                <img class="float-md-left avatar" src="{{ asset('img/people/' ~ writer.getAvatar()) }}" />
                                             </a>
                                         {% else %}
-                                            <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ writer.getAvatar()) }}" />
+                                            <img class="float-md-left avatar" src="{{ asset('img/people/' ~ writer.getAvatar()) }}" />
                                         {% endif %}
 
                                     <span class="position">
@@ -262,11 +265,11 @@
                                     <span class="float-md-right detail-value">
 
                                         {% if producer.getProfileEnabled() == true %}
-                                            <a href="{{ path('people_item', {'username': producer.getUsername()}) }}" class="person">
-                                                <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ producer.getAvatar()) }}" />
+                                            <a href="{{ path('people_item', {'username': producer.getUsername()}) }}" class="person float-left">
+                                                <img class="float-md-left avatar" src="{{ asset('img/people/' ~ producer.getAvatar()) }}" />
                                             </a>
                                         {% else %}
-                                            <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ producer.getAvatar()) }}" />
+                                            <img class="float-md-left avatar" src="{{ asset('img/people/' ~ producer.getAvatar()) }}" />
                                         {% endif %}
 
                                         <span class="position">

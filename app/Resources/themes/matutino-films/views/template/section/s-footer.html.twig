@@ -1,0 +1,13 @@
+<div class="clearfix"></div>
+<div class="s-footer">
+    <div class="container">
+        <div class="row no-gutters">
+            <div class="col">
+                <p class="float-left">&copy; {{ 'now'|date('Y') }} {{ site.site.getTitle() }}</p>
+                {% if site.maintenanceEnabled() == false %}
+                <a class="float-right" href="{{ path('site_privacy_policy') }}">Privacy Policy</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

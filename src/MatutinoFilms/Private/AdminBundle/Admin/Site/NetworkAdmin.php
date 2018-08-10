@@ -9,6 +9,8 @@ use Sonata\AdminBundle\Route\RouteCollection;
 use Sonata\AdminBundle\Show\ShowMapper;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class NetworkAdmin extends AbstractAdmin
@@ -82,6 +84,10 @@ class NetworkAdmin extends AbstractAdmin
                 ->add('about', 'sonata_simple_formatter_type', [
                     'format' => 'richhtml',
                 ])
+                ->add('networkBarEnabled', CheckboxType::class, [
+                    'label' => 'Show Network Bar?',
+                    'required' => false
+                ])
                 ->add('defaultSite', ChoiceType::class, [
                     'required' => true,
                     'choices' => $sites
@@ -92,6 +98,12 @@ class NetworkAdmin extends AbstractAdmin
                 ->with('Email')
                     ->add('email')
                 ->end()
+            ->end()
+            ->tab('Legal')
+                ->add('privacyPolicy', TextareaType::class, [
+                    'required' => true
+                ])
+            ->end()
             ->end()
             ->tab('Maintenance')
                 ->add('maintenanceMode', CheckboxType::class, [
