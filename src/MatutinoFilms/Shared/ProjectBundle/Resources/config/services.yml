@@ -1,8 +1,1 @@
 services:
-    mf_project.twig.project_extension:
-        class: 'MatutinoFilms\ProjectBundle\Twig\ProjectExtension'
-        public: false
-        tags:
-            - { name: 'twig.extension' }
-        arguments:
-            - '@doctrine.orm.matutino_films_entity_manager'

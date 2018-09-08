@@ -14,6 +14,7 @@ use Gedmo\Mapping\Annotation as Gedmo;
 use Doctrine\ORM\Mapping as ORM;
 use MatutinoFilms\DocumentBundle\Entity\Document;
 use MatutinoFilms\ProjectBundle\Entity\Project;
+use MatutinoFilms\ProjectBundle\Entity\ProjectActor;
 use Sonata\UserBundle\Entity\BaseUser;
 use Sonata\UserBundle\Model\UserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -82,7 +83,8 @@ class User extends BaseUser
     /**
      * @Assert\Image(
      *     mimeTypes={
-     *          "image/gif",
+     *          "image/jpg",
+     *          "image/jpeg",
      *          "image/png"
      *     },
      *     allowLandscape=false,
@@ -402,6 +404,38 @@ class User extends BaseUser
     protected $actorProjects;
 
     /**
+     * @ORM\OneToMany(targetEntity="MatutinoFilms\ProjectBundle\Entity\ProjectActor", mappedBy="user", cascade={"persist", "remove"}, orphanRemoval=TRUE)
+     */
+    protected $actor2Projects;
+
+
+
+    public function getActor2Projects()
+    {
+        return $this->actor2Projects->toArray();
+    }
+
+    public function addActor2Project(ProjectActor $actor2Project)
+    {
+        if (!$this->actor2Projects->contains($actor2Project)) {
+            $this->actor2Projects->add($actor2Project);
+            $actor2Project->setProject($this);
+        }
+
+        return $this;
+    }
+
+    public function removeActor2Project(ProjectActor $actor2Project)
+    {
+        if ($this->actor2Projects->contains($actor2Project)) {
+            $this->actor2Projects->removeElement($actor2Project);
+            $actor2Project->setProject(null);
+        }
+
+        return $this;
+    }
+
+    /**
      * @ORM\ManyToMany(
      *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
      *     mappedBy="writers",
@@ -504,6 +538,7 @@ class User extends BaseUser
     {
         $this->directorProjects = new ArrayCollection();
         $this->actorProjects = new ArrayCollection();
+        $this->actor2Projects = new ArrayCollection();
         $this->writerProjects = new ArrayCollection();
         $this->producerProjects = new ArrayCollection();
         $this->collaboratorProjects = new ArrayCollection();
@@ -604,8 +639,15 @@ class User extends BaseUser
     /**
      * @return mixed
      */
-    public function getDocuments()
+    public function getDocuments($enabled = null)
     {
+        if (false === is_null($enabled)) {
+            $criteria = Criteria::create()->where(
+                Criteria::expr()->eq('enabled', $enabled)
+            );
+            return $this->documents->matching($criteria);
+        }
+
         return $this->documents;
     }
 

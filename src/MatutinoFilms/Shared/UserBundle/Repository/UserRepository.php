@@ -12,6 +12,7 @@ use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\Query;
 use MatutinoFilms\ProjectBundle\Entity\Project;
+use MatutinoFilms\UserBundle\Entity\Group;
 use MatutinoFilms\UserBundle\Entity\User;
 use MatutinoFilms\UserBundle\Model\UserOrderModel;
 use MatutinoFilms\UserBundle\Model\UserTypeModel;
@@ -76,5 +77,13 @@ class UserRepository extends EntityRepository
         return $query->getResult(Query::HYDRATE_OBJECT);
     }
 
+    public function findByGroup($group)
+    {
+        $qb = $this->createQueryBuilder('u');
+        $qb->select('u.id, u.username');
+        $qb->join('u.groups', 'g');
+        $qb->where($qb->expr()->eq('g.name', "'" . $group . "'"));
 
+        return $qb->getQuery()->getResult(Query::HYDRATE_ARRAY);
+    }
 }

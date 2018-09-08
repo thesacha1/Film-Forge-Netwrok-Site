@@ -422,6 +422,11 @@ body.hidden-scroll {
   }
 }
 
+.container.project a.project-document-link {
+    margin-top: 10px;
+    margin-right: 5px;
+}
+
 /*
 
 .container.project .video-container {

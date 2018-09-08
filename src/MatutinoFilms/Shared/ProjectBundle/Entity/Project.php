@@ -307,6 +307,42 @@ class Project
      */
     protected $actors;
 
+
+    /**
+     * @ORM\OneToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\ProjectActor",
+     *     mappedBy="project",
+     *     cascade={"persist", "remove"},
+     *     orphanRemoval=TRUE
+     * )
+     */
+    protected $actors2;
+
+    public function getActors2()
+    {
+        return $this->actors2->toArray();
+    }
+
+    public function addActors2(ProjectActor $projectActor)
+    {
+        if (!$this->actors2->contains($projectActor)) {
+            $this->actors2->add($projectActor);
+            $projectActor->setProject($this);
+        }
+
+        return $this;
+    }
+
+    public function removeActors2(ProjectActor $projectActor)
+    {
+        if ($this->actors2->contains($projectActor)) {
+            $this->actors2->removeElement($projectActor);
+            $projectActor->setProject(null);
+        }
+
+        return $this;
+    }
+
     /**
      * @ORM\Column(
      *     name="actor_order",
@@ -703,6 +739,7 @@ class Project
         $this->genres = new ArrayCollection();
         $this->directors = new ArrayCollection();
         $this->actors = new ArrayCollection();
+        $this->actors2 = new ArrayCollection();
         $this->writers = new ArrayCollection();
         $this->producers = new ArrayCollection();
         $this->collaborators = new ArrayCollection();
@@ -1087,7 +1124,7 @@ class Project
      */
     public function getDocuments()
     {
-        return $this->documents->contains($this);
+        return $this->documents;
     }
 
     /**

@@ -98,6 +98,19 @@ services:
 #        calls:
 #            - [ setTemplate, [outer_list_rows_mosiac, SonataMediaBundle:MediaAdmin:list_outer_rows_mosaic.html.twig]]
 
+        # PROJECT - FORMAT
+    mf.admin.project.actor:
+        class: 'MatutinoFilms\AdminBundle\Admin\Project\ProjectActorAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\ProjectBundle\Entity\ProjectActor'
+            - 'AdminBundle:Project\ProjectActorAdmin'
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Actor' }
+        public: true
+            - [ setContainer, [ @service_container ] ]
+            - [ setPositionService, [@pix_sortable_behavior.position]]
+
     # PROJECT - FORMAT
     mf.admin.project.format:
         class: 'MatutinoFilms\AdminBundle\Admin\Project\ProjectFormatAdmin'

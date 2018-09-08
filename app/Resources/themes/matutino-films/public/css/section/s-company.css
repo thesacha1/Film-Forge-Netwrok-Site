@@ -145,24 +145,32 @@
 }
 
 .s-company .e-contact-links ul li {
-  margin-bottom:20px;
+  margin-bottom:10px;
 }
 
-.s-company .e-contact-links ul li a {
+.s-company .e-contact-links ul li a,
+.s-company .e-contact-links ul li span,
+.s-company .e-contact-links ul li div {
   color:#232323;
 }
 
-.s-company .e-contact-links ul li a i {
+.s-company .e-contact-links ul li a i,
+.s-company .e-contact-links ul li span i,
+.s-company .e-contact-links ul li div i {
   font-size:24px;
   margin-right:10px;
 }
 
-.s-company .e-contact-links ul li a img {
+.s-company .e-contact-links ul li a img,
+.s-company .e-contact-links ul li span img,
+.s-company .e-contact-links ul li div img {
   width:20px;
   margin-right:10px;
 }
 
-.s-company .e-contact-links ul li.link-appear-in a img {
+.s-company .e-contact-links ul li.link-appear-in a img,
+.s-company .e-contact-links ul li.link-appear-in span img,
+.s-company .e-contact-links ul li.link-appear-in div img {
   width:20px;
 }
 

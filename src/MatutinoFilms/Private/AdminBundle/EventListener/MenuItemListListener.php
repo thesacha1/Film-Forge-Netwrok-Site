@@ -67,6 +67,7 @@ class MenuItemListListener {
 
 
         #$category->addChild(new MenuItemModel('video_list', 'Video List', 'video_list_list', [], 'fa fa-list-ol'));
+        $category->addChild(new MenuItemModel('project_actor', 'Project Actor', 'project_actor_list', [], 'fa fa-users'));
         $category->addChild(new MenuItemModel('project_audience', 'Video Audience', 'project_audience_list', [], 'fa fa-users'));
         $category->addChild(new MenuItemModel('project_format', 'Video Format', 'project_format_list', [], 'fa fa-file-video-o'));
         $category->addChild(new MenuItemModel('project_genre', 'Video Genre', 'project_genre_list', [], 'fa fa-video-camera'));

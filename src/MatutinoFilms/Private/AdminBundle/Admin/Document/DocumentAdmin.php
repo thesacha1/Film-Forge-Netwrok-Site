@@ -4,7 +4,7 @@ namespace MatutinoFilms\AdminBundle\Admin\Document;
 
 use MatutinoFilms\DocumentBundle\Entity\Document;
 use MatutinoFilms\DocumentBundle\Entity\DocumentType;
-use MatutinoFilms\DocumentBundle\MetaData\VideoTypeMetaData;
+use MatutinoFilms\DocumentBundle\MetaData\MimeTypeMetaData;
 use MatutinoFilms\ProjectBundle\Entity\Project;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
@@ -14,7 +14,6 @@ use Sonata\AdminBundle\Show\ShowMapper;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
-use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Form\Type\VichFileType;
 
 class DocumentAdmin extends AbstractAdmin
@@ -66,11 +65,8 @@ class DocumentAdmin extends AbstractAdmin
             ->add('slug', HiddenType::class, [
                 'required' => false
             ])
-            ->add('type',  EntityType::class, [
-                'class' => DocumentType::class,
-                'choice_label' => 'label',
-                'choice_value' => 'id'
-            ])
+            ->add('type')
+            ->add('version')
             ->add('fileObject', VichFileType::class, [
                 'required' => ($isEdit ? false : true)
             ])
@@ -100,6 +96,7 @@ class DocumentAdmin extends AbstractAdmin
             ->add('slug')
             ->add('title')
             ->add('type')
+            ->add('version')
             ->add('file')
             ->add('enabled')
             ->add('updated')
@@ -141,7 +138,7 @@ class DocumentAdmin extends AbstractAdmin
      */
     private function setFileType(Document $object)
     {
-        $fileType = VideoTypeMetaData::getFileType($object->getFileObject());
+        $fileType = MimeTypeMetaData::getFileType($object->getFileObject());
 
         $object->setFileType($fileType);
     }

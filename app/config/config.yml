@@ -159,7 +159,7 @@ vich_uploader:
             delete_on_update: true
         project_document:
             #uri_prefix: '/web/documents/projects'
-            upload_destination: '%kernel.root_dir%/Resources/documents'
+            upload_destination: '%kernel.root_dir%/Resources/projects'
             namer: 'mf.admin.naming.document'
             directory_namer: 'mf.admin.naming.document.directory'
             delete_on_remove: true
@@ -236,6 +236,7 @@ fos_user:
 
 sonata_admin:
     title: 'Matutino Films'
+    persist_filters: true
     templates:
         layout: 'AdminBundle:Template:layout.html.twig'
     options:
@@ -250,6 +251,7 @@ sonata_admin:
         title_mode:           single_text # One of "single_text"; "single_image"; "both"
         lock_protection:      false
         enable_jms_di_extra_autoregistration: true
+
     security:
        handler: sonata.admin.security.handler.role
     assets:
