@@ -422,6 +422,33 @@ class User extends BaseUser
     /**
      * @ORM\ManyToMany(
      *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
+     *     mappedBy="coProducers",
+     *     fetch="EXTRA_LAZY"
+     * )
+     */
+    protected $coProducerProjects;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
+     *     mappedBy="executiveProducers",
+     *     fetch="EXTRA_LAZY"
+     * )
+     */
+    protected $executiveProducerProjects;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
+     *     mappedBy="coExecutiveProducers",
+     *     fetch="EXTRA_LAZY"
+     * )
+     */
+    protected $coExecutiveProducerProjects;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
      *     mappedBy="collaborators",
      *     fetch="EXTRA_LAZY"
      * )
@@ -456,6 +483,15 @@ class User extends BaseUser
      * )
      */
     protected $profileEnabled = true;
+
+    /**
+     * @ORM\Column(
+     *     name="search_engine_visible",
+     *     type="boolean",
+     *     options={"default": true}
+     * )
+     */
+    protected $searchEngineVisible = true;
 
     /**
      * @ORM\Column(
@@ -497,6 +533,9 @@ class User extends BaseUser
         $this->actorProjects = new ArrayCollection();
         $this->writerProjects = new ArrayCollection();
         $this->producerProjects = new ArrayCollection();
+        $this->coProducerProjects = new ArrayCollection();
+        $this->executiveProducerProjects = new ArrayCollection();
+        $this->coExecutiveProducerProjects = new ArrayCollection();
         $this->collaboratorProjects = new ArrayCollection();
         $this->documents = new ArrayCollection();
         $this->videos = new ArrayCollection();
@@ -515,7 +554,6 @@ class User extends BaseUser
     {
         return $this->id;
     }
-
 
     /**
      * @return mixed
@@ -643,7 +681,6 @@ class User extends BaseUser
         return $this;
     }
 
-
     /**
      * @return mixed
      */
@@ -755,7 +792,6 @@ class User extends BaseUser
         return $this->directorProjects;
     }
 
-
     /**
      * @return mixed
      */
@@ -805,7 +841,6 @@ class User extends BaseUser
             $this->actorProjects->remove($actorProject);
         }
     }
-
 
     /**
      * @return mixed
@@ -857,9 +892,6 @@ class User extends BaseUser
         }
     }
 
-
-
-
     /**
      * @return mixed
      */
@@ -909,9 +941,6 @@ class User extends BaseUser
             $this->producerProjects->remove($producerProject);
         }
     }
-
-
-
 
     /**
      * @return mixed
@@ -1477,5 +1506,177 @@ class User extends BaseUser
     public function setProfileEnabled($profileEnabled)
     {
         $this->profileEnabled = $profileEnabled;
+    }
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getCoProducerProjects()
+    {
+        return $this->coProducerProjects;
+    }
+
+    /**
+     * @param mixed $coProducerProjects
+     * @return $this
+     */
+    public function setCoProducerProjects($coProducerProjects)
+    {
+        if (0 < count($coProducerProjects)) {
+            foreach ($coProducerProjects as $coProducerProject) {
+                $this->coProducerProjects->add($coProducerProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $producerProject
+     * @return $this
+     */
+    public function addCoProducerProject(Project $coProducerProject)
+    {
+        if (null === $this->coProducerProjects) {
+            $this->coProducerProjects[] = $coProducerProject;
+        } else {
+            if (false === $this->coProducerProjects->contains($coProducerProject)) {
+                $this->coProducerProjects->add($coProducerProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $coProducerProject
+     */
+    public function removeCoProducerProject(Project $coProducerProject)
+    {
+        if (true === $this->coProducerProjects->contains($coProducerProject)) {
+            $this->coProducerProjects->remove($coProducerProject);
+        }
+    }
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getExecutiveProducerProjects()
+    {
+        return $this->executiveProducerProjects;
+    }
+
+    /**
+     * @param mixed $executiveProducerProjects
+     * @return $this
+     */
+    public function setExecutiveProducerProjects($executiveProducerProjects)
+    {
+        if (0 < count($executiveProducerProjects)) {
+            foreach ($executiveProducerProjects as $executiveProducerProject) {
+                $this->executiveProducerProjects->add($executiveProducerProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $executiveProject
+     * @return $this
+     */
+    public function addExecutiveProducerProject(Project $executiveProducerProject)
+    {
+        if (null === $this->executiveProducerProjects) {
+            $this->executiveProducerProjects[] = $executiveProducerProject;
+        } else {
+            if (false === $this->executiveProducerProjects->contains($executiveProducerProject)) {
+                $this->executiveProducerProjects->add($executiveProducerProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $executiveProducerProject
+     */
+    public function removeExecutiveProducerProject(Project $executiveProducerProject)
+    {
+        if (true === $this->executiveProducerProjects->contains($executiveProducerProject)) {
+            $this->executiveProducerProjects->remove($executiveProducerProject);
+        }
+    }
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getCoExecutiveProducerProjects()
+    {
+        return $this->coExecutiveProducerProjects;
+    }
+
+    /**
+     * @param mixed $coExecutiveProducerProjects
+     * @return $this
+     */
+    public function setCoExecutiveProducerProjects($coExecutiveProducerProjects)
+    {
+        if (0 < count($coExecutiveProducerProjects)) {
+            foreach ($coExecutiveProducerProjects as $coExecutiveProducerProject) {
+                $this->coExecutiveProducerProjects->add($coExecutiveProducerProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $coExecutiveProducerProject
+     * @return $this
+     */
+    public function addCoExecutiveProducerProject(Project $coExecutiveProducerProject)
+    {
+        if (null === $this->coExecutiveProducerProjects) {
+            $this->coExecutiveProducerProjects[] = $coExecutiveProducerProject;
+        } else {
+            if (false === $this->coExecutiveProducerProjects->contains($coExecutiveProducerProject)) {
+                $this->coExecutiveProducerProjects->add($coExecutiveProducerProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $coExecutiveProducerProject
+     */
+    public function removeCoExecutiveProducerProject(Project $coExecutiveProducerProject)
+    {
+        if (true === $this->coExecutiveProducerProjects->contains($coExecutiveProducerProject)) {
+            $this->coExecutiveProducerProjects->remove($coExecutiveProducerProject);
+        }
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getSearchEngineVisible()
+    {
+        return $this->searchEngineVisible;
+    }
+
+    /**
+     * @param mixed $searchEngineVisible
+     */
+    public function setSearchEngineVisible($searchEngineVisible)
+    {
+        $this->searchEngineVisible = $searchEngineVisible;
     }
 }

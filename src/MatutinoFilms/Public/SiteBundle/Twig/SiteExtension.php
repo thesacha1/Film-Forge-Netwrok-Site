@@ -77,6 +77,9 @@ class SiteExtension extends \Twig_Extension
     {
         switch ($key)
         {
+            case 'slug':
+                return $this->site->getSlug();
+                break;
             case 'title':
                 return $this->site->getTitle();
                 break;

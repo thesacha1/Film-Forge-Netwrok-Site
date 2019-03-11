@@ -35,7 +35,8 @@ twig:
     strict_variables: '%kernel.debug%'
     cache: false
     form_themes:
-        - "PrestaImageBundle:form:image_widget.html.twig"
+        - "@PrestaImage/form/bootstrap_4.html.twig"
+        #- "PrestaImageBundle:form:image_widget.html.twig"
         - 'SonataFormatterBundle:Form:formatter.html.twig'
         - 'SonataCoreBundle:Form:datepicker.html.twig'
     globals:
@@ -71,6 +72,7 @@ doctrine:
                     ProjectBundle: ~
                     DocumentBundle: ~
                     SiteBundle: ~
+                    SystemBundle: ~
 
 ### DOCTRINE EXTENSIONS
 stof_doctrine_extensions:
@@ -116,6 +118,8 @@ vich_uploader:
         site_logo:
             uri_prefix: '/img/site'
             upload_destination: '%kernel.root_dir%/../web/img/site'
+            directory_namer: 'mf.admin.naming.site.directory'
+            namer: 'mf.admin.naming.site.logo.file'
             delete_on_remove: false
             delete_on_update: false
         project_poster:
@@ -192,6 +196,7 @@ assetic:
 liip_theme:
     themes:
         - 'matutino-films'
+        - 'vedado-films'
     active_theme: '%active_theme%'
     autodetect_theme: false
     assetic_integration: true
@@ -380,3 +385,4 @@ presta_sitemap:
     timetolive: 3600
     route_annotation_listener: true
     items_by_set: 50000
+

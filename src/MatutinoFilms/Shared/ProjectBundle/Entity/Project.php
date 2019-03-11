@@ -36,7 +36,7 @@ class Project
 
     /**
      * @Gedmo\Slug(
-     *     fields={"title", "subTitle"},
+     *     fields={"title"},
      *     updatable=true
      * )
      * @ORM\Column(
@@ -181,6 +181,22 @@ class Project
      * )
      */
     protected $synopsis;
+  
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\ProjectPartner",
+     *     inversedBy="projects",
+     *     cascade={"persist"},
+     *     fetch="EXTRA_LAZY"
+     * )
+     * @ORM\JoinTable(
+     *     name="rel_projects_partners",
+     *     joinColumns={@ORM\JoinColumn(name="project_id", referencedColumnName="id")},
+     *     inverseJoinColumns={@ORM\JoinColumn(name="partner_id", referencedColumnName="id")} )
+     * )
+     */
+    private $partners;
+
 
     /**
      * @ORM\ManyToMany(
@@ -298,6 +314,37 @@ class Project
     /**
      * @ORM\ManyToMany(
      *     targetEntity="MatutinoFilms\UserBundle\Entity\User",
+     *     inversedBy="coProducerProjects",
+     *     fetch="EXTRA_LAZY"
+     * )
+     * @ORM\JoinTable(
+     *     name="rel_projects_co_producers"
+     * )
+     */
+    protected $coProducers;
+
+    /**
+     * @ORM\Column(
+     *     name="co_producer_order",
+     *     type="string",
+     *     length=25
+     * )
+     */
+    protected $coProducerOrder = UserOrderModel::ORDER_LAST_NAME;
+
+    /**
+     * @ORM\Column(
+     *     name="co_producer_enabled",
+     *     type="boolean",
+     *     options={"default": true},
+     *     nullable=true
+     * )
+     */
+    protected $coProducerEnabled = true;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\UserBundle\Entity\User",
      *     inversedBy="actorProjects",
      *     fetch="EXTRA_LAZY"
      * )
@@ -338,7 +385,67 @@ class Project
      */
     protected $writers;
 
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\UserBundle\Entity\User",
+     *     inversedBy="executiveProducerProjects",
+     *     fetch="EXTRA_LAZY"
+     * )
+     * @ORM\JoinTable(
+     *     name="rel_projects_executive_producers"
+     * )
+     */
+    protected $executiveProducers;
 
+    /**
+     * @ORM\Column(
+     *     name="executive_producer_order",
+     *     type="string",
+     *     length=25
+     * )
+     */
+    protected $executiveProducerOrder = UserOrderModel::ORDER_LAST_NAME;
+
+    /**
+     * @ORM\Column(
+     *     name="executive_producer_enabled",
+     *     type="boolean",
+     *     options={"default": true},
+     *     nullable=true
+     * )
+     */
+    protected $executiveProducerEnabled = true;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\UserBundle\Entity\User",
+     *     inversedBy="coExecutiveProducerProjects",
+     *     fetch="EXTRA_LAZY"
+     * )
+     * @ORM\JoinTable(
+     *     name="rel_projects_co_executive_producers"
+     * )
+     */
+    protected $coExecutiveProducers;
+
+    /**
+     * @ORM\Column(
+     *     name="co_executive_producer_order",
+     *     type="string",
+     *     length=25
+     * )
+     */
+    protected $coExecutiveProducerOrder = UserOrderModel::ORDER_LAST_NAME;
+
+    /**
+     * @ORM\Column(
+     *     name="co_executive_producer_enabled",
+     *     type="boolean",
+     *     options={"default": true},
+     *     nullable=true
+     * )
+     */
+    protected $coExecutiveProducerEnabled = true;
 
     /**
      * @ORM\Column(
@@ -362,7 +469,7 @@ class Project
     /**
      * @ORM\ManyToMany(
      *     targetEntity="MatutinoFilms\UserBundle\Entity\User",
-     *     inversedBy="producerProjects",
+     *     inversedBy="collaboratorProjects",
      *     fetch="EXTRA_LAZY"
      * )
      * @ORM\JoinTable(
@@ -500,6 +607,306 @@ class Project
     protected $feature = false;
 
     /**
+     * @ORM\Column(
+     *     name="meta_keywords",
+     *     type="string",
+     *     length=100,
+     *     nullable=true
+     * )
+     */
+    protected $metaKeywords;
+
+    /**
+     * @ORM\Column(
+     *     name="camera",
+     *     type="json_array",
+     *     nullable=true
+     * )
+     */
+    protected $camera;
+
+    /**
+     * @ORM\Column(
+     *     name="sound_mix",
+     *     type="json_array",
+     *     nullable=true
+     * )
+     */
+    protected $soundMix;
+
+    /**
+     * @ORM\Column(
+     *     name="color",
+     *     type="json_array",
+     *     nullable=true
+     * )
+     */
+    protected $color;
+
+    /**
+     * @ORM\Column(
+     *     name="printed_film_format",
+     *     type="json_array",
+     *     nullable=true
+     * )
+     */
+    protected $printedFilmFormat;
+
+    /**
+     * @ORM\Column(
+     *     name="aspect_ratio",
+     *     type="json_array",
+     *     nullable=true
+     * )
+     */
+    protected $aspectRatio;
+
+    /**
+     * @ORM\Column(
+     *     name="laboratory",
+     *     type="string",
+     *     length=150,
+     *     nullable=true
+     * )
+     */
+    protected $laboratory;
+
+    /**
+     * @ORM\Column(
+     *     name="post_production",
+     *     type="string",
+     *     length=150,
+     *     nullable=true
+     * )
+     */
+    protected $postProduction;
+
+    /**
+     * @ORM\Column(
+     *     name="total_run_time",
+     *     type="integer",
+     *     nullable=true
+     * )
+     */
+    protected $totalRunTime;
+
+    /**
+     * @ORM\Column(
+     *     name="language",
+     *     type="json_array",
+     *     nullable=true
+     * )
+     */
+    protected $language;
+
+    /**
+     * @return mixed
+     */
+    public function getColor()
+    {
+        return $this->color;
+    }
+
+    /**
+     * @param mixed $color
+     */
+    public function setColor($color)
+    {
+        $this->color = $color;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getPrintedFilmFormat()
+    {
+        return $this->printedFilmFormat;
+    }
+
+    /**
+     * @param mixed $printedFilmFormat
+     */
+    public function setPrintedFilmFormat($printedFilmFormat)
+    {
+        $this->printedFilmFormat = $printedFilmFormat;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getAspectRatio()
+    {
+        return $this->aspectRatio;
+    }
+
+    /**
+     * @param mixed $aspectRatio
+     */
+    public function setAspectRatio($aspectRatio)
+    {
+        $this->aspectRatio = $aspectRatio;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getLaboratory()
+    {
+        return $this->laboratory;
+    }
+
+    /**
+     * @param mixed $laboratory
+     */
+    public function setLaboratory($laboratory)
+    {
+        $this->laboratory = $laboratory;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getPostProduction()
+    {
+        return $this->postProduction;
+    }
+
+    /**
+     * @param mixed $postProduction
+     */
+    public function setPostProduction($postProduction)
+    {
+        $this->postProduction = $postProduction;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getTotalRunTime()
+    {
+        return $this->totalRunTime;
+    }
+
+    /**
+     * @param mixed $totalRunTime
+     */
+    public function setTotalRunTime($totalRunTime)
+    {
+        $this->totalRunTime = $totalRunTime;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getLanguage()
+    {
+        $languages = $this->language;
+
+        $array = [];
+        foreach($languages as $langauge)
+        {
+            $array[] = \Locale::getDisplayName($langauge);
+        }
+
+        return $array;
+    }
+
+    /**
+     * @param mixed $language
+     */
+    public function setLanguage($language)
+    {
+        $this->language = $language;
+    }
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getCamera()
+    {
+        return $this->camera;
+    }
+
+    /**
+     * @param mixed $camera
+     */
+    public function setCamera($camera)
+    {
+        $this->camera = $camera;
+    }
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getMetaKeywords()
+    {
+        return $this->metaKeywords;
+    }
+
+    /**
+     * @param mixed $metaKeywords
+     */
+    public function setMetaKeywords($metaKeywords)
+    {
+        $this->metaKeywords = $metaKeywords;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getMetaDescription()
+    {
+        return $this->metaDescription;
+    }
+
+    /**
+     * @param mixed $metaDescription
+     */
+    public function setMetaDescription($metaDescription)
+    {
+        $this->metaDescription = $metaDescription;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getMetaRobots()
+    {
+        return $this->metaRobots;
+    }
+
+    /**
+     * @param mixed $metaRobots
+     */
+    public function setMetaRobots($metaRobots)
+    {
+        $this->metaRobots = $metaRobots;
+    }
+
+    /**
+     * @ORM\Column(
+     *     name="meta_description",
+     *     type="string",
+     *     length=150,
+     *     nullable=true
+     * )
+     */
+    protected $metaDescription;
+
+    /**
+     * @ORM\Column(
+     *     name="meta_robots",
+     *     type="json_array",
+     *     nullable=true
+     * )
+     */
+    protected $metaRobots;
+
+    /**
      * @Gedmo\SortablePosition
      * @ORM\Column(
      *     name="position",
@@ -622,12 +1029,16 @@ class Project
      * Project constructor.
      */
     public function __construct() {
+        $this->partners = new ArrayCollection();  
         $this->audiences = new ArrayCollection();
         $this->genres = new ArrayCollection();
         $this->directors = new ArrayCollection();
         $this->actors = new ArrayCollection();
         $this->writers = new ArrayCollection();
+        $this->coProducers = new ArrayCollection();
         $this->producers = new ArrayCollection();
+        $this->executiveProducers = new ArrayCollection();
+        $this->coExecutiveProducers = new ArrayCollection();
         $this->collaborators = new ArrayCollection();
         $this->documents = new ArrayCollection();
         $this->sites = new ArrayCollection();
@@ -892,7 +1303,6 @@ class Project
         }
     }
 
-
     /**
      * @return mixed
      */
@@ -1010,7 +1420,7 @@ class Project
      */
     public function getDocuments()
     {
-        return $this->documents->contains($this);
+        return $this->documents;
     }
 
     /**
@@ -1020,7 +1430,6 @@ class Project
     {
         $this->documents = $documents;
     }
-
 
     /**
      * @return mixed
@@ -1069,6 +1478,56 @@ class Project
             $this->audiences->removeElement($audience);
         }
     }
+  
+  
+    /**
+     * @return mixed
+     */
+    public function getPartners()
+    {
+        return $this->partners;
+    }
+
+    /**
+     * @param mixed $partners
+     * @return $this
+     */
+    public function setPartners($partners)
+    {
+        if (0 < count($partners)) {
+            foreach ($partners as $partner) {
+                $this->partners->add($partner);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param ProjectPartner $partner
+     * @return $this
+     */
+    public function addPartner(ProjectPartner $partner)
+    {
+        $partner->addProject($this);
+
+        if (false === $this->partners->contains($partner)) {
+            $this->partners->add($partner);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param ProjectPartner $partner
+     */
+    public function removePartner(ProjectPartner $partner)
+    {
+        if (true === $this->partners->contains($partner)) {
+            $this->partners->removeElement($partner);
+        }
+    }
+  
 
     /**
      * @return mixed
@@ -1168,6 +1627,9 @@ class Project
         }
     }
 
+    /**
+     * @return mixed
+     */
     public function getActorsOrdered()
     {
         $criteria = $this->getOrderCriteria($this->getActorOrder());
@@ -1337,9 +1799,6 @@ class Project
         $this->enabled = $enabled;
     }
 
-
-
-
     /**
      * @return mixed
      */
@@ -1389,8 +1848,6 @@ class Project
             $this->producers->removeElement($producer);
         }
     }
-
-
 
     /**
      * @return mixed
@@ -1493,7 +1950,6 @@ class Project
             $this->updated = new \DateTime('now');
         }
     }
-
 
     /**
      * @return mixed
@@ -1618,7 +2074,6 @@ class Project
     {
         $this->archived = $archived;
     }
-
 
     /**
      * @return mixed
@@ -1892,6 +2347,264 @@ class Project
         $this->collaboratorEnabled = $collaboratorEnabled;
     }
 
+
+    /**
+     * @return mixed
+     */
+    public function getCoProducers()
+    {
+        $criteria = $this->getOrderCriteria($this->coProducerOrder);
+
+        return $this->coProducers->matching($criteria);
+    }
+
+    /**
+     * @param mixed $coProducers
+     * @return $this
+     */
+    public function setCoProducers($CoProducers)
+    {
+        if (0 < count($CoProducers)) {
+            foreach ($CoProducers as $CoProducer) {
+                $this->coProducers->add($CoProducer);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $coProducer
+     * @return $this
+     */
+    public function addCoProducer(User $coProducer)
+    {
+        $coProducer->addCoProducerProject($this);
+
+        if (false === $this->coProducers->contains($coProducer)) {
+            $this->coProducers->add($coProducer);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $coProducer
+     */
+    public function removeCoProducer(User $coProducer)
+    {
+        if (true === $this->coProducers->contains($coProducer)) {
+            $this->coProducers->removeElement($coProducer);
+        }
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getCoProducerOrder()
+    {
+        return $this->coProducerOrder;
+    }
+
+    /**
+     * @param mixed $coProducerOrder
+     */
+    public function setCoProducerOrder($coProducerOrder)
+    {
+        $this->coProducerOrder = $coProducerOrder;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getCoProducerEnabled()
+    {
+        return $this->coProducerEnabled;
+    }
+
+    /**
+     * @param mixed $coProducerEnabled
+     */
+    public function setCoProducerEnabled($coProducerEnabled)
+    {
+        $this->coProducerEnabled = $coProducerEnabled;
+    }
+
+
+
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getExecutiveProducers()
+    {
+        $criteria = $this->getOrderCriteria($this->executiveProducerOrder);
+
+        return $this->executiveProducers->matching($criteria);
+    }
+
+    /**
+     * @param mixed $executiveProducers
+     * @return $this
+     */
+    public function setExecutiveProducers($executiveProducers)
+    {
+        if (0 < count($executiveProducers)) {
+            foreach ($executiveProducers as $executiveProducer) {
+                $this->executiveProducers->add($executiveProducer);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $executiveProducer
+     * @return $this
+     */
+    public function addExecutiveProducer(User $executiveProducer)
+    {
+        $executiveProducer->addExecutiveProducerProject($this);
+
+        if (false === $this->executiveProducers->contains($executiveProducer)) {
+            $this->executiveProducers->add($executiveProducer);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $executiveProducer
+     */
+    public function removeExecutiveProducer(User $executiveProducer)
+    {
+        if (true === $this->executiveProducers->contains($executiveProducer)) {
+            $this->executiveProducers->removeElement($executiveProducer);
+        }
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getExecutiveProducerOrder()
+    {
+        return $this->executiveProducerOrder;
+    }
+
+    /**
+     * @param mixed $executiveProducerOrder
+     */
+    public function setExecutiveProducerOrder($executiveProducerOrder)
+    {
+        $this->executiveProducerOrder = $executiveProducerOrder;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getExecutiveProducerEnabled()
+    {
+        return $this->executiveProducerEnabled;
+    }
+
+    /**
+     * @param mixed $executiveProducerEnabled
+     */
+    public function setExecutiveProducerEnabled($executiveProducerEnabled)
+    {
+        $this->executiveProducerEnabled = $executiveProducerEnabled;
+    }
+
+
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getCoExecutiveProducers()
+    {
+        $criteria = $this->getOrderCriteria($this->coExecutiveProducerOrder);
+
+        return $this->coExecutiveProducers->matching($criteria);
+    }
+
+    /**
+     * @param mixed $coExecutiveProducers
+     * @return $this
+     */
+    public function setCoExecutiveProducers($coExecutiveProducers)
+    {
+        if (0 < count($coExecutiveProducers)) {
+            foreach ($coExecutiveProducers as $coExecutiveProducer) {
+                $this->coExecutiveProducers->add($coExecutiveProducer);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $coExecutiveProducer
+     * @return $this
+     */
+    public function addCoExecutiveProducer(User $coExecutiveProducer)
+    {
+        $coExecutiveProducer->addCoExecutiveProducerProject($this);
+
+        if (false === $this->coExecutiveProducers->contains($coExecutiveProducer)) {
+            $this->coExecutiveProducers->add($coExecutiveProducer);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $coExecutiveProducer
+     */
+    public function removeCoExecutiveProducer(User $coExecutiveProducer)
+    {
+        if (true === $this->coExecutiveProducers->contains($coExecutiveProducer)) {
+            $this->coExecutiveProducers->removeElement($coExecutiveProducer);
+        }
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getCoExecutiveProducerOrder()
+    {
+        return $this->coExecutiveProducerOrder;
+    }
+
+    /**
+     * @param mixed $coExecutiveProducerOrder
+     */
+    public function setCoExecutiveProducerOrder($coExecutiveProducerOrder)
+    {
+        $this->coExecutiveProducerOrder = $coExecutiveProducerOrder;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getCoExecutiveProducerEnabled()
+    {
+        return $this->coExecutiveProducerEnabled;
+    }
+
+    /**
+     * @param mixed $coExecutiveProducerEnabled
+     */
+    public function setCoExecutiveProducerEnabled($coExecutiveProducerEnabled)
+    {
+        $this->coExecutiveProducerEnabled = $coExecutiveProducerEnabled;
+    }
+
+
+
     private function getOrderCriteria($orderType)
     {
         $criteria = Criteria::create();
@@ -1915,5 +2628,21 @@ class Project
         }
 
         return $criteria;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getSoundMix()
+    {
+        return $this->soundMix;
+    }
+
+    /**
+     * @param mixed $soundMix
+     */
+    public function setSoundMix($soundMix)
+    {
+        $this->soundMix = $soundMix;
     }
 }

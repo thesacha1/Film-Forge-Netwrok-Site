@@ -57,6 +57,14 @@
   margin:0 -4px;
 }
 
+.filtr-container img.placeholder:hover {
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=20)";
+    filter: alpha(opacity=20);
+    -moz-opacity: 0.2;
+    -khtml-opacity: 0.2;
+    opacity: 0.2;
+}
+
 @media (max-width:479px) {
   .filtr-item {
     width:100%;
@@ -416,7 +424,11 @@ body.hidden-scroll {
   font-size: 13px;
   text-transform: uppercase;
 }
-
+@media (max-width: 768px) {
+  .container.project .person {
+    margin-bottom: 10px;
+  }
+}
 
 /*
 
@@ -441,3 +453,22 @@ body.hidden-scroll {
   width: 100% !important;
   height: 100% !important;
 }*/
+
+.rtv-logo {
+  width:100px;
+}
+
+table.table-technical tr td {
+  border-bottom: 1px solid #424242;
+  border-top: none;
+}
+
+.partnership small {
+  font-size: 10px;
+  text-decoration: none;
+}
+
+.partnership {
+  margin-top: -25px;
+  text-decoration: none;
+}

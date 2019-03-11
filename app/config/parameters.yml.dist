@@ -1,12 +1,16 @@
 parameters:
     framework.trusted_hosts:
+        - test.com.au
         - 127.0.0.1
         - matutinofilms.jonupton.net
         - matutino-films.network.jonupton.net
         - vedado-films.network.jonupton.net
         - matutinofilms.com
+        - vedado.film
+    default.host: www.matutinofilms.com
+    default.scheme: https
     default.locale: en
-    active_theme: matutinofilms
+    active_theme: matutino-films
     database.default_connection: matutino_films
     database.matutino_films.host: localhost
     database.matutino_films.port: 3306

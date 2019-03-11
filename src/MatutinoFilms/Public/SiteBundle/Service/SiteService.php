@@ -17,15 +17,19 @@ class SiteService
     /**
      * @var \MatutinoFilms\SiteBundle\Entity\Site|null|object
      */
+    protected $request;
     protected $site;
     protected $host;
     protected $uri;
     protected $entityManager;
+    protected $passwordRequired = false;
+    protected $passwordAuthenticated = false;
 
     public function __construct(RequestStack $requestStack, EntityManagerInterface $entityManager)
     {
         $this->entityManager = $entityManager;
         $request = $requestStack->getCurrentRequest();
+        $this->request = $request;
 
         if (null === $request) {
             return;
@@ -51,6 +55,47 @@ class SiteService
                 'urlStage' => $this->getHost()
             ]);
         }
+
+        if (true === $this->site->getPasswordEnabled()) {
+            $this->passwordRequired = true;
+            $this->passwordAuthenticated = $request->getSession()->has($this->site->getSalt());
+        }
+
+    }
+
+    public function maintenanceEnabled()
+    {
+        return $this->site->getMaintenanceMode();
+    }
+
+    public function checkPassword($password)
+    {
+        $salted = $password.'{'.$this->getSite()->getSalt().'}';
+        $encoded = sha1($salted);
+
+        if (true === ($this->getSite()->getPassword() === $encoded)) {
+            $this->request->getSession()->set($this->getSite()->getSalt(), true);
+            $this->passwordAuthenticated = true;
+            return true;
+        }
+
+        return false;
+    }
+
+    public function clearPassword()
+    {
+        $this->request->getSession()->remove($this->getSite()->getSalt());
+        return true;
+    }
+
+    public function requiresPassword()
+    {
+        return $this->passwordRequired;
+    }
+
+    public function passwordAuthenticated()
+    {
+        return $this->passwordAuthenticated;
     }
 
     public function getHost()

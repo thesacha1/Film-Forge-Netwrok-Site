@@ -76,7 +76,7 @@ class ProjectAudience
     protected $enabled = false;
 
     /**
-     * ORM\ManyToMany(
+     * @ORM\ManyToMany(
      *      targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
      *      mappedBy="audiences"
      * )

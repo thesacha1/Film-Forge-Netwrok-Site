@@ -6,10 +6,42 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class SiteController extends Controller
 {
+    /**
+     * @Route(
+     *     "/protected/login",
+     *     name="site_protected_login"
+     * )
+     */
+    public function protectedLoginAction(Request $request)
+    {
+        $site = $this->get('mf.site.service.site');
+
+        if (false === $site->checkPassword($request->request->get('password'))) {
+            $this->get('session')->getFlashBag()->add('error', 'Invalid Password');
+        }
+
+        return $this->redirectToRoute('site_index');
+    }
+    /**
+     * @Route(
+     *     "/protected/logout",
+     *     name="site_protected_logout"
+     * )
+     */
+    public function protectedLogoutAction(Request $request)
+    {
+        $site = $this->get('mf.site.service.site');
+
+        $site->clearPassword();
+
+        return $this->redirectToRoute('site_index');
+
+    }
 
     /**
      * @Route(
@@ -28,6 +60,21 @@ class SiteController extends Controller
     {
        /* try {*/
             $entityManager = $this->getDoctrine()->getManager();
+
+
+            /*$site = $this->get('mf.site.service.site');
+            if (true === $site->getSite()->getPasswordEnabled()) {
+                exit('password required');
+            }*/
+
+
+/*            $network = $entityManager->getRepository('SiteBundle:Network')->find(1);
+
+            $site = $this->get('mf.site.service.site');
+            $host = $request->getHost();
+            if ($site->getHost() !== $network->getDefaultSite()->getUrl()) {
+                return $this->redirect($network->getDefaultSite()->getUrl());
+            }*/
 
             $projects = $entityManager
                 ->getRepository('ProjectBundle:Project')
@@ -49,15 +96,11 @@ class SiteController extends Controller
 
     /**
      * @Route(
-     *     "/contact",
-     *     name="site_contact",
-     *     options={
-     *          "sitemap" = true,
-     *          "section" = "site"
-     *     }
+     *     "/contact-us",
+     *     name="site_contact_us"
      * )
      * @Template(
-     *     template="site/contact.html.twig"
+     *     template="views/site/contact.html.twig"
      * )
      */
     public function contactAction(Request $request)
@@ -70,14 +113,10 @@ class SiteController extends Controller
     /**
      * @Route(
      *     "/about",
-     *     name="site_about",
-     *     options={
-     *          "sitemap" = true,
-     *          "section" = "site"
-     *     }
+     *     name="site_about"
      * )
      * @Template(
-     *     template="site/about.html.twig"
+     *     template="views/site/about.html.twig"
      * )
      */
     public function aboutAction(Request $request)
@@ -85,5 +124,31 @@ class SiteController extends Controller
         $entityManager = $this->getDoctrine()->getManager();
 
         return [];
+    }
+
+    /**
+     * @Route(
+     *     "/privacy-policy",
+     *     name="site_privacy_policy"
+     * )
+     * @Template(
+     *     template="views/site/privacy-policy.html.twig"
+     * )
+     */
+    public function privacyPolicyAction()
+    {
+        $entityManager = $this->getDoctrine()->getManager();
+
+        $network = $entityManager->getRepository('SiteBundle:Network')->find(1);
+        $site = $this->get('mf.site.service.site');
+
+        $privacyPolicy = $network->getPrivacyPolicy();
+        $privacyPolicy = str_replace('%siteTitle%', $site->getSite()->getTitle(), $privacyPolicy);
+        $privacyPolicy = str_replace('%siteEmail%', $site->getSite()->getEmail(), $privacyPolicy);
+        $privacyPolicy = str_replace('%siteUrl%', $site->getSite()->getUrl(), $privacyPolicy);
+
+        return [
+            'data' => $privacyPolicy
+        ];
     }
 }

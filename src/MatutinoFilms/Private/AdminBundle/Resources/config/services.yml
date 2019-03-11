@@ -26,6 +26,17 @@ services:
         tags:
           - { name: 'namer' }
 
+    mf.admin.naming.site.logo.file:
+        class: MatutinoFilms\AdminBundle\Naming\SiteLogoNamer
+        tags:
+        - { name: 'namer' }
+
+    mf.admin.naming.site.directory:
+        class: MatutinoFilms\AdminBundle\Naming\SiteDirectoryNamer
+        tags:
+        - { name: 'namer' }
+
+
     mf.admin.naming.microsite.file:
         class: MatutinoFilms\AdminBundle\Naming\MicrositeFileNamer
         tags:
@@ -98,6 +109,17 @@ services:
             - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Format' }
         public: true
 
+    # PROJECT - PARTNER
+    mf.admin.project.partner:
+        class: 'MatutinoFilms\AdminBundle\Admin\Project\ProjectPartnerAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\ProjectBundle\Entity\ProjectPartner'
+            - 'AdminBundle:Project\ProjectPartnerAdmin'
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Partner' }
+        public: true
+
     # PROJECT - AUDIENCE
     mf.admin.project.audience:
         class: 'MatutinoFilms\AdminBundle\Admin\Project\ProjectAudienceAdmin'
@@ -140,6 +162,17 @@ services:
             - 'AdminBundle:Project\ProjectStatusAdmin'
         tags:
             - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Status' }
+        public: true
+
+    # SYSTEM - LOOKUP
+    mf.admin.system.lookup:
+        class: 'MatutinoFilms\AdminBundle\Admin\System\LookupAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\SystemBundle\Entity\Lookup'
+            - ~
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Lookups' }
         public: true
 
     # NETWORK
@@ -185,3 +218,4 @@ services:
         tags:
             - { name: 'sonata.admin', manager_type: 'orm', group: 'Documents', label: 'Document Types' }
         public: true
+

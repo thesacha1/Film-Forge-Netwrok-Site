@@ -3,6 +3,10 @@
 
 {% set section_navigation_enabled = true %}
 {% set section_head_enabled = true %}
+{% set metaKeywords = project.getMetaKeywords() %}
+{% set metaDescription = project.getMetaDescription() %}
+{% set metaRobots = project.getMetaRobots() %}
+
 
 {% block body %}
     <div class="project-list">
@@ -35,15 +39,16 @@
                     <div class="poster">
                         <a
                                 href="#"
-                                class="image-modal"
+                                class="image-modal d-none d-sm-inline-block"
                                 data-toggle="modal"
                                 data-image="{{ asset('img/projects/poster/' ~ project.getPoster()) }}"
                                 data-title="{{ project.getTitle() }}"
                                 data-target="c-modal-image"
                                 title="Click here to view the poster for {{ project.getTitle() }}"
                         >
-                            <img class="img-fluid img-thumbnail" src="{{ asset('img/projects/poster/' ~ project.getPoster()) }}" alt="Click to view fullsize poster for {{ project.getTitle() }}" />
+                            <img class="img-fluid img-thumbnail" src="{{ asset('img/projects/poster/' ~ project.getPoster()) }}" title="Click to view fullsize poster for {{ project.getTitle() }}" />
                         </a>
+                        <img class="img-fluid img-thumbnail d-inline-block d-sm-none" src="{{ asset('img/projects/poster/' ~ project.getPoster()) }}" title="Poster for {{ project.getTitle() }}" />
                     </div>
                     {% if project.getWebsiteEnabled() %}
                         <a class="btn btn-link btn-circle social-link social-website" role="button" href="{{ project.getWebsite() }}" target="_blank">
@@ -61,60 +66,90 @@
                 <div class="col-md-9">
                     <div class="details">
                         <ul class="list-unstyled">
-                            <li class="detail detail-audience">
-                                <span class="text-muted d-block d-sm-inline-block detail-label">Audience</span>
-                                <span class="float-sm-right detail-value">
+
+                            {% if project.getFormat()|length > 0 %}
+                                <li class="detail detail-format">
+                                    <span class="text-muted d-block d-sm-inline-block detail-label">Format </span>
+                                    <span class="float-sm-right detail-value">
+                        {% if project.getFormat() is not null %}
+                            {{ project.getFormat() }}
+                        {% else %}
+                            TBA
+                        {% endif %}
+                        </span>
+                                </li>
+                            {% endif %}
+
+                            {% if project.getStatus()|length > 0 %}
+                                <li class="detail detail-status">
+                                    <span class="text-muted d-block d-sm-inline-block detail-label">Status </span>
+                                    <span class="float-sm-right detail-value">
+                        {% if project.getStatus() is not null %}
+                            {{ project.getStatus() }}
+                        {% else %}
+                            TBA
+                        {% endif %}
+                        </span>
+                                </li>
+                            {% endif %}
+
+                            {% if project.getGenres()|length > 0 %}
+                                <li class="detail detail-genre">
+                                    <span class="text-muted d-block d-sm-inline-block detail-label">Genre</span>
+                                    <span class="float-sm-right detail-value">
+                            {% if project.getGenres()|length > 0 %}
+                                {{ project.getGenres()|join(' | ') }}
+                            {% else %}
+                                TBA
+                            {% endif %}
+                                </span>
+                                </li>
+                            {% endif %}
+
+                            {% if project.getLanguage()|length > 0 %}
+                                <li class="detail detail-language">
+                                    <span class="text-muted d-block d-sm-inline-block detail-label">Language</span>
+                                    <span class="float-sm-right detail-value">
+                                {{ project.getLanguage()|join(' | ') }}
+                        </span>
+                                </li>
+                            {% endif %}
+
+                            {% if project.getAudiences()|length > 0 %}
+                                <li class="detail detail-audience">
+                                    <span class="text-muted d-block d-sm-inline-block detail-label">Audience</span>
+                                    <span class="float-sm-right detail-value">
                                 {% if project.getAudiences()|length > 0 %}
-                                    {% for audience in project.getAudiences() %}
-                                        {{ audience.getLabel() }}
-                                    {% endfor %}
+                                    {{ project.getAudiences()|join(' | ') }}
                                 {% else %}
                                     TBA
                                 {% endif %}
                                 </span>
-                            </li>
-                            <li class="detail detail-rating">
-                                <span class="text-muted d-block d-sm-inline-block detail-label">Rating</span>
-                                <span class="float-sm-right detail-value">
+                                </li>
+                            {% endif %}
+
+                            {% if project.getRating()|length > 0 %}
+                                <li class="detail detail-rating">
+                                    <span class="text-muted d-block d-sm-inline-block detail-label">Rating</span>
+                                    <span class="float-sm-right detail-value">
                                 {% if project.getRating() is not null %}
                                     {{ project.getRating() }}
                                 {% else %}
                                     TBA
                                 {% endif %}
                                 </span>
-                            </li>
-                            <li class="detail detail-status">
-                                <span class="text-muted d-block d-sm-inline-block detail-label">Status</span>
-                                <span class="float-sm-right detail-value">
-                                {% if project.getStatus() is not null %}
-                                    {{ project.getStatus() }}
-                                {% else %}
-                                    TBA
-                                {% endif %}
-                                </span>
-                            </li>
-                            <li class="detail detail-format">
-                                <span class="text-muted d-block d-sm-inline-block detail-label">Format</span>
-                                <span class="float-sm-right detail-value">
-                                {% if project.getFormat() is not null %}
-                                    {{ project.getFormat() }}
-                                {% else %}
-                                    TBA
-                                {% endif %}
-                                </span>
-                            </li>
-                            <li class="detail detail-genre">
-                                <span class="text-muted d-block d-sm-inline-block detail-label">Genre</span>
-                                <span class="float-sm-right detail-value">
-                            {% if project.getGenres()|length > 0 %}
-                                {% for genre in project.getGenres() %}
-                                    {{ genre.getLabel() }}
-                                {% endfor %}
-                            {% else %}
-                                TBA
+                                </li>
                             {% endif %}
-                                </span>
-                            </li>
+
+                            {% if project.getTotalRunTime()|length > 0 %}
+                                <li class="detail detail-technical-runtime">
+                                    <span class="text-muted d-block d-sm-inline-block detail-label">Total Run Time</span>
+                                    <span class="float-sm-right detail-value">
+                            {{ project.getTotalRunTime() }} mins
+                        </span>
+                                </li>
+                            {% endif %}
+
                             <li class="detail detail-synopsis d-sm-none d-md-none d-lg-none d-xl-none">
                                 <span class="text-muted d-block d-sm-inline-block detail-label detail-label-synopsis">Synopsis</span>
                                 <span class=" detail-value detail-value-synopsis">
@@ -143,21 +178,23 @@
                                         <span class="float-md-right detail-value">
                                             {% if actor.getProfileEnabled() == true %}
                                                 <a href="{{ path('people_item', {'username': actor.getUsername()}) }}" class="person">
-                                                    <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ actor.getAvatar()) }}" />
+                                                    <img class="float-md-left avatar" src="{{ asset('img/people/' ~ actor.getAvatar()) }}" />
+                                                    {{ actor.getFullName() }}
                                                 </a>
                                             {% else %}
-                                                <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ actor.getAvatar()) }}" />
+                                                <img class="float-md-left avatar" src="{{ asset('img/people/' ~ actor.getAvatar()) }}" />
+                                                <span class="position">
+                                                    {{ actor.getFullName() }}
+                                                </span>
                                             {% endif %}
 
-                                            <span class="position">
+                                            {#<span class="position">
                                                 {% if actor.getProfileEnabled() == true %}
-                                                    <a href="{{ path('people_item', {'username': actor.getUsername()}) }}" class="person">
-                                                        {{ actor.getFullName() }}
-                                                    </a>
+                                                    <a href="{{ path('people_item', {'username': actor.getUsername()}) }}" class="person">{{ actor.getFullName() }}</a>
                                                 {% else %}
                                                     {{ actor.getFullName() }}
                                                 {% endif %}
-                                            </span>
+                                            </span>#}
                                         {% if actor.getShortBiography() is not empty %}
                                             <span class="d-none d-md-block description">
                                                 {{ actor.getShortBiography()|raw }}
@@ -182,12 +219,16 @@
                                     <span class="float-md-right detail-value">
                                         {% if director.getProfileEnabled() == true %}
                                             <a href="{{ path('people_item', {'username': director.getUsername()}) }}" class="person">
-                                                    <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ director.getAvatar()) }}" />
-                                                </a>
-                                            {% else %}
-                                            <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ director.getAvatar()) }}" />
+                                                <img class="float-md-left avatar" src="{{ asset('img/people/' ~ director.getAvatar()) }}" />
+                                                {{ director.getFullName() }}
+                                            </a>
+                                        {% else %}
+                                            <img class="float-md-left avatar" src="{{ asset('img/people/' ~ director.getAvatar()) }}" />
+                                            <span class="position">
+                                                {{ director.getFullName() }}
+                                            </span>
                                         {% endif %}
-                                        <span class="position">
+{#                                        <span class="position">
                                             {% if director.getProfileEnabled() == true %}
                                                 <a href="{{ path('people_item', {'username': director.getUsername()}) }}" class="person">
                                                         {{ director.getFullName() }}
@@ -195,7 +236,7 @@
                                             {% else %}
                                                 {{ director.getFullName() }}
                                             {% endif %}
-                                        </span>
+                                        </span>#}
                                         {% if director.getShortBiography() is not empty %}
                                         <span class="d-none d-md-block description">
                                             {{ director.getShortBiography()|raw }}
@@ -221,13 +262,17 @@
 
                                         {% if writer.getProfileEnabled() == true %}
                                             <a href="{{ path('people_item', {'username': writer.getUsername()}) }}" class="person">
-                                                <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ writer.getAvatar()) }}" />
+                                                <img class="float-md-left avatar" src="{{ asset('img/people/' ~ writer.getAvatar()) }}" />
+                                                {{ writer.getFullName() }}
                                             </a>
                                         {% else %}
-                                            <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ writer.getAvatar()) }}" />
+                                            <img class="float-md-left avatar" src="{{ asset('img/people/' ~ writer.getAvatar()) }}" />
+                                            <span class="position">
+                                                {{ writer.getFullName() }}
+                                            </span>
                                         {% endif %}
 
-                                    <span class="position">
+{#                                    <span class="position">
 
                                         {% if writer.getProfileEnabled() == true %}
                                             <a href="{{ path('people_item', {'username': writer.getUsername()}) }}" class="person">
@@ -237,7 +282,7 @@
                                             {{ writer.getFullName() }}
                                         {% endif %}
 
-                                    </span>
+                                    </span>#}
                                         {% if writer.getShortBiography() is not empty %}
                                             <span class="d-none d-md-block description">
                                         {{ writer.getShortBiography()|raw }}
@@ -263,13 +308,17 @@
 
                                         {% if producer.getProfileEnabled() == true %}
                                             <a href="{{ path('people_item', {'username': producer.getUsername()}) }}" class="person">
-                                                <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ producer.getAvatar()) }}" />
+                                                <img class="float-md-left avatar" src="{{ asset('img/people/' ~ producer.getAvatar()) }}" />
+                                                {{ producer.getFullName() }}
                                             </a>
                                         {% else %}
-                                            <img class="d-none d-md-block float-md-left avatar" src="{{ asset('img/people/' ~ producer.getAvatar()) }}" />
+                                            <img class="float-md-left avatar" src="{{ asset('img/people/' ~ producer.getAvatar()) }}" />
+                                            <span class="position">
+                                                {{ producer.getFullName() }}
+                                            </span>
                                         {% endif %}
 
-                                        <span class="position">
+{#                                        <span class="position">
 
                                          {% if producer.getProfileEnabled() == true %}
                                              <a href="{{ path('people_item', {'username': producer.getUsername()}) }}" class="person">
@@ -279,7 +328,7 @@
                                              {{ producer.getFullName() }}
                                          {% endif %}
 
-                                        </span>
+                                        </span>#}
                                     {% if producer.getShortBiography() is not empty %}
                                         <span class="d-none d-md-block description">
                                             {{ producer.getShortBiography()|raw }}
@@ -296,8 +345,189 @@
                             {% endif %}
                         {% endif %}
 
+                        {% if project.getCoProducerEnabled() == true %}
+                            {% if coProducers|length > 0 %}
+                                <li class="detail detail-producer">
+                                    <span class="text-muted d-block d-sm-block detail-label">{% if coProducers|length > 1 %}Co-Producers{% else %}Co-Producer{% endif %}</span>
+                                {% for coProducer in coProducers %}
+                                    <span class="float-md-right detail-value">
 
+                                        {% if coProducer.getProfileEnabled() == true %}
+                                            <a href="{{ path('people_item', {'username': coProducer.getUsername()}) }}" class="person">
+                                                <img class="float-md-left avatar" src="{{ asset('img/people/' ~ coProducer.getAvatar()) }}" />
+                                                {{ coProducer.getFullName() }}
+                                            </a>
+                                        {% else %}
+                                            <img class="float-md-left avatar" src="{{ asset('img/people/' ~ coProducer.getAvatar()) }}" />
+                                            <span class="position">
+                                                {{ coProducer.getFullName() }}
+                                            </span>
+                                        {% endif %}
 
+{#                                        <span class="position">
+
+                                         {% if coProducer.getProfileEnabled() == true %}
+                                             <a href="{{ path('people_item', {'username': coProducer.getUsername()}) }}" class="person">
+                                                {{ coProducer.getFullName() }}
+                                            </a>
+                                         {% else %}
+                                             {{ coProducer.getFullName() }}
+                                         {% endif %}
+
+                                        </span>#}
+                                    {% if coProducer.getShortBiography() is not empty %}
+                                        <span class="d-none d-md-block description">
+                                            {{ coProducer.getShortBiography()|raw }}
+                                        </span>
+                                    {% endif %}
+                                    </span>
+                                    {% if site.site.getAllowProfileClaim() == true and coProducer.getClaimed() == false %}
+                                        <div class="text-right">
+                                            Is this you? <a href="mailto:{{ site.site.getEmail() }}">Click here to claim this profile</a>
+                                        </div>
+                                    {% endif %}
+                                {% endfor %}
+                                </li>
+                            {% endif %}
+                        {% endif %}
+
+                        {% if project.getExecutiveProducerEnabled() == true %}
+                            {% if executiveProducers|length > 0 %}
+                                <li class="detail detail-producer">
+                                    <span class="text-muted d-block d-sm-block detail-label">{% if executiveProducers|length > 1 %}Executive Producers{% else %}Executive Producer{% endif %}</span>
+                                    {% for executiveProducer in executiveProducers %}
+                                        <span class="float-md-right detail-value">
+
+                                    {% if executiveProducer.getProfileEnabled() == true %}
+                                        <a href="{{ path('people_item', {'username': executiveProducer.getUsername()}) }}" class="person">
+                                            <img class="float-md-left avatar" src="{{ asset('img/people/' ~ executiveProducer.getAvatar()) }}" />
+                                            {{ executiveProducer.getFullName() }}
+                                        </a>
+                                    {% else %}
+                                        <img class="float-md-left avatar" src="{{ asset('img/people/' ~ executiveProducer.getAvatar()) }}" />
+                                        <span class="position">
+                                            {{ executiveProducer.getFullName() }}
+                                        </span>
+                                    {% endif %}
+
+{#                                    <span class="position">
+
+                                     {% if executiveProducer.getProfileEnabled() == true %}
+                                         <a href="{{ path('people_item', {'username': executiveProducer.getUsername()}) }}" class="person">
+                                            {{ executiveProducer.getFullName() }}
+                                        </a>
+                                     {% else %}
+                                         {{ executiveProducer.getFullName() }}
+                                     {% endif %}
+
+                                    </span>#}
+                                            {% if executiveProducer.getShortBiography() is not empty %}
+                                                <span class="d-none d-md-block description">
+                                        {{ executiveProducer.getShortBiography()|raw }}
+                                    </span>
+                                            {% endif %}
+                                </span>
+                                        {% if site.site.getAllowProfileClaim() == true and executiveProducer.getClaimed() == false %}
+                                            <div class="text-right">
+                                                Is this you? <a href="mailto:{{ site.site.getEmail() }}">Click here to claim this profile</a>
+                                            </div>
+                                        {% endif %}
+                                    {% endfor %}
+                                </li>
+                            {% endif %}
+                        {% endif %}
+
+                        {% if project.getCoExecutiveProducerEnabled() == true %}
+                            {% if coExecutiveProducers|length > 0 %}
+                                <li class="detail detail-producer">
+                                    <span class="text-muted d-block d-sm-block detail-label">{% if coExecutiveProducers|length > 1 %}Co-Executive Producers{% else %}Co-Executive Producer{% endif %}</span>
+                                    {% for coExecutiveProducer in coExecutiveProducers %}
+                                        <span class="float-md-right detail-value">
+
+                                {% if coExecutiveProducer.getProfileEnabled() == true %}
+                                    <a href="{{ path('people_item', {'username': coExecutiveProducer.getUsername()}) }}" class="person">
+                                        <img class="float-md-left avatar" src="{{ asset('img/people/' ~ coExecutiveProducer.getAvatar()) }}" />
+                                        {{ coExecutiveProducer.getFullName() }}
+                                    </a>
+                                {% else %}
+                                    <img class="float-md-left avatar" src="{{ asset('img/people/' ~ coExecutiveProducer.getAvatar()) }}" />
+                                    <span class="position">
+                                        {{ coExecutiveProducer.getFullName() }}
+                                    </span>
+                                {% endif %}
+
+{#                                            <span class="position">
+
+                                 {% if coExecutiveProducer.getProfileEnabled() == true %}
+                                     <a href="{{ path('people_item', {'username': coExecutiveProducer.getUsername()}) }}" class="person">
+                                        {{ coExecutiveProducer.getFullName() }}
+                                    </a>
+                                 {% else %}
+                                     {{ coExecutiveProducer.getFullName() }}
+                                 {% endif %}
+
+                                </span>#}
+                                            {% if coExecutiveProducer.getShortBiography() is not empty %}
+                                                <span class="d-none d-md-block description">
+                                    {{ coExecutiveProducer.getShortBiography()|raw }}
+                                </span>
+                                            {% endif %}
+                            </span>
+                                        {% if site.site.getAllowProfileClaim() == true and coExecutiveProducer.getClaimed() == false %}
+                                            <div class="text-right">
+                                                Is this you? <a href="mailto:{{ site.site.getEmail() }}">Click here to claim this profile</a>
+                                            </div>
+                                        {% endif %}
+                                    {% endfor %}
+                                </li>
+                            {% endif %}
+                        {% endif %}
+
+                        {% if project.getCollaboratorEnabled() == true %}
+                            {% if collaborators|length > 0 %}
+                                <li class="detail detail-producer">
+                                    <span class="text-muted d-block d-sm-block detail-label">{% if collaborators|length > 1 %}Partners{% else %}Partner{% endif %}</span>
+                                    {% for collaborator in collaborators %}
+                                        <span class="float-md-right detail-value">
+
+                            {% if collaborator.getProfileEnabled() == true %}
+                                <a href="{{ path('people_item', {'username': collaborator.getUsername()}) }}" class="person">
+                                    <img class="float-md-left avatar" src="{{ asset('img/people/' ~ collaborator.getAvatar()) }}" />
+                                    {{ collaborator.getFullName() }}
+                                </a>
+                            {% else %}
+                                <img class="float-md-left avatar" src="{{ asset('img/people/' ~ collaborator.getAvatar()) }}" />
+                                <span class="position">
+                                    {{ collaborator.getFullName() }}
+                                </span>
+                            {% endif %}
+
+{#                                            <span class="position">
+
+                             {% if collaborator.getProfileEnabled() == true %}
+                                 <a href="{{ path('people_item', {'username': collaborator.getUsername()}) }}" class="person">
+                                    {{ collaborator.getFullName() }}
+                                </a>
+                             {% else %}
+                                 {{ collaborator.getFullName() }}
+                             {% endif %}
+
+                            </span>#}
+                                            {% if collaborator.getShortBiography() is not empty %}
+                                                <span class="d-none d-md-block description">
+                                {{ collaborator.getShortBiography()|raw }}
+                            </span>
+                                            {% endif %}
+                        </span>
+                                        {% if site.site.getAllowProfileClaim() == true and collaborator.getClaimed() == false %}
+                                            <div class="text-right">
+                                                Is this you? <a href="mailto:{{ site.site.getEmail() }}">Click here to claim this profile</a>
+                                            </div>
+                                        {% endif %}
+                                    {% endfor %}
+                                </li>
+                            {% endif %}
+                        {% endif %}
                         {#
                             <li class="detail detail-crew"><span class="text-muted d-block d-sm-inline-block detail-label">Crew </span><span class="detail-value"><span class="position"><span class="text-muted d-block d-md-inline-block label">Job Name</span><a href="#" class="person">Chloe Rush</a></span>
                                 </span><span class="detail-value"><span class="position"><span class="text-muted d-block d-md-inline-block label">Job Name</span><a href="#" class="person">Ben Jones</a></span>
@@ -307,6 +537,71 @@
                         </ul>
                     </div>
                 </div>
+
+            {% if (soundMix is not null) or (color is not null) or (aspectRatio is not null) or (camera is not null) or (project.getLaboratory()|length > 0) or (project.getPostProduction()|length > 0) or (printedFilmFormat is not null) %}
+
+                <div class="col-md-12 col-lg-12 people">
+                    <div class="details">
+                        <ul class="list-unstyled">
+                            <li class="detail detail-writer">
+                                <span class="text-muted d-block d-sm-block detail-label">Technical</span>
+                                <table class="table table-technical table-hover table-condensed">
+
+                                    {% if soundMix is not null %}
+                                    <tr>
+                                        <td>Sound Mix</td>
+                                        <td>{{ soundMix|join(' | ') }}</td>
+                                    </tr>
+                                    {% endif %}
+
+                                    {% if color is not null %}
+                                    <tr>
+                                        <td>Color</td>
+                                        <td>{{ color|join(' | ') }}</td>
+                                    </tr>
+                                    {% endif %}
+
+                                    {% if aspectRatio is not null %}
+                                    <tr>
+                                        <td>Aspect Ratio</td>
+                                        <td>{{ aspectRatio|join(' | ') }}</td>
+                                    </tr>
+                                    {% endif %}
+
+                                    {% if camera is not null %}
+                                    <tr>
+                                        <td>Camera</td>
+                                        <td>{{ camera|join(' | ') }}</td>
+                                    </tr>
+                                    {% endif %}
+
+                                    {% if project.getLaboratory()|length > 0 %}
+                                    <tr>
+                                        <td>Laboratory</td>
+                                        <td>{{ project.getLaboratory() }}</td>
+                                    </tr>
+                                    {% endif %}
+
+                                    {% if project.getPostProduction()|length > 0 %}
+                                    <tr>
+                                        <td>Post Production</td>
+                                        <td>{{ project.getPostProduction() }}</td>
+                                    </tr>
+                                    {% endif %}
+
+                                    {% if printedFilmFormat is not null %}
+                                    <tr>
+                                        <td>Printed Film Format</td>
+                                        <td>{{ printedFilmFormat|join(' | ') }}</td>
+                                    </tr>
+                                    {% endif %}
+                                </table>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            {% endif %}
 
             </div>
         </div>

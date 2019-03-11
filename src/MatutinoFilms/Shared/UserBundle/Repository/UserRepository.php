@@ -41,6 +41,18 @@ class UserRepository extends EntityRepository
                 $queryBuilder->join('u.producerProjects', 'p');
                 $orderField = $project->getProducerOrder();
                 break;
+            case UserTypeModel::TYPE_CO_PRODUCER:
+                $queryBuilder->join('u.coProducerProjects', 'p');
+                $orderField = $project->getCoProducerOrder();
+                break;
+            case UserTypeModel::TYPE_EXECUTIVE_PRODUCER:
+                $queryBuilder->join('u.executiveProducerProjects', 'p');
+                $orderField = $project->getExecutiveProducerOrder();
+                break;
+            case UserTypeModel::TYPE_CO_EXECUTIVE_PRODUCER:
+                $queryBuilder->join('u.coExecutiveProducerProjects', 'p');
+                $orderField = $project->getCoExecutiveProducerOrder();
+                break;
             case UserTypeModel::TYPE_WRITER:
                 $queryBuilder->join('u.writerProjects', 'p');
                 $orderField = $project->getWriterOrder();
