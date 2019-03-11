@@ -2,26 +2,26 @@
     <div class="container-fluid">
         <div class="row" id="m-company">
             <div class="col-12 d-lg-none column" id="column-welcome">
-                <h1 class="text-lowercase">About </h1>
+                <h1 class="text-uppercase font-22">About </h1>
                 <div class="column-content">
                     {{ site.site.getWelcome()|raw }}
                 </div>
             </div>
             <div class="col-12 col-sm-12 col-md-12 col-lg-3 offset-lg-1 d-none d-lg-block column" id="column-about">
-                <h1 class="text-lowercase">About </h1>
+                <h1 class="text-uppercase font-22">About </h1>
                 <div class="column-content">
                     {{ site.site.getAbout()|raw }}
                 </div>
             </div>
             <div class="col-12 col-sm-12 col-md-12 col-lg-4 column" id="column-featured">
                 <a href="#" id="project-list" class="anchor-link"> </a>
-                <h1 class="text-lowercase">Films <a class="btn btn-link d-lg-none view-all" role="button" href="{{ path('project_index') }}">View All</a></h1>
+                <h1 class="text-uppercase font-22">Films <a class="btn btn-link d-lg-none view-all" role="button" href="{{ path('project_index') }}">View All</a></h1>
                 <div class="column-content">
                     <ul class="list-group">
                         {% for feature in featured %}
                             <li class="list-group-item list-feature">
                                 <a href="#{{ feature.getSlug() }}" title="{{ feature.getTitle() }} - {{ feature.getFormat() }}">
-                                    <h4 class="text-lowercase text-center">
+                                    <h4 class="text-center">
                                         <span>{{ feature.getTitle() }}</span>
                                     </h4>
                                     <small class="text-uppercase text-muted text-center">{{ feature.getFormat() }}</small>
@@ -33,7 +33,7 @@
                 </div>
             </div>
             <div class="col-12 col-sm-12 col-md-12 col-lg-3 column" id="column-contact">
-                <h1 class="text-lowercase">Contact </h1>
+                <h1 class="text-uppercase font-22">Contact </h1>
                 <div class="column-content">
                     <div class="e-contact-address">
                         <address>

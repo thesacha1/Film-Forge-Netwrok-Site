@@ -35,7 +35,8 @@ twig:
     strict_variables: '%kernel.debug%'
     cache: false
     form_themes:
-        - "PrestaImageBundle:form:image_widget.html.twig"
+        - "@PrestaImage/form/bootstrap_4.html.twig"
+        #- "PrestaImageBundle:form:image_widget.html.twig"
         - 'SonataFormatterBundle:Form:formatter.html.twig'
         - 'SonataCoreBundle:Form:datepicker.html.twig'
     globals:
@@ -71,6 +72,7 @@ doctrine:
                     ProjectBundle: ~
                     DocumentBundle: ~
                     SiteBundle: ~
+                    SystemBundle: ~
 
 ### DOCTRINE EXTENSIONS
 stof_doctrine_extensions:
@@ -159,7 +161,7 @@ vich_uploader:
             delete_on_update: true
         project_document:
             #uri_prefix: '/web/documents/projects'
-            upload_destination: '%kernel.root_dir%/Resources/projects'
+            upload_destination: '%kernel.root_dir%/Resources/documents'
             namer: 'mf.admin.naming.document'
             directory_namer: 'mf.admin.naming.document.directory'
             delete_on_remove: true
@@ -194,6 +196,7 @@ assetic:
 liip_theme:
     themes:
         - 'matutino-films'
+        - 'vedado-films'
     active_theme: '%active_theme%'
     autodetect_theme: false
     assetic_integration: true
@@ -236,7 +239,6 @@ fos_user:
 
 sonata_admin:
     title: 'Matutino Films'
-    persist_filters: true
     templates:
         layout: 'AdminBundle:Template:layout.html.twig'
     options:
@@ -251,7 +253,6 @@ sonata_admin:
         title_mode:           single_text # One of "single_text"; "single_image"; "both"
         lock_protection:      false
         enable_jms_di_extra_autoregistration: true
-
     security:
        handler: sonata.admin.security.handler.role
     assets:

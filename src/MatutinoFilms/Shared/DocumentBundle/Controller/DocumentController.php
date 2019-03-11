@@ -3,7 +3,6 @@
 namespace MatutinoFilms\DocumentBundle\Controller;
 
 use MatutinoFilms\DocumentBundle\Entity\Document;
-use MatutinoFilms\UserBundle\Entity\User;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
@@ -13,19 +12,20 @@ class DocumentController extends Controller
 {
     /**
      * @Route(
-     *     "/documents/{project}",
+     *     "/documents",
      *     name="document_index"
      * )
      * @Template(
      *     template="views/document/index.html.twig"
      * )
      */
-    public function indexAction($project = null)
+    public function indexAction()
     {
         $entityManager = $this->getDoctrine()->getManager();
 
-        $site = $this->get('mf.site.service.site');
-        $documentEnabled = $site->getSite()->getDocumentEnabled();
+        $session = $this->get('session');
+        $site = $session->get('_site');
+        $documentEnabled = $site['documentEnabled'];
 
         if (false === $documentEnabled) {
             return $this->redirectToRoute('site_index');
@@ -35,26 +35,13 @@ class DocumentController extends Controller
 
         if ($securityContext->isGranted('IS_AUTHENTICATED_REMEMBERED') && $securityContext->isGranted('ROLE_DOCUMENT_LIST')) {
 
-            /** @var User $user */
             $user = $this->getUser();
-            $documents = $user->getDocuments();
 
-            $projects = $entityManager->getRepository('ProjectBundle:Project')->getProjects();
-
-            if (false === is_null($project)) {
-
-                $documents = $documents->filter(
-                    function($entry) use ($project) {
-                        return $entry->getProject()->getSlug() == $project;
-                    }
-                );
-            }
+            //var_dump($user->getDocuments());exit;
 
             return [
-                'project' => $project,
-                'projects' => $projects,
                 'user' => $user,
-                'documents' => $documents
+                'documents' => $user->getDocuments()
             ];
         } else {
             throw new NotFoundHttpException('Page not found');

@@ -65,7 +65,7 @@ class ProjectController extends Controller
         $entityManager = $this
             ->getDoctrine()
             ->getManager();
-
+      
         $projects = $entityManager
             ->getRepository('ProjectBundle:Project')
             ->getProjects([
@@ -73,9 +73,105 @@ class ProjectController extends Controller
                 'archived' => false,
                 'enabled' => true,
             ]);
+      
+        $filterIds = [];
+        foreach($projects as $project) {
+            foreach($project->getDetailIds('status') as $id) {
+                $filterIds[$id] = $id;
+            }
+        }
+
+        array_unique($filterIds);
+        ksort($filterIds);
+      
+//         $object = $entityManager
+//             ->getRepository('ProjectBundle:Project:ProjectStatus')
+//             ->findOneBy([
+//                 'slug' => $slug
+//             ]);
+
+        $filters = $entityManager
+            ->getRepository('ProjectBundle:ProjectStatus')
+            ->findBy([
+                'enabled' => true
+            ]);
+
+      
+
+
+
 
         return [
-            'projects' => $projects
+            'projects' => $projects,
+            'filters' => $filters,
+            'filter_ids' => $filterIds,
+        ];
+    }
+
+    /**
+     * @Route(
+     *     "/partner/{slug}",
+     *     name="project_partner"
+     * )
+     * @Template(
+     *     template="views/project/index.html.twig"
+     * )
+     * @param $slug
+     * @return array
+     */
+    public function partnerAction($slug)
+    {
+        $entityManager = $this
+            ->getDoctrine()
+            ->getManager();
+
+        $partner = $entityManager
+           ->getRepository('ProjectBundle:ProjectPartner')
+           ->findOneBy([
+              'slug' => $slug
+        ]);
+
+        $projects = $partner->getProjects();
+
+
+        $filterIds = [];
+
+      
+        /*if (true === is_null($projects)) {
+          return $this->redirectToRoute('site_index');
+        }*/
+      
+        foreach($projects as $project) {
+            foreach($project->getDetailIds('status') as $id) {
+                $filterIds[$id] = $id;
+            }
+        }
+
+        array_unique($filterIds);
+        ksort($filterIds);
+      
+//         $object = $entityManager
+//             ->getRepository('ProjectBundle:Project:ProjectStatus')
+//             ->findOneBy([
+//                 'slug' => $slug
+//             ]);
+
+        $filters = $entityManager
+            ->getRepository('ProjectBundle:ProjectStatus')
+            ->findBy([
+                'enabled' => true
+            ]);
+
+      
+
+
+
+
+        return [
+            'projects' => $projects,
+            'partner' => $partner,
+            'filters' => $filters,
+            'filter_ids' => $filterIds,
         ];
     }
 
@@ -174,7 +270,17 @@ class ProjectController extends Controller
         $actors = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_ACTOR);
         $writers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_WRITER);
         $producers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_PRODUCER);
+        $coProducers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_CO_PRODUCER);
+        $executiveProducers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_EXECUTIVE_PRODUCER);
+        $coExecutiveProducers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_CO_EXECUTIVE_PRODUCER);
         $directors = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_DIRECTOR);
+        $collaborators = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_COLLABORATOR);
+
+        $soundMix = $entityManager->getRepository('SystemBundle:Lookup')->getLabels($project->getSoundMix());
+        $color = $entityManager->getRepository('SystemBundle:Lookup')->getLabels($project->getColor());
+        $aspectRatio = $entityManager->getRepository('SystemBundle:Lookup')->getLabels($project->getAspectRatio());
+        $camera = $entityManager->getRepository('SystemBundle:Lookup')->getLabels($project->getCamera());
+        $printedFilmFormat = $entityManager->getRepository('SystemBundle:Lookup')->getLabels($project->getPrintedFilmFormat());
 
         if (null === $project) {
             throw new NotFoundHttpException('Cannot find project');
@@ -195,7 +301,16 @@ class ProjectController extends Controller
             'actors' => $actors,
             'writers' => $writers,
             'producers' => $producers,
-            'directors' => $directors
+            'coProducers' => $coProducers,
+            'executiveProducers' => $executiveProducers,
+            'coExecutiveProducers' => $coExecutiveProducers,
+            'directors' => $directors,
+            'collaborators' => $collaborators,
+            'soundMix' => $soundMix,
+            'color' => $color,
+            'aspectRatio' => $aspectRatio,
+            'camera' => $camera,
+            'printedFilmFormat' => $printedFilmFormat,
         ]);
     }
 

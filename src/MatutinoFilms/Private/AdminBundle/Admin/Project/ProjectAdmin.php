@@ -2,12 +2,15 @@
 
 namespace MatutinoFilms\AdminBundle\Admin\Project;
 
+use Doctrine\ORM\EntityManager;
 use MatutinoFilms\ProjectBundle\Entity\Project;
 use MatutinoFilms\ProjectBundle\Entity\ProjectAudience;
 use MatutinoFilms\ProjectBundle\Entity\ProjectFormat;
 use MatutinoFilms\ProjectBundle\Entity\ProjectGenre;
 use MatutinoFilms\ProjectBundle\Entity\ProjectRating;
 use MatutinoFilms\ProjectBundle\Entity\ProjectStatus;
+use MatutinoFilms\SystemBundle\Entity\Lookup;
+use MatutinoFilms\SystemBundle\MetaData\LookupCategory;
 use MatutinoFilms\UserBundle\Entity\User;
 use MatutinoFilms\UserBundle\Model\UserOrderModel;
 use Presta\ImageBundle\Form\Type\ImageType;
@@ -26,6 +29,8 @@ use Symfony\Component\Finder\Finder;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\Extension\Core\Type\LanguageType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Form\Type\VichFileType;
@@ -60,7 +65,7 @@ class ProjectAdmin extends AbstractAdmin
             ->add('status')
             ->add('format')
             ->add('sites')
-            //->add('private')
+            ->add('private')
             ->add('archived')
             ->add('enabled')
         ;
@@ -77,7 +82,7 @@ class ProjectAdmin extends AbstractAdmin
             ->add('rating')
             ->add('status')
             ->add('feature', null, array('editable' => true))
-            //->add('private', null, array('editable' => true))
+            ->add('private', null, array('editable' => true))
             ->add('archived',null, array('editable' => true))
             ->add('enabled', null, array('editable' => true))
             ->add('_action', null, array(
@@ -108,6 +113,50 @@ class ProjectAdmin extends AbstractAdmin
 
         $personOrderDefault = UserOrderModel::ORDER_LAST_NAME;
         $personOrderOptions = UserOrderModel::$choices;
+
+        /** @var EntityManager $entityManger */
+        $entityManger = $this->getConfigurationPool()->getContainer()->get('doctrine.orm.matutino_films_entity_manager');
+        $choicesCameraObjects = $entityManger->getRepository('SystemBundle:Lookup')->findBy([
+            'category' => LookupCategory::CAMERA
+        ]);
+        $choicesCamera = [];
+        foreach($choicesCameraObjects as $cameraObject) {
+            $choicesCamera[$cameraObject->getLabel()] = $cameraObject->getSlug();
+        }
+
+        $choicesSoundMixObjects = $entityManger->getRepository('SystemBundle:Lookup')->findBy([
+            'category' => LookupCategory::SOUND_MIX
+        ]);
+        $choicesSoundMix = [];
+        foreach($choicesSoundMixObjects as $soundMixObject) {
+            $choicesSoundMix[$soundMixObject->getLabel()] = $soundMixObject->getSlug();
+        }
+
+        $choicesAspectRatioObjects = $entityManger->getRepository('SystemBundle:Lookup')->findBy([
+            'category' => LookupCategory::ASPECT_RATIO
+        ]);
+        $choicesAspectRatio = [];
+        foreach($choicesAspectRatioObjects as $choicesAspectRatioObject) {
+            $choicesAspectRatio[$choicesAspectRatioObject->getLabel()] = $choicesAspectRatioObject->getSlug();
+        }
+
+        $choicesColorObjects = $entityManger->getRepository('SystemBundle:Lookup')->findBy([
+            'category' => LookupCategory::COLOR
+        ]);
+        $choicesColor = [];
+        foreach($choicesColorObjects as $choicesColorObject) {
+            $choicesColor[$choicesColorObject->getLabel()] = $choicesColorObject->getSlug();
+        }
+
+        $choicesPrintedFilmFormatObjects = $entityManger->getRepository('SystemBundle:Lookup')->findBy([
+            'category' => LookupCategory::PRINTED_FILM_FORMAT
+        ]);
+        $choicesPrintedFilmFormat = [];
+        foreach($choicesPrintedFilmFormatObjects as $choicesPrintedFilmFormatObject) {
+            $choicesPrintedFilmFormat[$choicesPrintedFilmFormatObject->getLabel()] = $choicesPrintedFilmFormatObject->getSlug();
+        }
+
+
 
         $formMapper
             ->tab('Information')
@@ -171,6 +220,44 @@ class ProjectAdmin extends AbstractAdmin
                     ->add('releaseDate', 'sonata_type_date_picker', [
                         'required' => false
                     ])
+                    ->add('language', LanguageType::class, [
+                        'multiple' => true,
+                        'required' => false
+                    ])
+                    ->add('totalRunTime', IntegerType::class, [
+                        'required' => false
+                    ])
+                    ->add('laboratory', TextType::class, [
+                        'required' => false
+                    ])
+                    ->add('postProduction', TextType::class, [
+                        'required' => false
+                    ])
+                    ->add('camera', ChoiceType::class, [
+                        'choices' => $choicesCamera,
+                        'multiple' => true,
+                        'required' => false
+                    ])
+                    ->add('soundMix', ChoiceType::class, [
+                        'choices' => $choicesSoundMix,
+                        'multiple' => true,
+                        'required' => false
+                    ])
+                    ->add('aspectRatio', ChoiceType::class, [
+                        'choices' => $choicesAspectRatio,
+                        'multiple' => true,
+                        'required' => false
+                    ])
+                    ->add('color', ChoiceType::class, [
+                        'choices' => $choicesColor,
+                        'multiple' => true,
+                        'required' => false
+                    ])
+                    ->add('printedFilmFormat', ChoiceType::class, [
+                        'choices' => $choicesPrintedFilmFormat,
+                        'multiple' => true,
+                        'required' => false
+                    ])
                     ->add('imdb', TextType::class, [
                         'required' => false
                     ])
@@ -216,15 +303,55 @@ class ProjectAdmin extends AbstractAdmin
                         'choices' => $personOrderOptions
                     ])
                 ->end()
+                ->with('Co-Producers')
+                    ->add('coProducers', null, [
+                        'expanded' => false,
+                        'by_reference' => false,
+                        'multiple' => true,
+                        'required' => false,
+                    ])
+                    ->add('coProducerEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                    ->add('coProducerOrder', ChoiceType::class, [
+                        'empty_data' => $personOrderDefault,
+                        'choices' => $personOrderOptions
+                    ])
+                ->end()
+                ->with('Executive Producers')
+                    ->add('executiveProducers', null, [
+                        'expanded' => false,
+                        'by_reference' => false,
+                        'multiple' => true,
+                        'required' => false,
+                    ])
+                    ->add('executiveProducerEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                    ->add('executiveProducerOrder', ChoiceType::class, [
+                        'empty_data' => $personOrderDefault,
+                        'choices' => $personOrderOptions
+                    ])
+                ->end()
+                ->with('Co-Executive Producers')
+                    ->add('coExecutiveProducers', null, [
+                        'expanded' => false,
+                        'by_reference' => false,
+                        'multiple' => true,
+                        'required' => false,
+                    ])
+                    ->add('coExecutiveProducerEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                    ->add('coExecutiveProducerOrder', ChoiceType::class, [
+                        'empty_data' => $personOrderDefault,
+                        'choices' => $personOrderOptions
+                    ])
+                ->end()
                 ->with('Actors')
                     ->add('actors', null, [
                         'expanded' => false,
                         'by_reference' => false,
-                        'multiple' => true,
-                        'required' => false
-                    ])
-                    ->add('actors2', ModelType::class, [
-                        #'by_reference' => false,
                         'multiple' => true,
                         'required' => false,
                     ])
@@ -249,6 +376,27 @@ class ProjectAdmin extends AbstractAdmin
                     ->add('writerOrder', ChoiceType::class, [
                         'empty_data' => $personOrderDefault,
                         'choices' => $personOrderOptions
+                    ])
+                ->end()
+                ->with('Partners')
+                    ->add('collaborators', null, [
+                        'expanded' => false,
+                        'by_reference' => false,
+                        'multiple' => true,
+                        'required' => false,
+                    ])
+                    ->add('collaboratorEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                    ->add('collaboratorOrder', ChoiceType::class, [
+                        'empty_data' => $personOrderDefault,
+                        'choices' => $personOrderOptions
+                    ])
+                    ->add('partners', null, [
+                        'expanded' => false,
+                        'by_reference' => false,
+                        'multiple' => true,
+                        'required' => false,
                     ])
                 ->end()
             ->end()

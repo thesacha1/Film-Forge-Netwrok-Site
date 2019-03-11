@@ -3,7 +3,6 @@
 {% set page_class = 'documents-page' %}
 
 {% set section_navigation_enabled = true %}
-{% set background_color_class = 'light-background' %}
 
 {% block body %}
 <div class="s-documents">
@@ -15,64 +14,77 @@
         </div>
         <div class="row">
             <div class="col-md-3">
-                <div class="list-group document-list">
-                {% for idx, p in projects %}
-                    {% if p.getDocuments().count() and user_has_project_document(p) %}
-                    <a href="{{ path('document_index', {'project': p.getSlug()}) }}" class="list-group-item list-group-item-action
-                        {% if project is null %}
-                            {% if idx == 0 %}active{% endif %}
-                        {% else %}
-                            {% if project == p.getSlug() %}
-                                active
-                            {% endif %}
-                        {% endif %}
-                    ">{{ p.getTitle() }}</a>
-                    {% endif %}
-                {% endfor %}
+                <div class="list-group document-list" role="tablist">
+                    <a href="#faster-than-light" class="list-group-item list-group-item-action active" data-toggle="list" role="tab">Faster Than Light</a>
+                    <a href="#the-empire-of-havana" class="list-group-item list-group-item-action" data-toggle="list" role="tab">The Empire of Havana</a>
                 </div>
             </div>
             <div class="col-md-9">
                 <div class="documents-list tab-content">
-                    <div id="faster-than-light" class="tab-pane fade show active">
+                    <div id="faster-than-light" class="tab-pane fade show active" role="tabpanel">
                         <table class="table table-striped">
                             <thead>
                             <tr>
-                                {% if project is null %}
-                                <th>Project</th>
-                                {% endif %}
                                 <th>Date </th>
                                 <th>Type</th>
-                                <th>Version</th>
-                                {#<th>File Type</th>#}
-                                <th>File</th>
+                                <th>File Type</th>
+                                <th>Link </th>
                             </tr>
                             </thead>
                             <tbody>
-                            {% for document in documents %}
                             <tr>
-                                {% if project is null %}
-                                <td>{{ document.getProject().getTitle() }}</td>
-                                {% endif %}
-                                <td>{{ document.getUpdated()|date('d/m/Y') }} </td>
-                                <td>{{ document.getType() }}</td>
-                                <td>{{ document.getVersion() }}</td>
-                                {#<td><i class="fa {{ document.getFileTypeIcon(document.getFileType()) }}"></i> {{ document.getFileType() }}</td>#}
-                                <td>
-                                    <i class="fa {{ document.getFileTypeIcon(document.getFileType()) }}"></i>
-                                    {% if is_granted('ROLE_DOCUMENT_DOWNLOAD') %}
-                                    <a href="{{ path('document_download', {'slug': document.getSlug()}) }}">
-                                        {{ document.getFile() }}
-                                    </a>
-                                    {% else %}
-                                        {{ document.getFile() }}
-                                    {% endif %}
-                                </td>
+                                <td>02/11/2017 </td>
+                                <td>Dossier </td>
+                                <td><i class="fa fa-file-pdf-o"></i> PDF</td>
+                                <td> <a href="#">Download</a></td>
                             </tr>
-                            {% endfor %}
+                            <tr>
+                                <td>02/11/2017 </td>
+                                <td>Dossier </td>
+                                <td><i class="fa fa-file-pdf-o"></i> XLS</td>
+                                <td> <a href="#">Download</a></td>
+                            </tr>
+                            <tr>
+                                <td>02/11/2017 </td>
+                                <td>Dossier </td>
+                                <td><i class="fa fa-file-pdf-o"></i> </td>
+                                <td> <a href="#">Download</a></td>
+                            </tr>
+                            <tr>
+                                <td>02/11/2017 </td>
+                                <td>Dossier </td>
+                                <td><i class="fa fa-file-pdf-o"></i> </td>
+                                <td> <a href="#">Download</a></td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
-
+                    <div id="the-empire-of-havana" class="tab-pane fade show" role="tabpanel">
+                        <table class="table table-sm">
+                            <thead>
+                            <tr>
+                                <th>Date </th>
+                                <th>Type</th>
+                                <th>File Type</th>
+                                <th>Link </th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>02/11/2017 </td>
+                                <td>Dossier </td>
+                                <td><i class="fa fa-file-pdf-o"></i> PDF</td>
+                                <td> <a href="#">Download</a></td>
+                            </tr>
+                            <tr>
+                                <td>02/11/2017 </td>
+                                <td>Dossier </td>
+                                <td><i class="fa fa-file-pdf-o"></i> XLS</td>
+                                <td> <a href="#">Download</a></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>

@@ -99,6 +99,7 @@
         <meta name="theme-color" content="#ffffff">
 
         {% block stylesheets %}
+            <link href="https://fonts.googleapis.com/css?family=Lora" rel="stylesheet">
             {% stylesheets
                 'assets/fonts/google/lato.css'
                 'assets/fonts/google/roboto.css'
@@ -129,8 +130,13 @@
             %}
             <link rel="stylesheet" href="{{ asset_url }}" />
             {% endstylesheets %}
+            
         {% endblock %}
-
+      
+        <style type="text/css">
+        {% block css %}{% endblock css %}
+        </style>
+      
         {% if site.site.getGoogleAnalyticsEnabled() %}
         <!-- Google Analytics -->
         <script>
@@ -205,6 +211,12 @@
         <script type="text/javascript" src="{{ asset_url }}"></script>
         {% endjavascripts %}
     {% endblock javascripts %}
-
+    {% block javascript_foot %}{% endblock javascript_foot %}
+    
+  <script type="text/javascript">
+    $( document ).ready(function(){
+        {% block jquery_foot %}{% endblock jquery_foot %}    
+     });
+  </script>
     </body>
 </html>
