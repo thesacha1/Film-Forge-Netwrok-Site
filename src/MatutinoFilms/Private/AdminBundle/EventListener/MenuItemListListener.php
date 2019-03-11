@@ -63,16 +63,17 @@ class MenuItemListListener {
         // Project Options
         #$category->addChild(new MenuItemModel('project_option_list', 'Project List', 'project_list_list', [], 'fa fa-list-ol'));
         $category->addChild(new MenuItemModel('project_status', 'Project Status', 'project_status_list', [], 'fa fa-question'));
+        $category->addChild(new MenuItemModel('project_partner', 'Project Partner', 'project_partner_list', [], 'fa fa-question'));
         #$category->addChild(new MenuItemModel('project_option_template', 'Project Template', 'project_template_list', [], 'fa fa-eye'));
 
 
         #$category->addChild(new MenuItemModel('video_list', 'Video List', 'video_list_list', [], 'fa fa-list-ol'));
-        $category->addChild(new MenuItemModel('project_actor', 'Project Actor', 'project_actor_list', [], 'fa fa-users'));
         $category->addChild(new MenuItemModel('project_audience', 'Video Audience', 'project_audience_list', [], 'fa fa-users'));
         $category->addChild(new MenuItemModel('project_format', 'Video Format', 'project_format_list', [], 'fa fa-file-video-o'));
         $category->addChild(new MenuItemModel('project_genre', 'Video Genre', 'project_genre_list', [], 'fa fa-video-camera'));
 
         $category->addChild(new MenuItemModel('document_type', 'Document Type', 'document_type_list', [], 'fa fa-file-o'));
+        $category->addChild(new MenuItemModel('lookup', 'Lookups', 'system_lookup_list', [], 'fa fa-file-o'));
 
 
         return $this->activateByRoute($request->get('_route'), $menuItems);

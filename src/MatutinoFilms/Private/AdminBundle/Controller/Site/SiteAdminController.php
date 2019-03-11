@@ -217,10 +217,12 @@ class SiteAdminController extends BaseCRUDController
 
                 try {
 
-                    $salted = $submittedObject->getPassword().'{'.$existingObject->getSalt().'}';
-                    $encoded = sha1($salted);
+                    if (false === empty($submittedObject->getPassword())) {
+                        $salted = $submittedObject->getPassword() . '{' . $existingObject->getSalt() . '}';
+                        $encoded = sha1($salted);
 
-                    $submittedObject->setPassword($encoded);
+                        $submittedObject->setPassword($encoded);
+                    }
 
                     /** @var $existingObject Site */
                     $existingObject = $this->admin->update($submittedObject);

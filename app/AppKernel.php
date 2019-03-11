@@ -44,6 +44,7 @@ class AppKernel extends Kernel
             new Doctrine\Bundle\DoctrineCacheBundle\DoctrineCacheBundle(),
             new Avanzu\AdminThemeBundle\AvanzuAdminThemeBundle(),
             new Presta\SitemapBundle\PrestaSitemapBundle(),
+            new SunCat\MobileDetectBundle\MobileDetectBundle(),
             # SHARED
             #new MatutinoFilms\ThemeBundle\ThemeBundle(),
             new MatutinoFilms\UserBundle\UserBundle(),

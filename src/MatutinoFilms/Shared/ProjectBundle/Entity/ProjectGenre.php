@@ -50,9 +50,9 @@ class ProjectGenre
     protected $enabled = false;
 
     /**
-     * ORM\ManyToMany(
+     * @ORM\ManyToMany(
      *      targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
-     *      mappedBy="audiences"
+     *      mappedBy="genres"
      * )
      */
     protected $projects;

@@ -36,11 +36,11 @@ class Document
 
     /**
      * @Gedmo\Slug(
-     *     fields={"title", "version"},
+     *     fields={"title"},
      *     updatable=true
      *     )
      * @ORM\Column(
-     *     name="slug",
+     *     name="`slug`",
      *     type="string",
      *     length=128
      *     )
@@ -55,15 +55,6 @@ class Document
      *     )
      */
     protected $title;
-
-    /**
-     * @ORM\Column(
-     *     name="version",
-     *     type="string",
-     *     length=15
-     *     )
-     */
-    protected $version;
 
     /**
      * @ORM\ManyToMany(
@@ -94,6 +85,10 @@ class Document
      * @ORM\ManyToOne(
      *     targetEntity="MatutinoFilms\DocumentBundle\Entity\DocumentType",
      *     fetch="EXTRA_LAZY"
+     * )
+     * @ORM\JoinColumn(
+     *     name="`type_id`",
+     *     referencedColumnName="id"
      * )
      */
     protected $type;
@@ -299,7 +294,7 @@ class Document
     public function removeUser(User $user)
     {
         if (true === $this->users->contains($user)) {
-            $this->users->removeElement($user);
+            $this->users->remove($user);
         }
     }
 
@@ -432,40 +427,5 @@ class Document
     public function setFileType($fileType)
     {
         $this->fileType = $fileType;
-    }
-
-    public function getFileTypeIcon($type)
-    {
-        switch ($type) {
-            case 'pdf':
-                return 'fa-file-pdf-o';
-                break;
-            case 'txt':
-                return 'fa-file-text-o';
-                break;
-            case 'png':
-            case 'jpeg':
-            case 'jpg':
-            case 'gif':
-                return 'fa-file-image-o';
-                break;
-
-        }
-    }
-
-    /**
-     * @return mixed
-     */
-    public function getVersion()
-    {
-        return $this->version;
-    }
-
-    /**
-     * @param mixed $version
-     */
-    public function setVersion($version)
-    {
-        $this->version = $version;
     }
 }

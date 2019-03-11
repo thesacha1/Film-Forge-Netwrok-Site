@@ -98,19 +98,6 @@ services:
 #        calls:
 #            - [ setTemplate, [outer_list_rows_mosiac, SonataMediaBundle:MediaAdmin:list_outer_rows_mosaic.html.twig]]
 
-        # PROJECT - FORMAT
-    mf.admin.project.actor:
-        class: 'MatutinoFilms\AdminBundle\Admin\Project\ProjectActorAdmin'
-        arguments:
-            - ~
-            - 'MatutinoFilms\ProjectBundle\Entity\ProjectActor'
-            - 'AdminBundle:Project\ProjectActorAdmin'
-        tags:
-            - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Actor' }
-        public: true
-            - [ setContainer, [ @service_container ] ]
-            - [ setPositionService, [@pix_sortable_behavior.position]]
-
     # PROJECT - FORMAT
     mf.admin.project.format:
         class: 'MatutinoFilms\AdminBundle\Admin\Project\ProjectFormatAdmin'
@@ -120,6 +107,17 @@ services:
             - 'AdminBundle:Project\ProjectFormatAdmin'
         tags:
             - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Format' }
+        public: true
+
+    # PROJECT - PARTNER
+    mf.admin.project.partner:
+        class: 'MatutinoFilms\AdminBundle\Admin\Project\ProjectPartnerAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\ProjectBundle\Entity\ProjectPartner'
+            - 'AdminBundle:Project\ProjectPartnerAdmin'
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Partner' }
         public: true
 
     # PROJECT - AUDIENCE
@@ -166,6 +164,17 @@ services:
             - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Status' }
         public: true
 
+    # SYSTEM - LOOKUP
+    mf.admin.system.lookup:
+        class: 'MatutinoFilms\AdminBundle\Admin\System\LookupAdmin'
+        arguments:
+            - ~
+            - 'MatutinoFilms\SystemBundle\Entity\Lookup'
+            - ~
+        tags:
+            - { name: 'sonata.admin', manager_type: 'orm', group: 'Project Options', label: 'Lookups' }
+        public: true
+
     # NETWORK
     mf.admin.network:
         class: 'MatutinoFilms\AdminBundle\Admin\Site\NetworkAdmin'
@@ -209,3 +218,4 @@ services:
         tags:
             - { name: 'sonata.admin', manager_type: 'orm', group: 'Documents', label: 'Document Types' }
         public: true
+

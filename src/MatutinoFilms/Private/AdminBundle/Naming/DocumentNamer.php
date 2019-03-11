@@ -24,7 +24,7 @@ class DocumentNamer implements NamerInterface
         /*$file = $mapping->getFile($object);
         var_dump($file);exit;*/
 
-        $name = $object->getProject()->getSlug() . '_' . $object->getType()->getSlug() . '_v' . str_replace('.', '_', $object->getVersion()) . '_' . $object->getCreated()->format('Y-m-d') . '.' . $object->getFileType();
+        $name = $object->getProject()->getSlug() . '_' . $object->getType()->getSlug() . '_' . $object->getCreated()->format('Y-m-d') . '.' . $object->getFileType();
 
         return $name;
     }
