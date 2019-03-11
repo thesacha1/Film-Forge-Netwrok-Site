@@ -214,7 +214,13 @@ liip_theme:
         #    - '%%dir%%/themes/%%current_theme%%/%%bundle_name%%/%%template%%'
         #    - '%%dir%%/themes/fallback_theme/%%bundle_name%%/%%template%%'
         #    - '%%dir%%/%%bundle_name%%/%%override_path%%'
-
+    cookie:
+        name: active-theme
+        lifetime: 31536000 # 1 year in seconds
+        path: /
+        domain: ~
+        secure: false
+        http_only: false
 avanzu_admin_theme:
     use_assetic: false
     options:

@@ -51,3 +51,8 @@ services:
 #        arguments:
 #            $requestStack: @request_stack
 #            $entityManager: @doctrine.orm.entity_manager
+#    MatutinoFilms\SystemBundle\EventListener\ThemeListener:
+#        calls:
+#            - [setContainer, ["@service_container"]]
+#        tags:
+#            - { name: kernel.event_listener, event: kernel.request }

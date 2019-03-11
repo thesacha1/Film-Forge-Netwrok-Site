@@ -11,6 +11,7 @@
 
 namespace Liip\ThemeBundle\EventListener;
 
+use Doctrine\ORM\EntityManager;
 use Symfony\Component\HttpKernel\Event\GetResponseEvent;
 use Symfony\Component\HttpKernel\Event\FilterResponseEvent;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
@@ -47,15 +48,21 @@ class ThemeRequestListener
     protected $newTheme;
 
     /**
+     * @var EntityManager|null
+     */
+    protected $entityManager = null;
+
+    /**
      * @param ActiveTheme              $activeTheme
      * @param array                    $cookieOptions The options of the cookie we look for the theme to set
      * @param DeviceDetectionInterface $autoDetect    If to auto detect the theme based on the user agent
      */
-    public function __construct(ActiveTheme $activeTheme, array $cookieOptions = null, DeviceDetectionInterface $autoDetect = null)
+    public function __construct(ActiveTheme $activeTheme, array $cookieOptions = null, DeviceDetectionInterface $autoDetect = null, EntityManager $entityManager = null)
     {
         $this->activeTheme = $activeTheme;
         $this->autoDetect = $autoDetect;
         $this->cookieOptions = $cookieOptions;
+        $this->entityManager = $entityManager;
     }
 
     /**
@@ -64,22 +71,31 @@ class ThemeRequestListener
     public function onKernelRequest(GetResponseEvent $event)
     {
         if (HttpKernelInterface::MASTER_REQUEST === $event->getRequestType()) {
-            if ($this->autoDetect) {
+
+            /*if ($this->autoDetect) {
                 $this->autoDetect->setUserAgent($event->getRequest()->server->get('HTTP_USER_AGENT'));
-            }
+            }*/
 
             $cookieValue = null;
             if (null !== $this->cookieOptions) {
                 $cookieValue = $event->getRequest()->cookies->get($this->cookieOptions['name']);
             }
 
-            if (!$cookieValue && $this->autoDetect instanceof DeviceDetectionInterface) {
-                $cookieValue = $this->autoDetect->getType();
+            if (true === is_null($cookieValue)) {
+                $host = $event->getRequest()->getHost();
+                $site = $this->entityManager->getRepository('SiteBundle:Site')->getSiteInfo($host);
+                var_dump()
             }
+
+
+            /*if (!$cookieValue && $this->autoDetect instanceof DeviceDetectionInterface) {
+                $cookieValue = $this->autoDetect->getType();
+            }*/
 
             if ($cookieValue && $cookieValue !== $this->activeTheme->getName()
                 && in_array($cookieValue, $this->activeTheme->getThemes())
             ) {
+                exit('test3');
                 $this->activeTheme->setName($cookieValue);
                 // store into cookie
                 if ($this->cookieOptions) {

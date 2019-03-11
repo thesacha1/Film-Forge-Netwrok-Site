@@ -28,6 +28,7 @@ class SiteRepository extends SortableRepository
 
         $queryBuilder->where('s.enabled = :enabled');
         $queryBuilder->andWhere('s.url = :url');
+        $queryBuilder->orWhere('s.url_dev = :url');
 
         $queryBuilder->setParameter('enabled', true);
         $queryBuilder->setParameter('url', $url);
