@@ -802,6 +802,10 @@ class Project
     {
         $languages = $this->language;
 
+        if (true === is_null($languages)) {
+            return [];
+        }
+
         $array = [];
         foreach($languages as $langauge)
         {
