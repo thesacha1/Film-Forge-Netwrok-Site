@@ -197,6 +197,7 @@ liip_theme:
     themes:
         - 'matutino-films'
         - 'vedado-films'
+        - 'solomons-films'
     active_theme: '%active_theme%'
     autodetect_theme: false
     assetic_integration: true
