@@ -1,0 +1,105 @@
+.s-navigation {
+  background-color:#fff;
+}
+
+@media (max-width:767px) {
+  .s-navigation .navigation {
+    padding-top:0;
+    padding-bottom:0;
+  }
+}
+
+.s-navigation .navigation {
+  padding-top:10px;
+  padding-bottom:10px;
+  border-radius:0;
+  box-shadow:none;
+  border:none;
+  margin-bottom:0;
+}
+
+@media (max-width:767px) {
+  .s-navigation .navigation .navbar-header {
+    padding-top:10px;
+    padding-bottom:10px;
+  }
+}
+
+.s-navigation .navigation .navbar-toggle {
+  border-color:#ddd;
+}
+
+.s-navigation .navigation .navbar-toggle:hover, .s-navigation .navigation .navbar-toggle:focus {
+  background:none;
+}
+
+.s-navigation .navigation .navbar-toggle .icon-bar {
+  background-color:#888;
+}
+
+.s-navigation .navigation .navbar-collapse, .navigation-clean .navbar-form {
+  border-top-color:#ddd;
+}
+
+.s-navigation .navigation .navbar-nav > .active > a, .navigation-clean .navbar-nav > .open > a {
+  background:none;
+  box-shadow:none;
+}
+
+.s-navigation .navigation.navbar-default .navbar-nav > .active > a, .s-navigation .navigation.navbar-default .navbar-nav > .active > a:focus, .s-navigation .navigation.navbar-default .navbar-nav > .active > a:hover {
+  color:#8f8f8f;
+  box-shadow:none;
+  background:none;
+  pointer-events:none;
+}
+
+.s-navigation .navigation.navbar .navbar-nav > li > a {
+  padding-left:7px;
+  padding-right:7px;
+}
+
+.s-navigation .navigation.navbar-default .navbar-nav > li > a {
+  color:#465765;
+}
+
+.s-navigation .navigation.navbar-default .navbar-nav > li > a:focus, .s-navigation .navigation.navbar-default .navbar-nav > li > a:hover {
+  color:#37434d !important;
+  background-color:transparent;
+}
+
+.s-navigation .navigation .navbar-nav > li > .dropdown-menu {
+  margin-top:-5px;
+  box-shadow:0 4px 8px rgba(0,0,0,.1);
+  background-color:#fff;
+  border-radius:2px;
+}
+
+.s-navigation .navigation .dropdown-menu > li > a:focus, .s-navigation .navigation .dropdown-menu > li > a {
+  line-height:2;
+  font-size:12px;
+  color:#37434d;
+}
+
+.s-navigation .navigation .dropdown-menu > li > a:focus, .s-navigation .navigation .dropdown-menu > li > a:hover {
+  background:#eee;
+  color:inherit;
+}
+
+.s-navigation .navigation.navbar .navbar-nav {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.s-navigation .navigation.navbar .navbar-collapse {
+  text-align:center;
+}
+
+.s-navigation .navigation.navbar-nav {
+  float:none;
+}
+
+.navbar .navbar-nav {
+  margin:0 auto;
+}
+

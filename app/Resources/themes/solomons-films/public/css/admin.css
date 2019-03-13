@@ -1,0 +1,15 @@
+body {
+    background-color: #2a2a2a !important;
+}
+
+.login-logo a div img {
+    width: 350px !important;
+}
+
+.skin-black .wrapper, .skin-black .main-sidebar, .skin-black .left-side {
+    background-color: #2a2a2a !important;
+}
+
+.skin-black .main-header>.logo {
+    background-color: #2a2a2a !important;
+}
