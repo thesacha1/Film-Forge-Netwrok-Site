@@ -65,7 +65,8 @@
                     <li class="detail detail-language">
                         <span class="text-muted d-block d-sm-inline-block detail-label">Language</span>
                         <span class="float-sm-right detail-value">
-                                {{ project.getLanguage()|join(' | ') }}
+                                {{ project.getLanguage(true)|join(' | ') }}
+
                         </span>
                     </li>
                 {% endif %}

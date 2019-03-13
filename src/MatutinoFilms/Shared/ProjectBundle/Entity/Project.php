@@ -5,6 +5,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
+use Locale;
 use MatutinoFilms\SiteBundle\Entity\Site;
 use MatutinoFilms\UserBundle\Entity\User;
 use MatutinoFilms\UserBundle\Model\UserOrderModel;
@@ -798,21 +799,23 @@ class Project
     /**
      * @return mixed
      */
-    public function getLanguage()
+    public function getLanguage($fullName = false)
     {
-        $languages = $this->language;
+        if (true == $fullName) {
+            if (true == is_null($this->language) || 0 == count($this->language)) {
+                return [];
+            }
 
-        if (true === is_null($languages)) {
-            return [];
+            $array = [];
+            foreach($this->language as $language)
+            {
+                $array[] = Locale::getDisplayName($language);
+            }
+
+            return $array;
         }
 
-        $array = [];
-        foreach($languages as $langauge)
-        {
-            $array[] = \Locale::getDisplayName($langauge);
-        }
-
-        return $array;
+        return $this->language;
     }
 
     /**

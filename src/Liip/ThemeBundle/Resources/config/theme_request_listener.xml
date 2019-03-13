@@ -13,7 +13,7 @@
             <argument type="service" id="liip_theme.active_theme" />
             <argument>%liip_theme.cookie%</argument>
             <argument>null</argument>
-            <argument>@doctrine.orm.entity_manager</argument>
+            <argument type="service" id="doctrine.orm.entity_manager" />
             <tag name="kernel.event_listener" event="kernel.request" method="onKernelRequest" />
         </service>
     </services>

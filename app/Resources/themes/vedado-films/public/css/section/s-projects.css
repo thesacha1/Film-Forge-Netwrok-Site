@@ -57,6 +57,14 @@
   margin:0 -4px;
 }
 
+.filtr-container img.placeholder:hover {
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=20)";
+    filter: alpha(opacity=20);
+    -moz-opacity: 0.2;
+    -khtml-opacity: 0.2;
+    opacity: 0.2;
+}
+
 @media (max-width:479px) {
   .filtr-item {
     width:100%;
@@ -377,3 +385,90 @@ body.hidden-scroll {
   }
 }
 
+.container.project .people {
+  margin-top: 20px;
+}
+
+.container.project .people span.detail-label {
+  font-size: 24px;
+  padding-top: 15px;
+  padding-bottom: 15px !important;
+  color: #fff !important;
+  border-bottom: 1px solid #484848;
+  margin-bottom: 10px;
+}
+
+.container.project .people li.detail {
+  margin-bottom: 10px;
+}
+
+.container.project a.btn.btn-link.btn-circle.social-link {
+  margin: 0 3px;
+}
+
+.container.project a.btn.btn-link.btn-circle.social-link {
+  text-decoration: none;
+  display: block;
+  text-align: left;
+  margin: 10px 3px 3px 3px;
+  border-radius: 0;
+}
+
+.container.project a.btn.btn-link.btn-circle.social-link:hover {
+  background-color: #333333;
+}
+
+
+.container.project a.btn.btn-link.btn-circle.social-link span {
+  padding-left: 5px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+@media (max-width: 768px) {
+  .container.project .person {
+    margin-bottom: 10px;
+  }
+}
+
+/*
+
+.container.project .video-container {
+  margin-bottom: 40px !important;
+}
+
+.container.project .embed-container {
+  position: relative !important;
+  padding-bottom: 56.25% !important;
+  height: 0px !important;
+  overflow: hidden !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+.container.project .embed-container iframe,
+.container.project .embed-container object,
+.container.project .embed-container embed {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}*/
+
+.rtv-logo {
+  width:100px;
+}
+
+table.table-technical tr td {
+  border-bottom: 1px solid #424242;
+  border-top: none;
+}
+
+.partnership small {
+  font-size: 10px;
+  text-decoration: none;
+}
+
+.partnership {
+  margin-top: -15px;
+  text-decoration: none;
+}

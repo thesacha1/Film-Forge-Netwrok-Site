@@ -72,10 +72,6 @@ class ThemeRequestListener
     {
         if (HttpKernelInterface::MASTER_REQUEST === $event->getRequestType()) {
 
-            /*if ($this->autoDetect) {
-                $this->autoDetect->setUserAgent($event->getRequest()->server->get('HTTP_USER_AGENT'));
-            }*/
-
             $cookieValue = null;
             if (null !== $this->cookieOptions) {
                 $cookieValue = $event->getRequest()->cookies->get($this->cookieOptions['name']);
@@ -84,9 +80,9 @@ class ThemeRequestListener
             if (true === is_null($cookieValue)) {
                 $host = $event->getRequest()->getHost();
                 $site = $this->entityManager->getRepository('SiteBundle:Site')->getSiteInfo($host);
-                var_dump()
+                $theme = $site['template'];
+                $cookieValue = $theme;
             }
-
 
             /*if (!$cookieValue && $this->autoDetect instanceof DeviceDetectionInterface) {
                 $cookieValue = $this->autoDetect->getType();
@@ -95,7 +91,6 @@ class ThemeRequestListener
             if ($cookieValue && $cookieValue !== $this->activeTheme->getName()
                 && in_array($cookieValue, $this->activeTheme->getThemes())
             ) {
-                exit('test3');
                 $this->activeTheme->setName($cookieValue);
                 // store into cookie
                 if ($this->cookieOptions) {
@@ -113,12 +108,13 @@ class ThemeRequestListener
         if (HttpKernelInterface::MASTER_REQUEST === $event->getRequestType()) {
             // store into the cookie only if the controller did not already change the value
             if ($this->newTheme == $this->activeTheme->getName()) {
+                $host = $event->getRequest()->getHost();
                 $cookie = new Cookie(
                     $this->cookieOptions['name'],
                     $this->newTheme,
                     time() + $this->cookieOptions['lifetime'],
                     $this->cookieOptions['path'],
-                    $this->cookieOptions['domain'],
+                    $host,
                     (bool) $this->cookieOptions['secure'],
                     (bool) $this->cookieOptions['http_only']
                 );
