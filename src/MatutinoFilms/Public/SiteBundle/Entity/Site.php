@@ -523,6 +523,16 @@ class Site
 
     /**
      * @ORM\Column(
+     *     name="template",
+     *     type="string",
+     *     length=150,
+     *     nullable=false
+     * )
+     */
+    protected $template;
+
+    /**
+     * @ORM\Column(
      *     name="allow_profile_claim",
      *     type="boolean",
      *     options={
@@ -569,6 +579,22 @@ class Site
      * @Gedmo\Timestampable(on="create")
      */
     protected $created;
+
+    /**
+     * @return mixed
+     */
+    public function getTemplate()
+    {
+        return $this->template;
+    }
+
+    /**
+     * @param mixed $template
+     */
+    public function setTemplate($template)
+    {
+        $this->template = $template;
+    }
 
     /**
      * @return mixed
