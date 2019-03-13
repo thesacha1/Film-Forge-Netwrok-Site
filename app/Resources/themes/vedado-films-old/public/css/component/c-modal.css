@@ -1,0 +1,32 @@
+#c-modal #c-modal-image .modal-header {
+  padding:10px 15px 0px 15px;
+  border-color:#232323;
+  border-width:3px;
+}
+
+#c-modal #c-modal-image .modal-header h4 {
+  font-size:14px;
+  text-transform:uppercase;
+  font-weight:bold;
+  color:#FFF;
+}
+
+#c-modal #c-modal-image .modal-header .close {
+  color:#FFF;
+  text-shadow:none;
+  padding: 10px;
+}
+
+#c-modal #c-modal-image .modal-content {
+  background:#2b2b2b;
+  box-shadow:0px 0px 30px rgb(0, 0, 0);
+}
+
+#c-modal #c-modal-image .modal-body {
+  padding:0;
+}
+
+#c-modal #c-modal-image .modal-body img {
+  width:100%;
+}
+
