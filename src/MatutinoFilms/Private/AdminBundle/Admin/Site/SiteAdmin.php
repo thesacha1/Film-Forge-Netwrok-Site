@@ -99,6 +99,14 @@ class SiteAdmin extends AbstractAdmin
      */
     protected function configureFormFields(FormMapper $formMapper)
     {
+
+        $themes = $this->getConfigurationPool()->getContainer()->getParameter('liip_theme.themes');
+        $themeChoices = [];
+        foreach($themes as $theme)
+        {
+            $themeChoices[$theme] = $theme;
+        }
+
         $formMapper
             ->tab('Site')
                 ->add('logoImage', VichImageType::class, [
@@ -172,6 +180,10 @@ class SiteAdmin extends AbstractAdmin
             ->end()
             ->tab('Template')
                 ->with('Header')
+                    ->add('template', ChoiceType::class, [
+                        'choices' => $themeChoices,
+                        'required' => true
+                    ])
                     /*->add('headerType', ChoiceType::class, [
                         'choices' => [
                             'Images' => 'images',
