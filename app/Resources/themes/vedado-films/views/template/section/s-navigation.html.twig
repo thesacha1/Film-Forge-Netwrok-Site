@@ -1,3 +1,4 @@
+{% set current_path = app.request.get('_route') %}
 <div class="s-navigation">
     <div class="container">
         <div class="row no-gutters">
@@ -7,7 +8,11 @@
                         <button class="navbar-toggler" data-toggle="collapse" data-target="#navcol-1"><span class="sr-only">Toggle navigation</span><span class="navbar-toggler-icon"></span></button>
                         <div class="collapse navbar-collapse">
                             <ul class="nav navbar-nav">
-                                <li class="nav-item" role="presentation"><a class="text-uppercase nav-link active" href="{{ path('site_index') }}">Home </a></li>
+                                {% if current_path == 'site_index' or current_path == 'project_item' %}
+                                    <li class="nav-item" role="presentation"><a class="text-uppercase nav-link active" href="{{ path('project_index') }}">All Titles</a></li>
+                                {% else %}
+                                    <li class="nav-item" role="presentation"><a class="text-uppercase nav-link active" href="{{ path('site_index') }}">Home </a></li>
+                                {% endif %}
                                 {#<li class="nav-item" role="presentation"><a class="text-uppercase nav-link" href="{{ path('project_index') }}">Projects </a></li>#}
                                 {#<li class="nav-item" role="presentation"><a class="text-uppercase nav-link" href="{{ path('site_about') }}">About</a></li>
                                 <li class="nav-item" role="presentation"><a class="text-uppercase nav-link" href="{{ path('site_contact') }}">Contact</a></li>#}
@@ -27,6 +32,10 @@
                                     <li class="nav-item" role="presentation"><a class="text-uppercase nav-link" href="{{ path('fos_user_security_logout') }}">Logout</a></li>
                                 {% endif %}
                             {% endif %}
+                            {% if site.requiresPassword() == true and site.passwordAuthenticated == true %}
+                                <li class="nav-item" role="presentation"><a class="text-uppercase nav-link" href="{{ path('site_protected_logout') }}">Logout</a></li>
+                            {% endif %}
+
                             </ul>
                         </div>
                     </div>

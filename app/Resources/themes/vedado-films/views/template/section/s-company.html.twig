@@ -2,20 +2,20 @@
     <div class="container-fluid">
         <div class="row" id="m-company">
             <div class="col-12 d-lg-none column" id="column-welcome">
-                <h1 class="text-uppercase font-22">About </h1>
+                <h1 class="text-lowercase">About </h1>
                 <div class="column-content">
                     {{ site.site.getWelcome()|raw }}
                 </div>
             </div>
             <div class="col-12 col-sm-12 col-md-12 col-lg-3 offset-lg-1 d-none d-lg-block column" id="column-about">
-                <h1 class="text-uppercase font-22">About </h1>
+                <h1 class="text-lowercase">About </h1>
                 <div class="column-content">
                     {{ site.site.getAbout()|raw }}
                 </div>
             </div>
             <div class="col-12 col-sm-12 col-md-12 col-lg-4 column" id="column-featured">
                 <a href="#" id="project-list" class="anchor-link"> </a>
-                <h1 class="text-uppercase font-22">Films <a class="btn btn-link d-lg-none view-all" role="button" href="{{ path('project_index') }}">View All</a></h1>
+                <h1 class="text-lowercase">Films </h1>
                 <div class="column-content">
                     <ul class="list-group">
                         {% for feature in featured %}
@@ -28,20 +28,31 @@
                                 </a>
                             </li>
                         {% endfor %}
-                         {#   <li class="list-group-item d-none d-lg-block list-action"><a href="{{ path('project_index') }}" class="btn btn-link">View All Projects</a></li>#}
+                        <li class="list-group-item list-action"><a href="{{ path('project_index') }}" class="btn btn-link">View All</a></li>
                     </ul>
                 </div>
             </div>
             <div class="col-12 col-sm-12 col-md-12 col-lg-3 column" id="column-contact">
-                <h1 class="text-uppercase font-22">Contact </h1>
+                <h1 class="text-lowercase">Contact </h1>
                 <div class="column-content">
-                    <div class="e-contact-address">
-                        <address>
-                            {{ site.site.getAddress()|raw }}
-                        </address>
-                    </div>
                     <div class="e-contact-links">
                         <ul class="list-unstyled">
+                            {% if site.site.getTelephoneEnabled() == true %}
+                                <li class="link-phone">
+                                    <a href="tel:{{ site.site.getTelephone() }}">
+                                        <i class="icon ion-ios-telephone"></i>
+                                        {{ site.site.getTelephone() }}
+                                    </a>
+                                </li>
+                            {% endif %}
+                            {% if site.site.getMobileEnabled() == true %}
+                                <li class="link-phone">
+                                    <a href="tel:{{ site.site.getMobile() }}">
+                                        <i class="icon ion-ios-telephone"></i>
+                                        {{ site.site.getMobile() }}
+                                    </a>
+                                </li>
+                            {% endif %}
                             {% if site.site.getEmailEnabled() == true %}
                                 <li class="link-email">
                                     <a href="mailto:{{ site.site.getEmail()|raw }}">
@@ -60,6 +71,11 @@
                             {% endif %}
                         </ul>
                     </div>
+                    <div class="e-contact-address">
+                        <address>
+                            {{ site.site.getAddress()|raw }}
+                        </address>
+                    </div>
                     <div class="c-social-icons large">
                         {% if site.site.getTwitterEnabled() == true %}
                             <a class="btn btn-link btn-circle social-link" role="button" href="https://twitter.com/{{ site.site.getTwitter()|raw }}" target="_blank">
@@ -71,11 +87,16 @@
                                 <i class="icon ion-social-facebook"></i>
                             </a>
                         {% endif %}
-{#                        {% if site.site.getImdbEnabled() == true %}
+                        {% if site.site.getImdbEnabled() == true %}
                             <a class="btn btn-link btn-circle social-link" role="button" href="http://imdb.com/{{ site.site.getImdbType()|raw }}/{{ site.site.getImdb()|raw }}" target="_blank">
                                 <i class="fa fa-imdb" style="color:#fff;"></i>
                             </a>
-                        {% endif %}#}
+                        {% endif %}
+                        {% if site.site.getInstagramEnabled() == true %}
+                            <a class="btn btn-link btn-circle social-link" role="button" href="https://www.instagram.com/{{ site.site.getInstagram() }}" target="_blank">
+                                <i class="fa fa-instagram"></i>
+                            </a>
+                        {% endif %}
                     </div>
                     {% if site.site.getLoginEnabled() == true %}
                     <div class="e-login">

@@ -28,7 +28,7 @@ class SiteService
     public function __construct(RequestStack $requestStack, EntityManagerInterface $entityManager)
     {
         $this->entityManager = $entityManager;
-        $request = $requestStack->getCurrentRequest();
+        $request = $requestStack->getMasterRequest();
         $this->request = $request;
 
         if (null === $request) {
@@ -37,6 +37,7 @@ class SiteService
 
         $this->host = $request->getHost();
         $this->uri = $request->getUri();
+
         $this->site = $this->entityManager->getRepository('SiteBundle:Site')->findOneBy([
             'enabled' => true,
             'url' => $this->getHost()

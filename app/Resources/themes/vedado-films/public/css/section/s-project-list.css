@@ -1,16 +1,17 @@
 .project-list .project {
-  padding-bottom:90px;
+  padding-bottom:50px;
   border-bottom:1px dotted #525252;
-  margin-bottom:50px;
+  margin-bottom:20px;
 }
 
 .project-list .project .title {
-  margin:20px 0;
+  margin:10px 0;
 }
 
 .project-list .project .title .heading {
   margin:0;
   font-weight:300;
+  font-size: 22px;
 }
 
 .project-list .project .title .heading a, .project-list .project .title .heading a:hover {
@@ -25,6 +26,9 @@
   right:15px;
   display:block;
   font-size:35px;
+}
+.project-list .project .title a.go-to-top.top-mobile {
+    top: -35px;
 }
 
 .project-list .project .details {
@@ -52,6 +56,18 @@
 .project-list .project .details ul li .detail-label {
   padding-bottom:0;
   font-weight:bold;
+}
+
+.project-list .project .details ul li .detail-value-synopsis {
+    text-transform: none;
+    font-weight: normal;
+}
+.project-list .project .details ul li .detail-label-synopsis {
+    margin-bottom: 5px;
+}
+
+.project-list .project .content {
+    padding:0 10px;
 }
 
 .project-list .project .summary {
@@ -112,12 +128,42 @@
 
 .project-list .project .people ul li .avatar {
   margin-right:10px;
+  -o-object-fit: cover;
+  object-fit: cover;
+  height:120px;
   width:120px;
+  border: 1px solid #2a2a2a;
+  float: left;
+  margin-bottom: 10px;
+}
+
+.project-list .project .people ul li a.person {
+  color: #FFF;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.project-list .project .people ul li a.person:hover {
+  text-decoration: underline;
+}
+
+.project-list .project .people ul li a.person:hover img {
+  border-color: #3a3a3a;
 }
 
 .project-list .project .people ul li .description {
+  color: #908787;
   text-transform:none;
 }
+
+/*.project-list .project .people ul li .position a {
+  color: #FFF;
+  font-size: 15px;
+  text-decoration: none;
+}
+.project-list .project .people ul li .position a:hover {
+  text-decoration: underline;
+}*/
 
 .project-list .project .people ul li .position .label {
   margin-right:10px;
@@ -133,3 +179,7 @@
   float:left;
 }
 
+.project-list .projects .item .name {
+  margin-top:10px;
+  font-weight:bold;
+}
