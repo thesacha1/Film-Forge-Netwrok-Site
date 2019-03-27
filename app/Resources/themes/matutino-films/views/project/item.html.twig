@@ -161,6 +161,9 @@
                     <div class="float-left synopsis d-none d-sm-block d-md-block d-lg-block d-xl-block">
                         <h4 class="text-uppercase text-muted heading">Synopsis</h4>
                         <div class="content">
+                            {% if project.getSubTitle() is not null %}
+                            <h5>{{ project.getSubTitle() }}</h5>
+                            {% endif %}
                             {{ project.getSynopsis()|raw }}
                         </div>
                     </div>

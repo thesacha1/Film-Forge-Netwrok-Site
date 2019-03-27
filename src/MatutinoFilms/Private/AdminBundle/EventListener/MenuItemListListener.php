@@ -44,6 +44,7 @@ class MenuItemListListener {
             $video = new MenuItemModel('video', 'Video', 'video_list', [], 'fa fa-film'),
             $document = new MenuItemModel('document', 'Documents', 'document_list', [], 'fa fa-file'),
             $category = new MenuItemModel('category', 'Categories', false, [], 'fa fa-list'),
+            $logout = new MenuItemModel('logout', 'Logout', 'sonata_user_admin_security_logout', [], 'fa fa-sign-out')
         );
 
         $sites = $this->entityManager->getRepository('SiteBundle:Site')->findAll();
@@ -74,6 +75,7 @@ class MenuItemListListener {
 
         $category->addChild(new MenuItemModel('document_type', 'Document Type', 'document_type_list', [], 'fa fa-file-o'));
         $category->addChild(new MenuItemModel('lookup', 'Lookups', 'system_lookup_list', [], 'fa fa-file-o'));
+
 
 
         return $this->activateByRoute($request->get('_route'), $menuItems);

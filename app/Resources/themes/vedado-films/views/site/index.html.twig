@@ -4,19 +4,87 @@
 {% set section_navigation_enabled = false %}
 {% set section_company_enabled = true %}
 
+{% block javascripts %}
+    {{ parent() }}
+    {% javascripts
+        'assets/js/filtr.js'
+    %}
+        <script type="text/javascript" src="{{ asset_url }}"></script>
+    {% endjavascripts %}
+{% endblock javascripts %}
+
+{% block css %}
+    {% if is_mobile() == false and is_tablet() == false %}
+        {% if projects|length < 2 %}
+            .s-footer {
+            position:fixed !important;
+            }
+        {% endif %}
+    {% endif %}
+{% endblock css %}
+
 {% block body %}
 
-    <div class="project-list">
+    <div class="project-list" id="filters">
         <div class="container">
             <div class="row">
                 <div class="col section-heading">
-                    <h1>Line Up</h1></div>
+                    <h1>Titles</h1></div>
             </div>
         </div>
-    {% for project in featured %}
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="filtr-controls">
+                    <span class="text-uppercase text-muted">
+                        <strong>Status: </strong>
+                    </span>
+                        <span class="active" data-filter="all">ALL</span>
+
+                        {% for filter in filters %}
+                            {% if filter.getId() in filter_ids %}
+                                {#<span {% if slug is not null and filter.getSlug() == slug %} class="active"{% endif %} data-filter="{{ filter.getId() }}">{{ filter.getLabel() }}</span>#}
+                                <span data-filter="{{ filter.getId() }}">{{ filter.getLabel() }}</span>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            {% if is_mobile() == true %}
+                <div class="row mb-1">
+                    <div class="col-md-12">
+                        <div class="w-100 d-block text-center pb-1 text-capitalize" style="border-bottom: 1px dotted grey;">Click image to read more</div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="row filtr-container">
+                <div class="article projects">
+
+                    {% for project in projects %}
+                        <div class="col-12 col-sm-4 col-md-4 item filtr-item" data-category="{{ project.getDetailIds('status')|join(', ') }}">
+                            <a href="{{ path('project_item', {'slug': project.getSlug()}) }}">
+                                <img class="img-fluid rounded" src="{{ asset('img/projects/placeholder/' ~ project.getVideoPlaceholder()) }}" alt="{{ project.getTitle() }}" data-caption="{{ project.getTitle() }}" />
+                            </a>
+                            <h6 class="name">{{ project.getTitle() }}</h6>
+                            {#<p class="description">{{ project.getLogLine()|striptags|truncate(150, true)|raw }} <a href="{{ path('project_item', {'slug': project.getSlug()}) }}">Read more</a></p>#}
+                            {% if is_mobile() == true %}
+                                <p class="description">{{ project.getLogLine()|striptags|raw }} <a href="{{ path('project_item', {'slug': project.getSlug()}) }}">Read more</a></p>
+                            {% else %}
+                                <p class="description">{{ project.getLogLine()|striptags|truncate(110, true)|raw }} <a href="{{ path('project_item', {'slug': project.getSlug()}) }}">Read more</a></p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+        </div>
+    {#{% for project in featured %}
         {% include 'views/project/partial/project.html.twig' with {'project': project} %}
-    {% endfor %}
+    {% endfor %}#}
     </div>
 
-    {% include 'views/site/partial/modal.image.html.twig' %}
+    {#{% include 'views/site/partial/modal.image.html.twig' %}#}
 {% endblock body %}
