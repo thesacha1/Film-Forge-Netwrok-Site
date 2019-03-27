@@ -1,0 +1,70 @@
+.s-security {
+  height:1000px;
+  background:url(../../../assets/img/background/4.jpg);
+  background-size:cover;
+  position:relative;
+}
+
+.s-security form {
+  max-width:320px;
+  width:90%;
+  background-color:#232323;
+  padding:40px;
+  border-radius:4px;
+  transform:translate(-50%, -50%);
+  position:absolute;
+  top:50%;
+  left:50%;
+  color:#fff;
+  box-shadow:3px 3px 4px rgba(0,0,0,0.2);
+}
+
+.s-security .illustration {
+  text-align:center;
+  padding:15px 0 20px;
+  font-size:100px;
+  color:#8b8b8b;
+}
+
+.s-security form .form-control {
+  background:none;
+  border:none;
+  border-bottom:1px solid #434a52;
+  border-radius:0;
+  box-shadow:none;
+  outline:none;
+  color:inherit;
+}
+
+.s-security form .btn-primary:active {
+  transform:translateY(1px);
+}
+
+.s-security form .btn-primary:hover, .s-security form .btn-primary:active {
+  background:#214a80;
+  outline:none;
+}
+
+.s-security form .btn-primary {
+  background:#214a80;
+  border:none;
+  border-radius:4px;
+  padding:11px;
+  box-shadow:none;
+  margin-top:26px;
+  text-shadow:none;
+  outline:none;
+}
+
+.s-security form .forgot:hover, .s-security form .forgot:active {
+  opacity:1;
+  text-decoration:none;
+}
+
+.s-security form .forgot {
+  display:block;
+  text-align:center;
+  opacity:0.9;
+  text-decoration:none;
+}
+
