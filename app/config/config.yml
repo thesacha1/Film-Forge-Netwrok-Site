@@ -198,6 +198,7 @@ liip_theme:
         - 'matutino-films'
         - 'vedado-films'
         - 'solomons-films'
+        - 'redjasper-films'
     active_theme: '%active_theme%'
     autodetect_theme: false
     assetic_integration: true
