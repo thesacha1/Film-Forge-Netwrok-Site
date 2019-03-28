@@ -52,6 +52,10 @@ class SiteController extends Controller
      *          "section" = "site"
      *     }
      * )
+     * @Route(
+     *     "/home",
+     *     name="site_home"
+     * )
      * @Template(
      *     template="views/site/index.html.twig"
      * )
@@ -60,6 +64,36 @@ class SiteController extends Controller
     {
        /* try {*/
             $entityManager = $this->getDoctrine()->getManager();
+
+            $projects = $entityManager
+                ->getRepository('ProjectBundle:Project')
+                ->getProjects([
+                    'private' => false,
+                    'archived' => false,
+                    'enabled' => true,
+                ]);
+
+            $filterIds = [];
+            foreach($projects as $project) {
+                foreach($project->getDetailIds('status') as $id) {
+                    $filterIds[$id] = $id;
+                }
+            }
+
+            array_unique($filterIds);
+            ksort($filterIds);
+
+    //         $object = $entityManager
+    //             ->getRepository('ProjectBundle:Project:ProjectStatus')
+    //             ->findOneBy([
+    //                 'slug' => $slug
+    //             ]);
+
+            $filters = $entityManager
+                ->getRepository('ProjectBundle:ProjectStatus')
+                ->findBy([
+                    'enabled' => true
+                ]);
 
 
             /*$site = $this->get('mf.site.service.site');
@@ -76,18 +110,20 @@ class SiteController extends Controller
                 return $this->redirect($network->getDefaultSite()->getUrl());
             }*/
 
-            $projects = $entityManager
+           /* $projects = $entityManager
                 ->getRepository('ProjectBundle:Project')
                 ->getProjects([
                     'feature' => true,
                     'private' => false,
                     'archived' => false,
                     'enabled' => true,
-                ]);
+                ]);*/
 
             return [
                 'projects' => $projects,
-                'featured' => $projects
+                'featured' => $projects,
+                'filters' => $filters,
+                'filter_ids' => $filterIds,
             ];
        /* } catch (\Exception $e) {
             throw new NotFoundHttpException($e->getMessage());
