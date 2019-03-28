@@ -1,3 +1,7 @@
+.project-list {
+  min-height: 300px;
+}
+
 .project-list .project {
   padding-bottom:50px;
   border-bottom:1px dotted #525252;
