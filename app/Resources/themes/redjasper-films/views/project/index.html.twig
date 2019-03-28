@@ -1,0 +1,77 @@
+{% extends'views/layout.html.twig' %}
+
+{% set page_class = 'project-index-page' %}
+{% set section_navigation_enabled = true %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {% javascripts
+        'assets/js/filtr.js'
+    %}
+        <script type="text/javascript" src="{{ asset_url }}"></script>
+    {% endjavascripts %}
+{% endblock javascripts %}
+
+{% block css %}
+{% if is_mobile() == false and is_tablet() == false %}
+  {% if projects|length < 2 %}
+  .s-footer {
+    position:fixed !important;
+  }
+  {% endif %}
+{% endif %}
+{% endblock css %}
+
+
+{% block body %}
+    <div class="project-list">
+        <div class="container">
+            <div class="row">
+                <div class="col section-heading">
+                    <h1>
+                        Our Slate
+                        <a href="{{ path('project_index') }}" class="float-right small">Back</a>
+                    </h1>
+              </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="filtr-controls">
+                        <span class="text-uppercase text-muted">
+                            <strong>Status: </strong>
+                        </span>
+                        <span class="active" data-filter="all">ALL</span>
+
+                        {% for filter in filters %}
+                            {% if filter.getId() in filter_ids %}
+                                {#<span {% if slug is not null and filter.getSlug() == slug %} class="active"{% endif %} data-filter="{{ filter.getId() }}">{{ filter.getLabel() }}</span>#}
+                                <span data-filter="{{ filter.getId() }}">{{ filter.getLabel() }}</span>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row filtr-container">
+                <div class="article projects">
+
+                    {% for project in projects %}
+                        <div class="col-12 col-sm-4 col-md-4 item filtr-item" data-category="{{ project.getDetailIds('status')|join(', ') }}">
+                            <a href="{{ path('project_item', {'slug': project.getSlug()}) }}">
+                                <img class="img-fluid rounded" src="{{ asset('img/projects/placeholder/' ~ project.getVideoPlaceholder()) }}" alt="{{ project.getTitle() }}" data-caption="{{ project.getTitle() }}" />
+                            </a>
+                            <h6 class="name">{{ project.getTitle() }}</h6>
+                            {#<p class="description">{{ project.getLogLine()|striptags|truncate(150, true)|raw }} <a href="{{ path('project_item', {'slug': project.getSlug()}) }}">Read more</a></p>#}
+                          {% if is_mobile() == true %}
+                            <p class="description">{{ project.getLogLine()|striptags|raw }} <a href="{{ path('project_item', {'slug': project.getSlug()}) }}">Read more</a></p>
+                          {% else %}
+                            <p class="description">{{ project.getLogLine()|striptags|truncate(110, true)|raw }} <a href="{{ path('project_item', {'slug': project.getSlug()}) }}">Read more</a></p>
+                          {% endif %}
+                        </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock body %}
