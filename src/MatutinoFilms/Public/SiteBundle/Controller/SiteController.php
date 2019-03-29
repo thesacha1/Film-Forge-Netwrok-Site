@@ -110,18 +110,18 @@ class SiteController extends Controller
                 return $this->redirect($network->getDefaultSite()->getUrl());
             }*/
 
-           /* $projects = $entityManager
+            $projectsFeatured = $entityManager
                 ->getRepository('ProjectBundle:Project')
                 ->getProjects([
                     'feature' => true,
                     'private' => false,
                     'archived' => false,
                     'enabled' => true,
-                ]);*/
+                ]);
 
             return [
                 'projects' => $projects,
-                'featured' => $projects,
+                'featured' => $projectsFeatured,
                 'filters' => $filters,
                 'filter_ids' => $filterIds,
             ];
