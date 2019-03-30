@@ -20,7 +20,7 @@
                     <ul class="list-group">
                         {% for feature in featured %}
                             <li class="list-group-item list-feature">
-                                <a href="#{{ feature.getSlug() }}" title="{{ feature.getTitle() }} - {{ feature.getFormat() }}">
+                                <a href="{{ path('project_item', {'slug': feature.getSlug()}) }}" title="{{ feature.getTitle() }} - {{ feature.getFormat() }}">
                                     <h4 class="text-center">
                                         <span>{{ feature.getTitle() }}</span>
                                     </h4>
