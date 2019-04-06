@@ -52,33 +52,38 @@
                     </div>
                 </div>
             </div>
-            {% if is_mobile() == true %}
+
+            {#{% if is_mobile() == true %}
             <div class="row mb-1">
                 <div class="col-md-12">
                     <div class="w-100 d-block text-center pb-1 text-capitalize" style="border-bottom: 1px dotted grey;">Click image to read more</div>
                 </div>
             </div>
-            {% endif %}
+            {% endif %}#}
 
             <div class="row filtr-container">
-                <div class="article projects">
-
-                    {% for project in projects %}
-                        <div class="col-12 col-sm-4 col-md-4 item filtr-item" data-category="{{ project.getDetailIds('status')|join(', ') }}">
-                            <a href="{{ path('project_item', {'slug': project.getSlug()}) }}">
-                                <img class="img-fluid rounded" src="{{ asset('img/projects/placeholder/' ~ project.getVideoPlaceholder()) }}" alt="{{ project.getTitle() }}" data-caption="{{ project.getTitle() }}" />
+                {% for project in projects %}
+                    <div class="col-md-6 col-lg-4 item filtr-item project-item" data-category="{{ project.getDetailIds('status')|join(', ') }}">
+                        <div class="card border-0">
+                            <a href="{{ path('project_item', {'slug': project.getSlug()}) }}" class="card-image-link">
+                                <img src="{{ asset('img/projects/placeholder/' ~ project.getVideoPlaceholder()) }}" alt="{{ project.getTitle() }}" class="card-img-top scale-on-hover" />
                             </a>
-                            <h6 class="name">{{ project.getTitle() }}</h6>
-                            {#<p class="description">{{ project.getLogLine()|striptags|truncate(150, true)|raw }} <a href="{{ path('project_item', {'slug': project.getSlug()}) }}">Read more</a></p>#}
-                            {% if is_mobile() == true %}
-                                <p class="description">{{ project.getLogLine()|striptags|truncate(110, true)|raw }} <a href="{{ path('project_item', {'slug': project.getSlug()}) }}">Read more</a></p>
-                            {% else %}
-                                <p class="description">{{ project.getLogLine()|striptags|truncate(110, true)|raw }} <a href="{{ path('project_item', {'slug': project.getSlug()}) }}">Read more</a></p>
-                            {% endif %}
+                            <div class="card-head">
+                                <h6 class="name">
+                                    <a href="{{ path('project_item', {'slug': project.getSlug()}) }}" class="d-block text-center" data-lightbox="all">
+                                        {{ project.getTitle() }}
+                                    </a>
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted card-text">
+                                    {{ project.getLogLine()|striptags|raw }}
+                                </p>
+                                <a class="btn btn-block btn-sm text-light border rounded" role="button" href="{{ path('project_item', {'slug': project.getSlug()}) }}">View Project</a>
+                            </div>
                         </div>
-                    {% endfor %}
-
-                </div>
+                    </div>
+                {% endfor %}
             </div>
         </div>
 
