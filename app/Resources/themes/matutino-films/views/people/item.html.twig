@@ -176,16 +176,38 @@
         <div>
             <h4 class="text-center heading">Projects involving {{ user.getFullName() }}</h4>
         </div>
-        <div class="row article profile-project">
+        <div class="row article profile-project filtr-container">
 
             {% for project in projects %}
-                <div class="col-sm-6 col-md-4 item">
+
+                <div class="col-md-6 col-lg-4 item filtr-item project-item" data-category="{{ project.getDetailIds('status')|join(', ') }}">
+                    <div class="card border-0">
+                        <a href="{{ path('project_item', {'slug': project.getSlug()}) }}" class="card-image-link">
+                            <img src="{{ asset('img/projects/placeholder/' ~ project.getVideoPlaceholder()) }}" alt="{{ project.getTitle() }}" class="card-img-top scale-on-hover" />
+                        </a>
+                        <div class="card-head">
+                            <h6 class="name">
+                                <a href="{{ path('project_item', {'slug': project.getSlug()}) }}" class="d-block text-center" data-lightbox="all">
+                                    {{ project.getTitle() }}
+                                </a>
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted card-text">
+                                {{ project.getLogLine()|striptags|raw }}
+                            </p>
+                            <a class="btn btn-block btn-sm text-light border rounded" role="button" href="{{ path('project_item', {'slug': project.getSlug()}) }}">View Project</a>
+                        </div>
+                    </div>
+                </div>
+
+                {#<div class="col-sm-6 col-md-4 item">
                     <a href="{{ path('project_item', {'slug': project.getSlug()}) }}">
                         <img class="img-thumbnail img-fluid" src="{{ asset('img/projects/placeholder/' ~ project.getVideoPlaceholder()) }}">
                     </a>
                     <h6 class="name">{{ project.getTitle() }}</h6>
                     <p class="description">{{ project.getLogLine()|raw }}</p>
-                </div>
+                </div>#}
             {% endfor %}
 
         </div>
