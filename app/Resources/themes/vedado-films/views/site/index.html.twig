@@ -25,6 +25,25 @@
 
 {% block body %}
 
+    {% if partners|length > 0 %}
+    <div class="section-partner">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col section-heading text-center">
+                    <h4>Click to view our Partner Projects</h4>
+                    <div>
+                        {% for partner in partners %}
+                        <a class="partner-link" href="{{ path('project_partner', {'slug': partner.getSlug()}) }}">
+                            <img class="partner-logo" src="{{ asset('img/partner/' ~ partner.getSlug() ~ '.png') }}" alt="{{ partner.getLabel() }}">
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
     <div class="project-list" id="filters">
         <div class="container">
             <div class="row">

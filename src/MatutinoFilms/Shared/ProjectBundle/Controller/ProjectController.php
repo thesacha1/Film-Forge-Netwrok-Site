@@ -29,6 +29,8 @@ class ProjectController extends Controller
      */
     public function pastAction()
     {
+        return $this->redirectToRoute('site_index', [], 307 );
+
         $securityContext = $this->container->get('security.authorization_checker');
 
         if (false === $securityContext->isGranted('IS_AUTHENTICATED_REMEMBERED') || false === $securityContext->isGranted(['ROLE_PAST_PROJECTS'])) {
@@ -62,6 +64,8 @@ class ProjectController extends Controller
      */
     public function indexAction()
     {
+        return $this->redirectToRoute('site_index', [], 307 );
+
         $entityManager = $this
             ->getDoctrine()
             ->getManager();
@@ -114,7 +118,7 @@ class ProjectController extends Controller
      *     name="project_partner"
      * )
      * @Template(
-     *     template="views/project/index.html.twig"
+     *     template="views/project/partner.html.twig"
      * )
      * @param $slug
      * @return array
@@ -190,6 +194,8 @@ class ProjectController extends Controller
      */
     public function filterAction($type, $slug)
     {
+        return $this->redirectToRoute('site_index', [], 307 );
+
         $entityManager = $this
             ->getDoctrine()
             ->getManager();

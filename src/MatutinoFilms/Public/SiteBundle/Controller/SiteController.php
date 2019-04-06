@@ -2,6 +2,8 @@
 
 namespace MatutinoFilms\SiteBundle\Controller;
 
+use MatutinoFilms\ProjectBundle\Entity\Project;
+use MatutinoFilms\ProjectBundle\Entity\ProjectPartner;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
@@ -73,10 +75,24 @@ class SiteController extends Controller
                     'enabled' => true,
                 ]);
 
+            $partners = [];
+
             $filterIds = [];
+
+            /** @var Project $project */
             foreach($projects as $project) {
+                if ($project->getPartners()->count() > 0) {
+                    /** @var ProjectPartner $partner */
+                    foreach ($project->getPartners() as $partner) {
+                        if (false === array_key_exists($partner->getSlug(), $partners)) {
+                            $partners[$partner->getSlug()] = $partner;
+                        }
+                    }
+
+                }
                 foreach($project->getDetailIds('status') as $id) {
                     $filterIds[$id] = $id;
+
                 }
             }
 
@@ -120,6 +136,7 @@ class SiteController extends Controller
                 ]);
 
             return [
+                'partners' => $partners,
                 'projects' => $projects,
                 'featured' => $projectsFeatured,
                 'filters' => $filters,

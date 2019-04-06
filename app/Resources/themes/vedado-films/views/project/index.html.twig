@@ -30,13 +30,13 @@
                 <div class="col section-heading">
                     <h1>
                         {% if partner is defined %}
-                            <img class="rtv-logo" src="{{ asset('assets/img/logo/rtv.png') }}" alt="RTV" />
+                            <img class="rtv-logo" src="{{ asset('img/partner/rtv.png') }}" alt="RTV" />
                             Titles
-                            <a href="{{ path('project_index') }}" class="float-right small">Back</a>
+                            <a href="{{ path('site_index') }}" class="float-right small">Back</a>
                         {% else %}
                             Our Slate
                             <a href="{{ path('project_partner', {'slug': 'rtv'}) }}" class="float-right partnership text-center small">
-                                <img class="rtv-logo" src="{{ asset('assets/img/button/rtv-partnership.png') }}" alt="RTV" />
+                                <img class="rtv-logo" src="{{ asset('assets/img/partner/rtv.png') }}" alt="RTV" />
                             </a>
                         {% endif %}
                     </h1>
