@@ -501,10 +501,6 @@ body.hidden-scroll {
   height: 100% !important;
 }*/
 
-.rtv-logo {
-  width:100px;
-}
-
 table.table-technical tr td {
   border-bottom: 1px solid #424242;
   border-top: none;

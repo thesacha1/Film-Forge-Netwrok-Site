@@ -1,0 +1,26 @@
+.section-partner .container-fluid {
+    background-color: #232323;
+    border-bottom: 1px solid #3a3939;
+}
+
+.section-partner .container-fluid .row .col.section-heading {
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.section-partner .container-fluid .row a.partner-link {
+    margin: 0 10px;
+    text-decoration: none;
+    opacity: 0.5;
+}
+.section-partner .container-fluid .row a.partner-link:hover {
+    opacity: 1;
+    -webkit-transition: opacity 1s ease;
+    -moz-transition: opacity 1s ease;
+    -ms-transition: opacity 1s ease;
+    -o-transition: opacity 1s ease;
+    transition: opacity 1s ease;
+}
+.section-partner .container-fluid .row a.partner-link .partner-logo {
+    width: 100px;
+}
