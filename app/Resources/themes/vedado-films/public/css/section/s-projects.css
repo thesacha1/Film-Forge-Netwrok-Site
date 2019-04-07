@@ -175,13 +175,7 @@
 .project-item .card-body .btn:focus {
   box-shadow: 0 0 0 0.2rem rgba(158, 158, 158, 0.09);
 }
-@media (min-width: 576px) {
-  .project-item {
-    margin-bottom:10px;
-  }
-}
 /** CARD - END */
-
 .sl-wrapper .sl-close, .sl-wrapper .sl-navigation button {
   height:44px;
   line-height:44px;
@@ -500,6 +494,7 @@ body.hidden-scroll {
   width: 100% !important;
   height: 100% !important;
 }*/
+
 
 table.table-technical tr td {
   border-bottom: 1px solid #424242;

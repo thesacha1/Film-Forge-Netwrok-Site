@@ -21,7 +21,6 @@
     -o-transition: opacity 1s ease;
     transition: opacity 1s ease;
 }
-
 .section-partner .container-fluid .row a.partner-link .partner-logo {
     width: 100px;
 }

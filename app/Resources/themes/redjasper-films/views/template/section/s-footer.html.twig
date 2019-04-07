@@ -1,6 +1,96 @@
 <div class="clearfix"></div>
 <footer>
-<div class="s-footer">
+    <div class="s-footer">
+        <div class="container">
+            <div class="row no-gutters">
+                <div class="col col-12 col-md-4 f-social">
+                    <h6 class="text-uppercase">Follow Us </h6>
+                    <div class="c-social-icons large">
+                        {% if site.site.getTwitterEnabled() == true %}
+                            <a class="btn btn-link btn-circle social-link" role="button" href="https://twitter.com/{{ site.site.getTwitter()|raw }}" target="_blank">
+                                <i class="icon ion-social-twitter"></i>
+                            </a>
+                        {% endif %}
+                        {% if site.site.getFacebookEnabled() == true %}
+                            <a class="btn btn-link btn-circle social-link" role="button" href="https://facebook.com/{{ site.site.getFacebook()|raw }}" target="_blank">
+                                <i class="icon ion-social-facebook"></i>
+                            </a>
+                        {% endif %}
+                        {% if site.site.getImdbEnabled() == true %}
+                            <a class="btn btn-link btn-circle social-link" role="button" href="http://imdb.com/{{ site.site.getImdbType()|raw }}/{{ site.site.getImdb()|raw }}" target="_blank">
+                                <i class="fa fa-imdb" style="color:#fff;"></i>
+                            </a>
+                        {% endif %}
+                        {% if site.site.getInstagramEnabled() == true %}
+                            <a class="btn btn-link btn-circle social-link" role="button" href="https://www.instagram.com/{{ site.site.getInstagram() }}" target="_blank">
+                                <i class="fa fa-instagram"></i>
+                            </a>
+                        {% endif %}
+                    </div>
+
+
+
+
+                </div>
+
+                <div class="col col-12 col-md-4 f-contact">
+                    <h6 class="text-uppercase">Contact </h6>
+                    <div class="e-contact-links">
+                        <ul class="list-unstyled">
+                            {% if site.site.getTelephoneEnabled() == true %}
+                                <li class="link-phone">
+                                    <a href="tel:{{ site.site.getTelephone() }}">
+                                        <i class="icon ion-ios-telephone"></i>
+                                        {{ site.site.getTelephone() }}
+                                    </a>
+                                </li>
+                            {% endif %}
+                            {% if site.site.getMobileEnabled() == true %}
+                                <li class="link-phone">
+                                    <a href="tel:{{ site.site.getMobile() }}">
+                                        <i class="icon ion-ios-telephone"></i>
+                                        {{ site.site.getMobile() }}
+                                    </a>
+                                </li>
+                            {% endif %}
+                            {% if site.site.getEmailEnabled() == true %}
+                                <li class="link-email">
+                                    <a href="mailto:{{ site.site.getEmail()|raw }}">
+                                        <i class="icon ion-ios-email"></i>
+                                        Send us an email
+                                    </a>
+                                </li>
+                            {% endif %}
+                            {% if site.site.getAppearInEnabled() == true %}
+                                <li class="link-appear-in">
+                                    <a href="https://appear.in/{{ site.site.getAppearIn()|raw }}" target="_blank">
+                                        <img src="{{ asset('assets/img/social/appear-in.png') }}">
+                                        Talk to us on appear.in
+                                    </a>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+                    <div class="col col-12 col-md-4 f-legal">
+                        <h6 class="text-uppercase">Legal </h6>
+                        <a href="{{ path('site_privacy_policy') }}">Privacy Policy</a>
+
+                    </div>
+
+            </div>
+        </div>
+        <div class="container-fluid" style="    background-color: #191919;
+    padding: 15px 0;
+    color: #808080;">
+            <div class="container">
+            <h5 class="text-right muted">&copy; {{ 'now'|date('Y') }} {{ site.site.getTitle() }}</h5>
+            </div>
+        </div>
+    </div>
+
+
+{#<div class="s-footer">
     <div class="container">
         <div class="row no-gutters">
             <div class="col">
@@ -11,5 +101,5 @@
             </div>
         </div>
     </div>
-</div>
+</div>#}
 </footer>
