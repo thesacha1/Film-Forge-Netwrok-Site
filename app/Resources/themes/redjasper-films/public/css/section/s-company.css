@@ -1,5 +1,5 @@
 .s-company {
-  padding-bottom:50px;
+  /*padding-bottom:50px;*/
 }
 
 .s-company .column h1 {
@@ -23,14 +23,19 @@
   color:#2a2a2c;
 }
 
-@media (min-width: 992px) {
+
+/*@media (min-width: 992px) {
   .s-company #column-about h1, .s-company #column-about .column-content {
     text-align:right;
   }
-}
+}*/
 
 .s-company .column .column-content {
   display:block;
+}
+
+.s-company .column .column-content p:last-child {
+  margin-bottom: 0;
 }
 
 .s-company .column h1 a:hover, .s-company .column h1 a:active, .s-company .column h1 a:focus {
@@ -137,14 +142,15 @@
   padding:0 0 3px 5px;
 }
 
-@media (min-width: 992px) {
+/*@media (min-width: 992px) {
   .s-company .column, #m-company .column .column-content {
-    margin-top:35px !important;
+    margin-top:15px !important;
   }
-}
+}*/
 
 .s-company .column {
-  margin-top:15px;
+  margin-top: 25px !important;
+  margin-bottom: 25px !important;
 }
 
 .s-company .e-contact-links ul li {

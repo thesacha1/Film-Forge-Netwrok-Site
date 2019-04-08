@@ -1,6 +1,23 @@
 <div class="s-company light-background">
-    <div class="container-fluid">
+    <div class="container">
         <div class="row" id="m-company">
+            <div class="col-12 d-lg-none column" id="column-welcome">
+                <h1 class="text-lowercase">About </h1>
+                <div class="column-content">
+                    {{ site.site.getWelcome()|raw }}
+                </div>
+            </div>
+            <div class="col-12 d-none d-lg-block column" id="column-about">
+                {#<h1 class="text-lowercase">About </h1>#}
+                <div class="column-content">
+                    {{ site.site.getAbout()|raw }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{#
             <div class="col-12 d-lg-none column" id="column-welcome">
                 <h1 class="text-lowercase">About </h1>
                 <div class="column-content">
@@ -107,6 +124,4 @@
                     {% endif %}
                 </div>
             </div>
-        </div>
-    </div>
-</div>
+#}

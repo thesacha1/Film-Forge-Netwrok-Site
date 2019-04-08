@@ -135,6 +135,47 @@
   animation:pulsate 1s ease-out infinite;
 }
 
+/** CARD */
+.project-item .card-head {
+  background-color: #191919;
+  padding: 5px;
+  border-bottom: 1px solid #2a2a2a;
+  border-top: 1px solid #2a2a2a;
+}
+.project-item .card-head h6 {
+  padding: 0;
+  margin: 0;
+  padding: 5px;
+}
+.project-item .card-head h6 a {
+  text-decoration: none;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #d2d2d2;
+  font-size: 16px;
+  min-height: 40px;
+}
+.project-item .card-image-link {
+  background-color: #232323;
+}
+.project-item .card-body {
+  background-color: #232323;
+  padding-top: 10px;
+}
+.project-item .card-body .card-text {
+  height: 80px;
+  overflow:hidden;
+}
+.project-item .card-body .btn {
+  border-color: #464646 !important;
+  background-color: #191919;
+  padding: 5px;
+  text-decoration: none;
+}
+.project-item .card-body .btn:focus {
+  box-shadow: 0 0 0 0.2rem rgba(158, 158, 158, 0.09);
+}
+/** CARD - END */
 .sl-wrapper .sl-close, .sl-wrapper .sl-navigation button {
   height:44px;
   line-height:44px;
@@ -454,9 +495,6 @@ body.hidden-scroll {
   height: 100% !important;
 }*/
 
-.rtv-logo {
-  width:100px;
-}
 
 table.table-technical tr td {
   border-bottom: 1px solid #424242;
