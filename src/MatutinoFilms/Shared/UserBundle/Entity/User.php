@@ -738,6 +738,36 @@ class User extends BaseUser
             }
         }
 
+        if (false === is_null($this->coProducerProjects)) {
+            if ($this->coProducerProjects->count() > 0) {
+                foreach ($this->coProducerProjects as $project) {
+                    if (false === $projects->contains($project) && $project->getEnabled() === true) {
+                        $projects->add($project);
+                    }
+                }
+            }
+        }
+
+        if (false === is_null($this->executiveProducerProjects)) {
+            if ($this->executiveProducerProjects->count() > 0) {
+                foreach ($this->executiveProducerProjects as $project) {
+                    if (false === $projects->contains($project) && $project->getEnabled() === true) {
+                        $projects->add($project);
+                    }
+                }
+            }
+        }
+
+        if (false === is_null($this->coExecutiveProducerProjects)) {
+            if ($this->coExecutiveProducerProjects->count() > 0) {
+                foreach ($this->coExecutiveProducerProjects as $project) {
+                    if (false === $projects->contains($project) && $project->getEnabled() === true) {
+                        $projects->add($project);
+                    }
+                }
+            }
+        }
+
         $sort = new Criteria(null, ['position' => Criteria::ASC]);
         return $projects->matching($sort);
     }
