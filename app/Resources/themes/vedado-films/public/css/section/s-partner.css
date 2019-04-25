@@ -22,8 +22,9 @@
     transition: opacity 1s ease;
 }
 .section-partner .container-fluid .row a.partner-link .partner-logo {
-    width: 100px;
+    height: 40px;
+    width: auto;
 }
-.section-partner .section-heading h1 img {
+.section-heading h1 img {
     max-height: 75px;
 }
