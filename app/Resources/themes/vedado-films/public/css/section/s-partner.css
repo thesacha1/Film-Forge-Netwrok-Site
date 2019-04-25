@@ -24,3 +24,6 @@
 .section-partner .container-fluid .row a.partner-link .partner-logo {
     width: 100px;
 }
+.section-partner .section-heading h1 img {
+    max-height: 75px;
+}

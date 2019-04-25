@@ -73,23 +73,33 @@ class SiteController extends Controller
                     'private' => false,
                     'archived' => false,
                     'enabled' => true,
+                    'feature' => true
                 ]);
 
             $partners = [];
+            $partnerObjects = $entityManager->getRepository('ProjectBundle:ProjectPartner')->findBy([
+                'enabled' => true
+            ]);
+            /** @var ProjectPartner $partner */
+            foreach ($partnerObjects as $partner) {
+                if (false === array_key_exists($partner->getSlug(), $partners)) {
+                    $partners[$partner->getSlug()] = $partner;
+                }
+            }
 
             $filterIds = [];
 
             /** @var Project $project */
             foreach($projects as $project) {
-                if ($project->getPartners()->count() > 0) {
+                /*if ($project->getPartners()->count() > 0) {
                     /** @var ProjectPartner $partner */
-                    foreach ($project->getPartners() as $partner) {
+                    /*foreach ($project->getPartners() as $partner) {
                         if (false === array_key_exists($partner->getSlug(), $partners)) {
                             $partners[$partner->getSlug()] = $partner;
                         }
                     }
 
-                }
+                }*/
                 foreach($project->getDetailIds('status') as $id) {
                     $filterIds[$id] = $id;
 
