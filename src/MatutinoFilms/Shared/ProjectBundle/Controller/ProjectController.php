@@ -2,6 +2,7 @@
 
 namespace MatutinoFilms\ProjectBundle\Controller;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use MatutinoFilms\ProjectBundle\Entity\Project;
 use MatutinoFilms\UserBundle\Model\UserTypeModel;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
@@ -137,6 +138,8 @@ class ProjectController extends Controller
 
         $projects = $partner->getProjects();
 
+        $projectArray = new ArrayCollection();
+
 
         $filterIds = [];
 
@@ -148,6 +151,11 @@ class ProjectController extends Controller
         foreach($projects as $project) {
             foreach($project->getDetailIds('status') as $id) {
                 $filterIds[$id] = $id;
+            }
+            if (true === $project->getEnabled())
+            {
+
+                $projectArray->add($project);
             }
         }
 
@@ -172,7 +180,7 @@ class ProjectController extends Controller
 
 
         return [
-            'projects' => $projects,
+            'projects' => $projectArray,
             'partner' => $partner,
             'filters' => $filters,
             'filter_ids' => $filterIds,

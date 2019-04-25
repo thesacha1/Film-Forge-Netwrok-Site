@@ -9,6 +9,7 @@
 namespace MatutinoFilms\ProjectBundle\Entity;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 
@@ -261,7 +262,20 @@ class ProjectPartner
      */
     public function getProjects()
     {
-        return $this->projects;
+        $projects = new ArrayCollection();
+
+        if (false === is_null($this->projects)) {
+            if ($this->projects->count() > 0) {
+                foreach ($this->projects as $project) {
+                    if (false === $projects->contains($project) && $project->getEnabled() === true) {
+                        $projects->add($project);
+                    }
+                }
+            }
+        }
+
+        $sort = new Criteria(null, ['position' => Criteria::ASC]);
+        return $projects->matching($sort);
     }
 
     /**
