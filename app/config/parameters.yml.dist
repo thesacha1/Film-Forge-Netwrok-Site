@@ -2,21 +2,22 @@ parameters:
     framework.trusted_hosts:
         - 127.0.0.1
         - matutino-films.network.jonupton.net
+        - www.matutino-films.network.jonupton.net
         - vedado-films.network.jonupton.net
         - redjasper-films.network.jonupton.net
         - matutinofilms.com
         - vedado.film
         - redjasperfilms.com
-    default.host: www.matutinofilms.com
-    default.scheme: https
+    default.host: www.matutino-films.network.jonupton.net
+    default.scheme: http
     default.locale: en
     active_theme: matutino-films
     database.default_connection: matutino_films
-    database.matutino_films.host: localhost
+    database.matutino_films.host: film-forge.c1mct29h6cdl.ap-southeast-2.rds.amazonaws.com
     database.matutino_films.port: 3306
-    database.matutino_films.name: matutinofilms_prod_20190311
-    database.matutino_films.user: matutinofilms
-    database.matutino_films.password: yhxoNnkyxlRACleDJod8
+    database.matutino_films.name: film_forge_matutino_films
+    database.matutino_films.user: filmforge-matutinofilms
+    database.matutino_films.password: i8Pg2P8k64rCrW91eBua
     mailer.transport: smtp
     mailer.host: 127.0.0.1
     mailer.user: null
