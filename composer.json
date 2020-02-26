@@ -25,81 +25,44 @@
             "vendor/symfony/symfony/src/Symfony/Component/VarDumper/Resources/functions/dump.php"
         ]
     },
-    "files": [
-      "vendor/symfony/symfony/src/Symfony/Component/VarDumper/Resources/functions/dump.php"
-    ]
-  },
-  "require": {
-    "php": "^5.3 || ^7.0",
-    "sensio/distribution-bundle": "^5.0.19",
-    "sensio/framework-extra-bundle": "^3.0.2",
-    "sonata-project/admin-bundle": "3.37.0",
-    "sonata-project/doctrine-extensions": "1.0.2",
-    "sonata-project/doctrine-orm-admin-bundle": "3.6.1",
-    "sonata-project/formatter-bundle": "3.5.0",
-    "sonata-project/user-bundle": "4.0.0",
-    "doctrine/doctrine-bundle": "^1.6",
-    "doctrine/orm": "^2.5",
-    "stof/doctrine-extensions-bundle": "v1.3.0",
-    "symfony/assetic-bundle": "v2.8.2",
-    "symfony/monolog-bundle": "^3.1.0",
-    "symfony/polyfill-apcu": "^1.0",
-    "symfony/serializer": "^3.3",
-    "symfony/swiftmailer-bundle": "^2.3.10",
-    "symfony/symfony": "3.3.*",
-    "twig/twig": "^1.0||^2.0",
-    "avanzu/admin-theme-bundle": "2.0.0-beta.9",
-    "comur/image-bundle": "1.3.x-dev",
-    "friendsofsymfony/rest-bundle": "^2.2",
-    "friendsofsymfony/user-bundle": "~2.0@dev",
-    "gedmo/doctrine-extensions": "~2.3.1",
-    "incenteev/composer-parameter-handler": "^2.0",
-    "jms/di-extra-bundle": "dev-master",
-    "liip/theme-bundle": "1.4.6",
-    "nelmio/api-doc-bundle": "^2.13",
-    "nesbot/carbon": "*",
-    "php-tmdb/symfony": "v2.1.1",
-    "pixassociates/sortable-behavior-bundle": "^1.1",
-    "presta/image-bundle": "^1.7",
-    "presta/sitemap-bundle": "^1.5",
-    "vich/uploader-bundle": "^1.6",
-    "vmelnik/doctrine-encrypt-bundle": "dev-master",
-    "kayue/kayue-essence-bundle": "dev-master",
-    "essence/essence": "dev-master",
-    "suncat/mobile-detect-bundle": "1.0.*"
-  },
-  "require-dev": {
-    "sensio/generator-bundle": "^3.0",
-    "symfony/phpunit-bridge": "^3.0"
-  },
-  "scripts": {
-    "symfony-scripts": [
-      "Incenteev\\ParameterHandler\\ScriptHandler::buildParameters",
-      "Sensio\\Bundle\\DistributionBundle\\Composer\\ScriptHandler::buildBootstrap",
-      "Sensio\\Bundle\\DistributionBundle\\Composer\\ScriptHandler::clearCache",
-      "Sensio\\Bundle\\DistributionBundle\\Composer\\ScriptHandler::installAssets",
-      "Sensio\\Bundle\\DistributionBundle\\Composer\\ScriptHandler::installRequirementsFile",
-      "Sensio\\Bundle\\DistributionBundle\\Composer\\ScriptHandler::prepareDeploymentTarget"
-    ],
-    "post-install-cmd": [
-      "@symfony-scripts"
-    ],
-    "post-update-cmd": [
-      "@symfony-scripts"
-    ]
-  },
-  "config": {
-    "sort-packages": true
-  },
-  "extra": {
-    "symfony-app-dir": "app",
-    "symfony-bin-dir": "bin",
-    "symfony-var-dir": "var",
-    "symfony-web-dir": "web",
-    "symfony-tests-dir": "tests",
-    "symfony-assets-install": "relative",
-    "incenteev-parameters": {
-      "file": "app/config/parameters.yml"
+    "require": {
+        "php": "^5.3 || ^7.0",
+        "sensio/distribution-bundle": "^5.0.19",
+        "sensio/framework-extra-bundle": "^3.0.2",
+        "sonata-project/admin-bundle": "3.37.0",
+        "sonata-project/doctrine-extensions": "1.0.2",
+        "sonata-project/doctrine-orm-admin-bundle": "3.6.1",
+        "sonata-project/formatter-bundle": "3.5.0",
+        "sonata-project/user-bundle": "4.0.0",
+        "doctrine/doctrine-bundle": "^1.6",
+        "doctrine/orm": "^2.5",
+        "stof/doctrine-extensions-bundle": "v1.3.0",
+        "symfony/assetic-bundle": "v2.8.2",
+        "symfony/monolog-bundle": "^3.1.0",
+        "symfony/polyfill-apcu": "^1.0",
+        "symfony/serializer": "^3.3",
+        "symfony/swiftmailer-bundle": "^2.3.10",
+        "symfony/symfony": "3.3.*",
+        "twig/twig": "^1.0||^2.0",
+        "avanzu/admin-theme-bundle": "2.0.0-beta.9",
+        "comur/image-bundle": "1.3.x-dev",
+        "friendsofsymfony/rest-bundle": "^2.2",
+        "friendsofsymfony/user-bundle": "~2.0@dev",
+        "gedmo/doctrine-extensions": "~2.3.1",
+        "incenteev/composer-parameter-handler": "^2.0",
+        "jms/di-extra-bundle": "dev-master",
+        "liip/theme-bundle": "1.4.6",
+        "nelmio/api-doc-bundle": "^2.13",
+        "nesbot/carbon": "*",
+        "php-tmdb/symfony": "v2.1.1",
+        "pixassociates/sortable-behavior-bundle": "^1.1",
+        "presta/image-bundle": "^1.7",
+        "presta/sitemap-bundle": "^1.5",
+        "vich/uploader-bundle": "^1.6",
+        "vmelnik/doctrine-encrypt-bundle": "dev-master",
+        "kayue/kayue-essence-bundle": "dev-master",
+        "essence/essence": "dev-master",
+        "suncat/mobile-detect-bundle": "1.0.*"
     },
     "require-dev": {
         "sensio/generator-bundle": "^3.0",
@@ -134,6 +97,9 @@
         "incenteev-parameters": {
             "file": "app/config/parameters.yml"
         },
-        "branch-alias": null
+        "require-dev": {
+            "sensio/generator-bundle": "^3.0",
+            "symfony/phpunit-bridge": "^3.0"
+        }
     }
 }
