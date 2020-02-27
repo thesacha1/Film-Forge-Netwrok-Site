@@ -65,7 +65,7 @@ class ProjectController extends Controller
      */
     public function indexAction()
     {
-        return $this->redirectToRoute('site_index', [], 307 );
+        //return $this->redirectToRoute('site_index', [], 307 );
 
         $entityManager = $this
             ->getDoctrine()
