@@ -2,9 +2,9 @@
 
 namespace MatutinoFilms\AdminBundle\Controller\Project;
 
-use MatutinoFilms\AdminBundle\Controller\BaseSortableCRUDController;
+use Sonata\AdminBundle\Controller\CRUDController;
 
-class ProjectPartnerAdminController extends BaseSortableCRUDController
+class ProjectPartnerAdminController extends CRUDController
 {
     protected $baseRouteName = 'project/partner';
 }
