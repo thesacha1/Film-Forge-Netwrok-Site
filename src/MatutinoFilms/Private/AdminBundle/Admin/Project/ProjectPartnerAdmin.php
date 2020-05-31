@@ -19,11 +19,11 @@ class ProjectPartnerAdmin extends AbstractAdmin
     protected $datagridValues = array(
         '_page' => 1,
         '_sort_order' => 'ASC',
-        '_sort_by' => 'project, position',
+        '_sort_by' => 'label',
     );
     protected function configureRoutes(RouteCollection $collection)
     {
-        $collection->add('move', $this->getRouterIdParameter().'/move/{position}');
+       // $collection->add('move', $this->getRouterIdParameter().'/move/{position}');
     }
 
 
