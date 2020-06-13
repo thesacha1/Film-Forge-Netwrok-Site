@@ -5,44 +5,36 @@
 {% set section_company_enabled = true %}
 
 {% block javascripts %}
-    {{ parent() }}
     {% javascripts
-        'assets/js/filtr.js'
+        'assets/js/jquery.min.js'
+        'assets/js/bootstrap.min.js'
+        'assets/js/player.js'
+        'assets/js/site.js'
     %}
         <script type="text/javascript" src="{{ asset_url }}"></script>
     {% endjavascripts %}
 {% endblock javascripts %}
 
-{% block css %}
-    {#{% if is_mobile() == false and is_tablet() == false %}
-        {% if projects|length < 2 %}
-            .s-footer {
-            position:fixed !important;
-            }
-        {% endif %}
-    {% endif %}#}
-{% endblock css %}
-
 {% block body %}
 
     {% if partners|length > 0 %}
-    <div class="section-partner">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col section-heading text-center">
-                    <h4 class="d-none d-sm-block">Click to view our Partner Projects</h4>
-                    <h4 class="d-block d-sm-none">View Partner Projects</h4>
-                    <div class="partner-logos">
-                        {% for partner in partners %}
-                        <a class="partner-link" href="{{ path('project_partner', {'slug': partner.getSlug()}) }}">
-                            <img class="partner-logo" src="{{ asset('img/partner/' ~ partner.getSlug() ~ '.png') }}" alt="{{ partner.getLabel() }}">
-                        </a>
-                        {% endfor %}
+        <div class="section-partner">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col section-heading text-center">
+                        <h6 class="d-none d-sm-block">Partner Projects</h6>
+                        <h6 class="d-block d-sm-none">Partner Projects</h6>
+                        <div class="partner-logos">
+                            {% for partner in partners %}
+                                <a class="partner-link" href="{{ path('project_partner', {'slug': partner.getSlug()}) }}">
+                                    <img class="partner-logo" src="{{ asset('img/partner/' ~ partner.getLogo()) }}" alt="{{ partner.getLabel() }}">
+                                </a>
+                            {% endfor %}
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
     {% endif %}
 
     <div class="project-list" id="filters">
@@ -107,117 +99,37 @@
             </div>
         </div>
 
-
-        {#<div class="row">
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0" style="opacity: 1;"><a href="#"><img src="placeholders/havana-kyrie.jpeg" alt="Card Image" class="card-img-top scale-on-hover" style="opacity: 1;filter: blur(0px);" /></a>
-                    <div class="card-body">
-                        <h6><a href="#">Havana Kyrie</a></h6>
-                        <p class="text-muted card-text" style="height: 85px; overflow:hidden;">Rossini: Cuban style. A lost man finds passion once again in Cuba, aided by music and the son he&#39;s never met.<br /></p><a class="btn btn-dark btn-block btn-sm text-light border rounded" role="button" href="project-page.html">View Project</a></div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0" style="opacity: 1;"><a href="#"><img src="placeholders/anagram.jpg" alt="Card Image" class="card-img-top scale-on-hover" style="opacity: 1;filter: blur(0px);" /></a>
-                    <div class="card-body">
-                        <h6><a href="#">Anagram</a></h6>
-                        <p class="text-muted card-text" style="height: 85px; overflow:hidden;">Caught in a small town and a dysfunctional home, Paulie, a 10 year old country boy with a flair for words, gains the courage to run away from his petty criminal parents when he is accepted to compete at the National Scrabble Tournament.<br
-                            /></p><a class="btn btn-dark btn-block btn-sm text-light border rounded" role="button" href>View Project</a></div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0"><a href="#"><img src="placeholders/darkness-rises.jpg" alt="Card Image" class="card-img-top scale-on-hover" /></a>
-                    <div class="card-body">
-                        <h6><a href="#">Darkness Rises</a></h6>
-                        <p class="text-muted card-text" style="height: 85px; overflow:hidden;">Can the inhabitants of a Fracking Outpost in the bush get away before the sound of an Alien Demon breaking into our dimension tears through the fabric of their souls?<br /><br /></p><a class="btn btn-dark btn-block btn-sm text-light border rounded"
-                                                                                                                                                                                                                                                                                        role="button" href>View Project</a></div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0"><a href="#"><img src="placeholders/daughters-of-the-hot-lands.jpg" alt="Card Image" class="card-img-top scale-on-hover" /></a>
-                    <div class="card-body">
-                        <h6><a href="#">Daughters of the Hot Lands</a></h6>
-                        <p class="text-muted card-text" style="height: 85px; overflow:hidden;">Eye opening, gritty and cinematic DAUGHTERS OF THE HOT LANDS is a 90-minute documentary feature film that takes a fresh look at violence and femicide in Mexico as seen through the eyes of the innocent women and children living it.<br /><br
-                            /></p><a class="btn btn-dark btn-block btn-sm text-light border rounded" role="button" href>View Project</a></div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0"><a href="#"><img src="placeholders/epuma.jpg" alt="Card Image" class="card-img-top scale-on-hover" /></a>
-                    <div class="card-body">
-                        <h6><a href="#">The Foam of Days</a></h6>
-                        <p class="text-muted card-text" style="height: 85px; overflow:hidden;">Four lifelong friends, <strong><em>Shiny’ </em></strong><em>(Elegant)</em><strong><em>, ‘Brute’, ‘Philo</em></strong>&#39; <em>(Philosopher)</em>, and last but not least - <strong><em>‘Nutty</em></strong>’, on account he&#39;s a bit mad,
-                            have been best friends since childhood.  This frayed foursome have been there for each other forever.<br /></p><a class="btn btn-dark btn-block btn-sm text-light border rounded" role="button" href>View Project</a></div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0"><a href="#"><img src="placeholders/faster-than-light.jpg" alt="Card Image" class="card-img-top scale-on-hover" /></a>
-                    <div class="card-body">
-                        <h6><a href="#">Faster than Light</a></h6>
-                        <p class="text-muted card-text" style="height: 85px; overflow:hidden;">Josef, an unemployed history academic, has to negotiate the worlds of biohacking, time dilation, and high finance in order to save his estranged brother Harry.<br /></p><a class="btn btn-dark btn-block btn-sm text-light border rounded"
-                                                                                                                                                                                                                                                                           role="button" href>View Project</a></div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0"><a href="#"><img src="placeholders/fidel-up-close.jpg" alt="Card Image" class="card-img-top scale-on-hover" /></a>
-                    <div class="card-body">
-                        <h6><a href="#">Fidel Up Close</a></h6>
-                        <p class="text-muted card-text" style="height: 85px; overflow:hidden;">There is probably no other protagonist of the 20th century who has been as much talked about and as studied as Fidel Castro and FIDEL UP CLOSE is already being lauded as &quot;the definitive documentary on Fidel Castro&quot;.<br /><br
-                            /></p><a class="btn btn-dark btn-block btn-sm text-light border rounded" role="button" href>View Project</a></div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0"><a href="#"><img src="placeholders/habana-16.jpg" alt="Card Image" class="card-img-top scale-on-hover" /></a>
-                    <div class="card-body">
-                        <h6><a href="#">Habana Sixteen</a></h6>
-                        <p class="text-muted card-text" style="height: 85px; overflow:hidden;">HABANA SIXTEEN  is set in the Caribbean island nation of Cuba – Where growing up with embargoes, rations and a city frozen in the 1950s haven’t stopped it’s youth from chasing their own dreams or forging burgeoning music, dance and skate
-                            scenes.<br /></p><a class="btn btn-dark btn-block btn-sm text-light border rounded" role="button" href>View Project</a></div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0"><a href="#"><img src="placeholders/lily.jpg" alt="Card Image" class="card-img-top scale-on-hover" /></a>
-                    <div class="card-body">
-                        <h6><a href="#">Lily</a></h6>
-                        <p class="text-muted card-text" style="height: 85px; overflow:hidden;">Anything can go wrong, and it will – could be the mantra to Lily’s life.<br /></p><a class="btn btn-dark btn-block btn-sm text-light border rounded" role="button" href>View Project</a></div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0"><a href="#"><img src="placeholders/samurai.jpeg" alt="Card Image" class="card-img-top scale-on-hover" /></a>
-                    <div class="card-body">
-                        <h6><a href="#"><strong>Havana&#39;s Samurai</strong></a></h6>
-                        <p class="text-muted card-text" style="height: 85px; overflow:hidden;">Cuba, 2022. Two men who can&#39;t stand each other, father and son, travel in an old Russian car, from the west to the east of the island. The father is an ex-convict, who is going blind and has had to swallow his macho pride to ask his
-                            youngest son, a gay artist, to be his eyes to drive the car. They travel with the objective of finding the eldest son, who&#39;s &#39;gone missing&#39;, most likely because he&#39;s got himself into a life or death predicament.<br
-                            /></p><a class="btn btn-dark btn-block btn-sm text-light border rounded" role="button" href>View Project</a></div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0"><a href="#"><img src="placeholders/the-empire-of-havana.jpg" alt="Card Image" class="card-img-top scale-on-hover" /></a>
-                    <div class="card-body">
-                        <h6><a href="#">The Empire of Havana</a></h6>
-                        <p class="text-muted card-text" style="height: 85px; overflow:hidden;">THE EMPIRE OF HAVANA is a portrait of the last days of the U.S. mob in Batista’s Cuba, as seen through the eyes of a young croupier who was personal driver to Meyer Lansky, ‘the financier’ of the U.S. mafia  and the architect of the mafia’s
-                            overseas empire. By 1957 he has built, under Lucky Luciano’s orders, a vast network of hotels and casinos to house their criminal enterprises…<br /></p><a class="btn btn-dark btn-block btn-sm text-light border rounded" role="button"
-                                                                                                                                                                                       href>View Project</a></div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0"><a href="#"><img src="placeholders/unquiet.jpg" alt="Card Image" class="card-img-top scale-on-hover" /></a>
-                    <div class="card-body">
-                        <h6><a href="#">UnQuiet</a></h6>
-                        <p class="text-muted card-text" style="height: 85px; overflow:hidden;">The hosts of a paranormal reality show on the verge of cancellation find that for first time they don’t have to fake it as they fight an entity with surprising motives in a seemingly ordinary suburban house.<br /></p><a class="btn btn-dark btn-block btn-sm text-light border rounded"
-                                                                                                                                                                                                                                                                                                                           role="button" href>View Project</a></div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0"><a href="#"><img src="placeholders/untitled-dbc-pierre-project.jpg" alt="Card Image" class="card-img-top scale-on-hover" /></a>
-                    <div class="card-body">
-                        <h6><a href="#">New: DBC Pierre Project</a></h6>
-                        <p class="text-muted card-text" style="height: 85px; overflow:hidden;">Man Booker Prize winning Author DBC Pierre is penning a new feature project set in Cuba<br /></p><a class="btn btn-dark btn-block btn-sm text-light border rounded" role="button" href>View Project</a></div>
-                </div>
-            </div>
-        </div>#}
-
-    {#{% for project in featured %}
-        {% include 'views/project/partial/project.html.twig' with {'project': project} %}
-    {% endfor %}#}
     </div>
 
-    {#{% include 'views/site/partial/modal.image.html.twig' %}#}
+    {% if landing_page_video is not null %}
+        {% include 'views/site/partial/modal.landing-video.html.twig' with {'video': landing_page_video } %}
+    {% endif %}
 {% endblock body %}
+
+{% block jquery_foot %}
+    {% if landing_page_video is not null %}
+        $('#c-modal-landing-video').modal('show');
+
+        {% if landing_page_video.type == 'vimeo' %}
+        var width = (screen.width / 100) * 75;
+        var height = (screen.height / 100) * 75;
+
+        var player = new Vimeo.Player('{{ landing_page_video.code }}', {
+            id: {{ landing_page_video.code }},
+            width: width,
+            height: height,
+            loop: false,
+            controls: true,
+            autoplay: true
+        });
+
+        player.on('ended', function(data) {
+            $('#c-modal-landing-video').modal('hide');
+        });
+
+        $('#c-modal-landing-video').on('hide.bs.modal', function (e) {
+            player.pause();
+        })
+        {% endif %}
+    {% endif %}
+{% endblock jquery_foot %}

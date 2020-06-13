@@ -1,14 +1,12 @@
 parameters:
     framework.trusted_hosts:
         - 127.0.0.1
-        - matutino-films.network.jonupton.net
         - matutino-films.film-forge.jonupton.net
-        - vedado-films.network.jonupton.net
-        - redjasper-films.network.jonupton.net
+        - redjasper-films.film-forge.jonupton.net
+        - vedado-films.film-forge.jonupton.net
         - matutinofilms.com
         - vedado.film
         - redjasperfilms.com
-        - ec2-13-237-242-253.ap-southeast-2.compute.amazonaws.com
     default.host: matutino-films.film-forge.jonupton.net
     default.scheme: http
     default.locale: en

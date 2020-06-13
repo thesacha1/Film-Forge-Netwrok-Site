@@ -53,39 +53,6 @@ class SiteController extends Controller
     }
 
     /**
-     * @Template(
-     *     template="views/site/landing.html.twig"
-     * )
-     */
-    public function landingPageAction()
-    {
-        $siteService = $this->get('ff.service.site');
-        $site = $siteService->getSite();
-
-        $entityManager = $this->getDoctrine()->getManager();
-
-        $filters = $entityManager
-            ->getRepository('ProjectBundle:ProjectStatus')
-            ->findBy([
-                'enabled' => true
-            ]);
-
-        /** @var Project $project */
-        $project = $site->getLandingPageProject();
-
-        $video = [
-            'type' => $project->getVideoType(),
-            'code' => $project->getCode()
-        ];
-
-        return [
-            'filters' => $filters,
-            'project' => $project,
-            'video' => $video
-        ];
-    }
-
-    /**
      * @Route(
      *     "/",
      *     name="site_index",
@@ -113,15 +80,18 @@ class SiteController extends Controller
         // Is landing page enabled
         $landingPageVideo = null;
         if (true == $site->getModel()->isLandingPageProjectEnabled()) {
-            /** @var Project $landingPageProject */
-            $landingPageProject = $site->getModel()->getLandingPageProject();
-            $landingPageVideo = [
-                'title' => $landingPageProject->getTitle(),
-                'url' => $this->generateUrl('project_item', ['slug' => $landingPageProject->getSlug()]),
-                'type' => $landingPageProject->getVideoType(),
-                'code' => $landingPageProject->getCode(),
-                'placeholder' => $landingPageProject->getVideoPlaceholderImage(),
-            ];
+            if (false == $request->getSession()->has('_landing_video_played')) {
+                /** @var Project $landingPageProject */
+                $landingPageProject = $site->getModel()->getLandingPageProject();
+                $landingPageVideo = [
+                    'title' => $landingPageProject->getTitle(),
+                    'url' => $this->generateUrl('project_item', ['slug' => $landingPageProject->getSlug()]),
+                    'type' => $landingPageProject->getVideoType(),
+                    'code' => $landingPageProject->getCode(),
+                    'placeholder' => $landingPageProject->getVideoPlaceholderImage(),
+                ];
+                $request->getSession()->set('_landing_video_played', true);
+            }
         }
 
         // Get projects
@@ -134,16 +104,25 @@ class SiteController extends Controller
             ]);
 
         $partners = [];
-        $partnerObjects = $entityManager->getRepository('ProjectBundle:ProjectPartner')->findBy([
-            'enabled' => true
-        ]);
-
-        /** @var ProjectPartner $partner */
-        foreach ($partnerObjects as $partner) {
-            if (false === array_key_exists($partner->getSlug(), $partners)) {
-                $partners[$partner->getSlug()] = $partner;
+        /** @var Project $project */
+        foreach($projects as $project) {
+            /** @var ProjectPartner $partner */
+            foreach($project->getPartners() as $partner) {
+                if (true == $partner->getEnabled()) {
+                    $partners[$partner->getSlug()] = $partner;
+                }
             }
         }
+//        $partnerObjects = $entityManager->getRepository('ProjectBundle:ProjectPartner')->findBy([
+//            'enabled' => true
+//        ]);
+//
+//        /** @var ProjectPartner $partner */
+//        foreach ($partnerObjects as $partner) {
+//            if (false === array_key_exists($partner->getSlug(), $partners)) {
+//                $partners[$partner->getSlug()] = $partner;
+//            }
+//        }
 
         $filterIds = [];
 
@@ -183,38 +162,6 @@ class SiteController extends Controller
             'site' => $site,
             'landing_page_video' => $landingPageVideo
         ];
-    }
-
-    /**
-     * @Route(
-     *     "/contact-us",
-     *     name="site_contact_us"
-     * )
-     * @Template(
-     *     template="views/site/contact.html.twig"
-     * )
-     */
-    public function contactAction(Request $request)
-    {
-        $entityManager = $this->getDoctrine()->getManager();
-
-        return [];
-    }
-
-    /**
-     * @Route(
-     *     "/about",
-     *     name="site_about"
-     * )
-     * @Template(
-     *     template="views/site/about.html.twig"
-     * )
-     */
-    public function aboutAction(Request $request)
-    {
-        $entityManager = $this->getDoctrine()->getManager();
-
-        return [];
     }
 
     /**

@@ -66,13 +66,9 @@
                     {% if project.getPartners()|length > 0 %}
                         <h6 style="background-color: #232323;padding: 10px;">Partners</h6>
                         {% for partner in project.getPartners() %}
-                            {% if partner.website is not null %}
-                            <a href="{{ path(partner.website) }}" target="_blank">
-                            {% endif %}
+                            <a href="{{ path('project_partner', {'slug': partner.getSlug()}) }}">
                                 <img src="{{ vich_uploader_asset(partner, 'logoImage') }}" />
-                            {% if partner is not null %}
                             </a>
-                            {% endif %}
                         {% endfor %}
                     {% endif %}
                 </div>

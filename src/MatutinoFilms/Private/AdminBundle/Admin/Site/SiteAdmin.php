@@ -47,7 +47,7 @@ class SiteAdmin extends AbstractAdmin
 
     protected function configureRoutes(RouteCollection $collection)
     {
-        #$collection->add('refresh', 'refresh');
+
     }
 
     /**

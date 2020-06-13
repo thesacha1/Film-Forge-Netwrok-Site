@@ -8,3 +8,6 @@ div.section-heading h1 {
   font-size: 30px;
 }
 
+.landing-page .landing-video iframe {
+  min-height:500px !important;
+}

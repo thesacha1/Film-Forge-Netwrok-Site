@@ -19,46 +19,6 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
 class ProjectController extends Controller
 {
-
-    /**
-     * @Route(
-     *     "/projects/past",
-     *     name="project_past",
-     *     options={
-     *          "sitemap" = true,
-     *          "section" = "site"
-     *     }
-     * )
-     * @Template(
-     *     template="views/project/past.html.twig"
-     * )
-     */
-    public function pastAction()
-    {
-        return $this->redirectToRoute('site_index', [], 307 );
-
-        $securityContext = $this->container->get('security.authorization_checker');
-
-        if (false === $securityContext->isGranted('IS_AUTHENTICATED_REMEMBERED') || false === $securityContext->isGranted(['ROLE_PAST_PROJECTS'])) {
-            return $this->redirectToRoute('site_index');
-        }
-
-        $entityManager = $this
-            ->getDoctrine()
-            ->getManager();
-
-        $projects = $entityManager
-            ->getRepository('ProjectBundle:Project')
-            ->findBy([
-                'archived' => true
-            ]);
-
-
-        return [
-            'projects' => $projects
-        ];
-    }
-
     /**
      * @Route(
      *     "/projects",
