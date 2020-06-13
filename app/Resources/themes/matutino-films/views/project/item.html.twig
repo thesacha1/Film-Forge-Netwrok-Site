@@ -62,6 +62,19 @@
                             <span>view imdb</span>
                         </a>
                     {% endif %}
+
+                    {% if project.getPartners()|length > 0 %}
+                        <h6 style="background-color: #232323;padding: 10px;">Partners</h6>
+                        {% for partner in project.getPartners() %}
+                            {% if partner.website is not null %}
+                            <a href="{{ path(partner.website) }}" target="_blank">
+                            {% endif %}
+                                <img src="{{ vich_uploader_asset(partner, 'logoImage') }}" />
+                            {% if partner is not null %}
+                            </a>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
                 </div>
                 <div class="col-md-9">
                     <div class="details">
@@ -598,6 +611,30 @@
                                         <td>{{ printedFilmFormat|join(' | ') }}</td>
                                     </tr>
                                     {% endif %}
+                                </table>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            {% endif %}
+
+            {% if documents|length > 0 %}
+
+                <div class="col-md-12 col-lg-12 people">
+                    <div class="details">
+                        <ul class="list-unstyled">
+                            <li class="detail detail-writer">
+                                <a id="document"></a>
+                                <span class="text-muted d-block d-sm-block detail-label">Documents</span>
+                                <table class="table table-technical table-hover table-condensed">
+                                    {% for document in documents %}
+                                        <tr>
+                                            <td>{{ document.title }}</td>
+                                            <td>{{ document.created|date('d/m/Y') }}</td>
+                                            <td><a href="{{ path('document_protected_download', {'slug': document.slug}) }}">Download<a/></td>
+                                        </tr>
+                                    {% endfor %}
                                 </table>
                             </li>
                         </ul>

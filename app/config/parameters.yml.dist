@@ -26,6 +26,7 @@ parameters:
     secret.symfony: 8b2574f76b48f8393ecf2facb1057a83265b095b
     secret.session: 4A5B13A835604EC69EE6616919CA0194
     secret.database: 5338D3A6A92C44988669CEDF80851223
+    secret.document: 7B498D8948DD45E09835E5E0C031DB4D
     email.from.address: notifications@matutinofilms.com
     email.from.name: 'Matutino Films'
     google.analytics.code: UA-108104141-1

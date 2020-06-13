@@ -11,6 +11,7 @@ use Sonata\AdminBundle\Show\ShowMapper;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class ProjectPartnerAdmin extends AbstractAdmin
 {
@@ -26,28 +27,14 @@ class ProjectPartnerAdmin extends AbstractAdmin
        // $collection->add('move', $this->getRouterIdParameter().'/move/{position}');
     }
 
-
-    /**
-     * @param DatagridMapper $datagridMapper
-     */
-//    protected function configureDatagridFilters(DatagridMapper $datagridMapper)
-//    {
-//        $datagridMapper
-//            ->add('user')
-//            ->add('project')
-//            ->add('position')
-//        ;
-//    }
-
     /**
      * @param ListMapper $listMapper
      */
     protected function configureListFields(ListMapper $listMapper)
     {
         $listMapper
+            ->add('logo', 'partner_logo')
             ->add('label')
-            ->add('website')
-            ->add('email')
             ->add('enabled')
             ->add('_action', null, array(
                 'actions' => array(
@@ -64,10 +51,13 @@ class ProjectPartnerAdmin extends AbstractAdmin
     {
         $formMapper
             ->add('label')
+            ->add('logoImage', VichImageType::class, [
+                'required' => false,
+                'allow_delete' => true
+            ])
             ->add('website')
             ->add('email')
             ->add('enabled')
-            ->add('projects')
         ;
     }
 
@@ -78,6 +68,7 @@ class ProjectPartnerAdmin extends AbstractAdmin
     {
         $showMapper
             ->add('label')
+            ->add('logoImage', VichImageType::class)
             ->add('website')
             ->add('email')
             ->add('enabled')

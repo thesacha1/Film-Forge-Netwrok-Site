@@ -64,6 +64,14 @@ class SiteService
 
     }
 
+    /**
+     * @return Site|object|null
+     */
+    public function getModel()
+    {
+        return $this->site;
+    }
+
     public function maintenanceEnabled()
     {
         return $this->site->getMaintenanceMode();
@@ -109,6 +117,9 @@ class SiteService
         return $this->uri;
     }
 
+    /**
+     * @return Site|object|null
+     */
     public function getSite()
     {
         return $this->site;

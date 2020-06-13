@@ -267,7 +267,7 @@ class SiteAdminController extends BaseCRUDController
                         true === $headerImage5Enabled) {
                         $headerImages = [];
 
-                        $headerImagePath = $this->container->getParameter('kernel.root_dir') . '/../web/img/site/' . $submittedObject->getSlug() . '/';
+                        $headerImagePath = $this->container->getParameter('kernel.root_dir') . '/Resources/site/' . $submittedObject->getSlug() . '/header/';
 
                         if (true === $headerImage1Enabled) {
                             $headerImage1Name = 'header-1.' . $headerImage1->getClientOriginalExtension();

@@ -32,7 +32,8 @@ sudo ${APP_PATH}bin/console cache:clear --env=dev;
 sudo ${APP_PATH}bin/console cache:warmup --env=dev;
 
 # Set permissions
-sudo chmod -R 777 ${APP_PATH}var/cache/ ${APP_PATH}var/sessions/ ${APP_PATH}var/logs/;
+chown -R ubuntu:www-data ${APP_PATH}var/cache/ ${APP_PATH}var/sessions/ ${APP_PATH}var/logs/;
+chmod -R 777 ${APP_PATH}var/cache/ ${APP_PATH}var/sessions/ ${APP_PATH}var/logs/;
 
-# Set ownership
-#chown -R root:root var/sessions/*
+chown -R ubuntu:www-data ${APP_PATH}app/Resources/*;
+chmod 777 -R ${APP_PATH}app/Resources/*;

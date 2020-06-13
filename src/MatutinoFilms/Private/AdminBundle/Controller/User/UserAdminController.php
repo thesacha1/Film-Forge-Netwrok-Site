@@ -6,18 +6,21 @@ use MatutinoFilms\AdminBundle\Controller\BaseCRUDController;
 use MatutinoFilms\SystemBundle\Api\IMDB;
 use MatutinoFilms\UserBundle\Entity\User;
 use MatutinoFilms\UserBundle\Entity\Video;
-use MatutinoFilms\UserBundle\MetaData\VideoTypeMetaData;
+use MatutinoFilms\SystemBundle\MetaData\VideoTypeMetaData;
 use Sonata\AdminBundle\Exception\LockException;
 use Sonata\AdminBundle\Exception\ModelManagerException;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Form\Form;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\File\Exception\AccessDeniedException;
-use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * Class UserAdminController
+ * @package MatutinoFilms\AdminBundle\Controller\User
+ */
 class UserAdminController extends BaseCRUDController
 {
 

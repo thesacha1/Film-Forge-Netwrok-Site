@@ -21,17 +21,16 @@
 /vendor/
 
 # Assets and user uploads
-/web/*
+/web/assets
+/web/bundles
+/web/css
+/web/js
+/web/theme
+/web/vendors
 !/web/.htaccess
 !/web/app.php
 !/web/app_dev.php
 !/web/robots.txt
-!/web/img/people/
-/web/img/people/*
-!/web/img/projects/
-/web/img/projects/*
-!/web/img/videos/
-/web/img/videos/*
 
 # PHPUnit
 /app/phpunit.xml

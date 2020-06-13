@@ -149,6 +149,15 @@ class SiteAdmin extends AbstractAdmin
                 ])
             ->end()
             ->end()
+            ->tab('Landing Page')
+                ->add('landingPageProjectEnabled', CheckboxType::class, [
+                    'required' => false
+                ])
+                ->add('landingPageProject', null, [
+                    'required' => false
+                ])
+            ->end()
+            ->end()
             ->tab('Contact')
                 ->with('Address')
                     ->add('address', 'sonata_simple_formatter_type', [

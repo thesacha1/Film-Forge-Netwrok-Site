@@ -41,7 +41,7 @@ twig:
         - 'SonataCoreBundle:Form:datepicker.html.twig'
     globals:
         google_analytics_code: '%google.analytics.code%'
-        site: "@mf.site.service.site"
+        site: "@ff.service.site"
     #paths:
     #    '%kernel.project_dir%/app/Resources/themes/matutinothemes': 'matutinofilms'
 
@@ -128,6 +128,9 @@ vich_uploader:
         project_placeholder:
             uri_prefix: '/img/projects/placeholder'
             upload_destination: '%kernel.root_dir%/../web/img/projects/placeholder'
+        partner_logo:
+            uri_prefix: '/img/partner'
+            upload_destination: '%kernel.root_dir%/../web/img/partner'
         user_avatar:
             uri_prefix: '/img/people'
             upload_destination: '%kernel.root_dir%/../web/img/people'

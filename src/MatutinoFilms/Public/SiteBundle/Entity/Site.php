@@ -563,6 +563,31 @@ class Site
     protected $projects;
 
     /**
+     * @ORM\ManyToOne(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
+     *     cascade={"persist"},
+     *     fetch="EAGER"
+     * )
+     * @ORM\JoinColumn(
+     *     name="`landing_page_project`",
+     *     referencedColumnName="`id`"
+     * )
+     */
+    protected $landingPageProject;
+
+    /**
+     * @ORM\Column(
+     *     name="`landing_page_project_enabled`",
+     *     type="boolean",
+     *     options={
+     *          "default": false
+     *     },
+     *     nullable=true
+     * )
+     */
+    protected $landingPageProjectEnabled = false;
+
+    /**
      * @ORM\Column(
      *     name="`updated`",
      *     type="datetime"
@@ -1157,6 +1182,7 @@ class Site
 
     /**
      * @param File $logoImage
+     * @throws \Exception
      */
     public function setLogoImage(File $logoImage = null)
     {
@@ -1408,7 +1434,8 @@ class Site
     }
 
     /**
-     * @return mixed
+     * @return \ArrayIterator|\Traversable
+     * @throws \Exception
      */
     public function getHeaderImages()
     {
@@ -1436,7 +1463,9 @@ class Site
     }
 
     /**
-     * @param mixed $headerImages
+     * @param $position
+     * @return mixed
+     * @throws \Exception
      */
     public function getHeaderImage($position)
     {
@@ -1477,6 +1506,38 @@ class Site
     public function setFooterEnabled($footerEnabled)
     {
         $this->footerEnabled = $footerEnabled;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getLandingPageProject()
+    {
+        return $this->landingPageProject;
+    }
+
+    /**
+     * @param mixed $landingPageProject
+     */
+    public function setLandingPageProject($landingPageProject)
+    {
+        $this->landingPageProject = $landingPageProject;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isLandingPageProjectEnabled()
+    {
+        return $this->landingPageProjectEnabled;
+    }
+
+    /**
+     * @param bool $landingPageProjectEnabled
+     */
+    public function setLandingPageProjectEnabled($landingPageProjectEnabled)
+    {
+        $this->landingPageProjectEnabled = $landingPageProjectEnabled;
     }
 
 

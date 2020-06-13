@@ -3,7 +3,7 @@
 namespace MatutinoFilms\AdminBundle\Admin\User;
 
 use MatutinoFilms\UserBundle\MetaData\VideoSourceMetaData;
-use MatutinoFilms\UserBundle\MetaData\VideoTypeMetaData;
+use MatutinoFilms\SystemBundle\MetaData\VideoTypeMetaData;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;

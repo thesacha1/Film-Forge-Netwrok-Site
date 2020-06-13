@@ -52,4 +52,39 @@ class DocumentRepository extends EntityRepository
         // Return data
         return $data;
     }
+
+    /**
+     * @param Project $project
+     * @return mixed
+     * @throws Query\QueryException
+     */
+    public function getProjectDocuments(Project $project)
+    {
+        // Create query builder
+        $queryBuilder = $this->createQueryBuilder('d');
+
+        // Start Criteria
+        $criteria = Criteria::create();
+
+        // Add active condition
+        $criteria->where(Criteria::expr()->eq('d.active', true));
+
+        // Add user condition
+        $criteria->where(Criteria::expr()->eq('d.project', $project));
+
+        // Add criteria to Query Builder
+        $queryBuilder->addCriteria($criteria);
+
+        // Add position condition
+        $queryBuilder->orderBy('d.created', 'ASC');
+
+        // Create Query
+        $query = $queryBuilder->getQuery();
+
+        // Get object list
+        $data = $query->getResult(Query::HYDRATE_OBJECT);
+
+        // Return data
+        return $data;
+    }
 }

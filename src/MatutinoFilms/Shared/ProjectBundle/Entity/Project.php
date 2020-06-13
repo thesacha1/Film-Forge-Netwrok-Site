@@ -1248,6 +1248,7 @@ class Project
 
     /**
      * @param File $posterImage
+     * @throws \Exception
      */
     public function setPosterImage(File $posterImage = null)
     {
@@ -1300,6 +1301,7 @@ class Project
 
     /**
      * @param File $videoPlaceholderImage
+     * @throws \Exception
      */
     public function setVideoPlaceholderImage(File $videoPlaceholderImage)
     {
@@ -2651,5 +2653,21 @@ class Project
     public function setSoundMix($soundMix)
     {
         $this->soundMix = $soundMix;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getLandingPageProject()
+    {
+        return $this->landingPageProject;
+    }
+
+    /**
+     * @param mixed $landingPageProject
+     */
+    public function setLandingPageProject($landingPageProject)
+    {
+        $this->landingPageProject = $landingPageProject;
     }
 }

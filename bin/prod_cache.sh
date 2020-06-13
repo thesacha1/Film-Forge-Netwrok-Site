@@ -28,10 +28,11 @@ ${APP_PATH}bin/console cache:clear --env=prod;
 ${APP_PATH}bin/console cache:warmup --env=prod;
 
 # Set permissions
+chown -R ubuntu:www-data ${APP_PATH}var/cache/ ${APP_PATH}var/sessions/ ${APP_PATH}var/logs/;
 chmod -R 777 ${APP_PATH}var/cache/ ${APP_PATH}var/sessions/ ${APP_PATH}var/logs/;
 
-chown -R root:www-data ${APP_PATH}web/img;
-chmod 777 ${APP_PATH}web/img/site ${APP_PATH}web/img/site/* ${APP_PATH}web/img/people ${APP_PATH}web/img/projects ${APP_PATH}web/img/videos ;
+chown -R ubuntu:www-data ${APP_PATH}app/Resources/*;
+chmod 777 -R ${APP_PATH}app/Resources/*;
 
 # Set ownership
 #chown -R root:root var/sessions/*

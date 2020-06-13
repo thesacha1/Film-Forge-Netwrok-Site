@@ -1,18 +1,14 @@
 services:
-    mf_site.twig.inflector_extension:
+    ff.site.twig.inflector_extension.site:
         class: 'MatutinoFilms\SiteBundle\Twig\InflectorExtension'
         public: false
         tags:
             - { name: 'twig.extension' }
-
-    #mf_site.twig.extension.site:
-    #    class: 'MatutinoFilms\SiteBundle\Twig\SiteExtension'
-    #    public: false
-    #    arguments:
-    #        $request: '@request_stack'
-    #        $session: '@session'
-    #        $siteService: '@mf.site.service.site'
-    #        $sessionKey: '%secret.session%'
-    #    tags:
-    #        - { name: 'twig.extension' }
+#    ff.site.twig.extension.site:
+#        class: 'MatutinoFilms\SiteBundle\Twig\SiteExtension'
+#        public: false
+#        arguments:
+#            $request: '@request_stack'
+#        tags:
+#            - { name: 'twig.extension' }
 

@@ -1,12 +1,14 @@
 <?php
-
 namespace MatutinoFilms\SiteBundle\Controller;
 
+use Doctrine\ORM\EntityManagerInterface;
 use MatutinoFilms\ProjectBundle\Entity\Project;
 use MatutinoFilms\ProjectBundle\Entity\ProjectPartner;
+use MatutinoFilms\SiteBundle\Service\SiteService;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -18,10 +20,12 @@ class SiteController extends Controller
      *     "/protected/login",
      *     name="site_protected_login"
      * )
+     * @param Request $request
+     * @return RedirectResponse
      */
     public function protectedLoginAction(Request $request)
     {
-        $site = $this->get('mf.site.service.site');
+        $site = $this->get('ff.service.site');
 
         if (false === $site->checkPassword($request->request->get('password'))) {
             $this->get('session')->getFlashBag()->add('error', 'Invalid Password');
@@ -29,11 +33,14 @@ class SiteController extends Controller
 
         return $this->redirectToRoute('site_index');
     }
+
     /**
      * @Route(
      *     "/protected/logout",
      *     name="site_protected_logout"
      * )
+     * @param Request $request
+     * @return RedirectResponse
      */
     public function protectedLogoutAction(Request $request)
     {
@@ -43,6 +50,39 @@ class SiteController extends Controller
 
         return $this->redirectToRoute('site_index');
 
+    }
+
+    /**
+     * @Template(
+     *     template="views/site/landing.html.twig"
+     * )
+     */
+    public function landingPageAction()
+    {
+        $siteService = $this->get('ff.service.site');
+        $site = $siteService->getSite();
+
+        $entityManager = $this->getDoctrine()->getManager();
+
+        $filters = $entityManager
+            ->getRepository('ProjectBundle:ProjectStatus')
+            ->findBy([
+                'enabled' => true
+            ]);
+
+        /** @var Project $project */
+        $project = $site->getLandingPageProject();
+
+        $video = [
+            'type' => $project->getVideoType(),
+            'code' => $project->getCode()
+        ];
+
+        return [
+            'filters' => $filters,
+            'project' => $project,
+            'video' => $video
+        ];
     }
 
     /**
@@ -64,97 +104,85 @@ class SiteController extends Controller
      */
     public function indexAction(Request $request)
     {
-       /* try {*/
-            $entityManager = $this->getDoctrine()->getManager();
+        /** @var EntityManagerInterface $entityManager */
+        $entityManager = $this->getDoctrine()->getManager();
 
-            $projects = $entityManager
-                ->getRepository('ProjectBundle:Project')
-                ->getProjects([
-                    'private' => false,
-                    'archived' => false,
-                    'enabled' => true,
-                    'feature' => true
-                ]);
+        /** @var SiteService $site */
+        $site = $this->get('ff.service.site');
 
-            $partners = [];
-            $partnerObjects = $entityManager->getRepository('ProjectBundle:ProjectPartner')->findBy([
+        // Is landing page enabled
+        $landingPageVideo = null;
+        if (true == $site->getModel()->isLandingPageProjectEnabled()) {
+            /** @var Project $landingPageProject */
+            $landingPageProject = $site->getModel()->getLandingPageProject();
+            $landingPageVideo = [
+                'title' => $landingPageProject->getTitle(),
+                'url' => $this->generateUrl('project_item', ['slug' => $landingPageProject->getSlug()]),
+                'type' => $landingPageProject->getVideoType(),
+                'code' => $landingPageProject->getCode(),
+                'placeholder' => $landingPageProject->getVideoPlaceholderImage(),
+            ];
+        }
+
+        // Get projects
+        $projects = $entityManager
+            ->getRepository('ProjectBundle:Project')
+            ->getProjects([
+                'private' => false,
+                'archived' => false,
+                'enabled' => true,
+            ]);
+
+        $partners = [];
+        $partnerObjects = $entityManager->getRepository('ProjectBundle:ProjectPartner')->findBy([
+            'enabled' => true
+        ]);
+
+        /** @var ProjectPartner $partner */
+        foreach ($partnerObjects as $partner) {
+            if (false === array_key_exists($partner->getSlug(), $partners)) {
+                $partners[$partner->getSlug()] = $partner;
+            }
+        }
+
+        $filterIds = [];
+
+        /** @var Project $project */
+        foreach($projects as $project) {
+            foreach($project->getDetailIds('status') as $id) {
+                $filterIds[$id] = $id;
+
+            }
+        }
+
+        array_unique($filterIds);
+        ksort($filterIds);
+
+        $filters = $entityManager
+            ->getRepository('ProjectBundle:ProjectStatus')
+            ->findBy([
                 'enabled' => true
             ]);
-            /** @var ProjectPartner $partner */
-            foreach ($partnerObjects as $partner) {
-                if (false === array_key_exists($partner->getSlug(), $partners)) {
-                    $partners[$partner->getSlug()] = $partner;
-                }
-            }
-
-            $filterIds = [];
-
-            /** @var Project $project */
-            foreach($projects as $project) {
-                /*if ($project->getPartners()->count() > 0) {
-                    /** @var ProjectPartner $partner */
-                    /*foreach ($project->getPartners() as $partner) {
-                        if (false === array_key_exists($partner->getSlug(), $partners)) {
-                            $partners[$partner->getSlug()] = $partner;
-                        }
-                    }
-
-                }*/
-                foreach($project->getDetailIds('status') as $id) {
-                    $filterIds[$id] = $id;
-
-                }
-            }
-
-            array_unique($filterIds);
-            ksort($filterIds);
-
-    //         $object = $entityManager
-    //             ->getRepository('ProjectBundle:Project:ProjectStatus')
-    //             ->findOneBy([
-    //                 'slug' => $slug
-    //             ]);
-
-            $filters = $entityManager
-                ->getRepository('ProjectBundle:ProjectStatus')
-                ->findBy([
-                    'enabled' => true
-                ]);
 
 
-            /*$site = $this->get('mf.site.service.site');
-            if (true === $site->getSite()->getPasswordEnabled()) {
-                exit('password required');
-            }*/
+        $projectsFeatured = $entityManager
+            ->getRepository('ProjectBundle:Project')
+            ->getProjects([
+                'feature' => true,
+                'private' => false,
+                'archived' => false,
+                'enabled' => true,
+            ]);
 
-
-/*            $network = $entityManager->getRepository('SiteBundle:Network')->find(1);
-
-            $site = $this->get('mf.site.service.site');
-            $host = $request->getHost();
-            if ($site->getHost() !== $network->getDefaultSite()->getUrl()) {
-                return $this->redirect($network->getDefaultSite()->getUrl());
-            }*/
-
-            $projectsFeatured = $entityManager
-                ->getRepository('ProjectBundle:Project')
-                ->getProjects([
-                    'feature' => true,
-                    'private' => false,
-                    'archived' => false,
-                    'enabled' => true,
-                ]);
-
-            return [
-                'partners' => $partners,
-                'projects' => $projects,
-                'featured' => $projectsFeatured,
-                'filters' => $filters,
-                'filter_ids' => $filterIds,
-            ];
-       /* } catch (\Exception $e) {
-            throw new NotFoundHttpException($e->getMessage());
-        }*/
+        return [
+            'partners' => $partners,
+            'projects' => $projects,
+            'featured' => $projectsFeatured,
+            'filters' => $filters,
+            'filter_ids' => $filterIds,
+            'site' => $site,
+            'landing_page_video' => $landingPageVideo
+        ];
     }
 
     /**
@@ -203,7 +231,7 @@ class SiteController extends Controller
         $entityManager = $this->getDoctrine()->getManager();
 
         $network = $entityManager->getRepository('SiteBundle:Network')->find(1);
-        $site = $this->get('mf.site.service.site');
+        $site = $this->get('ff.service.site');
 
         $privacyPolicy = $network->getPrivacyPolicy();
         $privacyPolicy = str_replace('%siteTitle%', $site->getSite()->getTitle(), $privacyPolicy);
