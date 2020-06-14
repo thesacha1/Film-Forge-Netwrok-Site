@@ -1,13 +1,16 @@
 <?php
 namespace MatutinoFilms\UserBundle\Twig;
 
-use Doctrine\ORM\EntityManagerInterface;
 use Kayue\EssenceBundle\Essence\Essence;
+use MatutinoFilms\SystemBundle\MetaData\VideoSourceMetaData;
+use MatutinoFilms\SystemBundle\MetaData\VideoTypeMetaData;
 use MatutinoFilms\UserBundle\Entity\Video;
-use MatutinoFilms\UserBundle\MetaData\VideoSourceMetaData;
-use MatutinoFilms\UserBundle\MetaData\VideoTypeMetaData;
 use Twig_Environment;
 
+/**
+ * Class VideoExtension
+ * @package MatutinoFilms\UserBundle\Twig
+ */
 class VideoExtension extends \Twig_Extension
 {
     /*
@@ -68,15 +71,13 @@ class VideoExtension extends \Twig_Extension
                 #$url = 'http://www.imdb.com/title/' . $video->getImdb() . '/videoplayer/' . $video->getCode() . '/';
                 return $url;
                 break;
-            case VideoTypeMetaData::VIDEO_TYPE_YOUTUBE:
-                return null;
-                break;
             case VideoTypeMetaData::VIDEO_TYPE_VIMEO:
                 $url = 'https://vimeo.com/' . $video->getCode();
                 #$url = 'https://player.vimeo.com/video/' . $video.getCode() . '?autoplay=&amp;portrait=0&amp;title=0&amp;byline=0';
                 #return '<iframe class="img-thumbnail img-fluid" allowfullscreen="" frameborder="0" src="https://player.vimeo.com/video/' . $video.getCode() . '?autoplay=&amp;portrait=0&amp;title=0&amp;byline=0"></iframe>';
                 return $url;
                 break;
+            case VideoTypeMetaData::VIDEO_TYPE_YOUTUBE:
             default:
                 return null;
                 break;
@@ -120,7 +121,6 @@ class VideoExtension extends \Twig_Extension
                         break;
                         break;
                     case 'youtube':
-                        break;
                     case 'tmbd':
                         break;
                 }
