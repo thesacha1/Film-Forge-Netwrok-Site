@@ -10,6 +10,7 @@
         'assets/js/bootstrap.min.js'
         'assets/js/player.js'
         'assets/js/site.js'
+        'assets/js/filtr.js'
     %}
         <script type="text/javascript" src="{{ asset_url }}"></script>
     {% endjavascripts %}
@@ -17,33 +18,33 @@
 
 {% block body %}
 
-    {% if partners|length > 0 %}
-        <div class="section-partner">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col section-heading text-center">
-                        <h6 class="d-none d-sm-block">Partner Projects</h6>
-                        <h6 class="d-block d-sm-none">Partner Projects</h6>
-                        <div class="partner-logos">
-                            {% for partner in partners %}
-                                <a class="partner-link" href="{{ path('project_partner', {'slug': partner.getSlug()}) }}">
-                                    <img class="partner-logo" src="{{ asset('img/partner/' ~ partner.getLogo()) }}" alt="{{ partner.getLabel() }}">
-                                </a>
-                            {% endfor %}
-                        </div>
+{% if partners|length > 0 %}
+    <div class="section-partner">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col section-heading text-center">
+                    <h6 class="d-none d-sm-block">Partner Projects</h6>
+                    <h6 class="d-block d-sm-none">Partner Projects</h6>
+                    <div class="partner-logos">
+                        {% for partner in partners %}
+                            <a class="partner-link" href="{{ path('project_partner', {'slug': partner.getSlug()}) }}">
+                                <img class="partner-logo" src="{{ asset('img/partner/' ~ partner.getLogo()) }}" alt="{{ partner.getLabel() }}">
+                            </a>
+                        {% endfor %}
                     </div>
                 </div>
             </div>
         </div>
-    {% endif %}
+    </div>
+{% endif %}
 
     <div class="project-list" id="filters">
-        <div class="container">
-            <div class="row">
-                <div class="col section-heading">
-                    <h1>Titles</h1></div>
-            </div>
-        </div>
+{#        <div class="container">#}
+{#            <div class="row">#}
+{#                <div class="col section-heading">#}
+{#                    <h1>Titles</h1></div>#}
+{#            </div>#}
+{#        </div>#}
 
         <div class="container">
 
@@ -57,21 +58,12 @@
 
                         {% for filter in filters %}
                             {% if filter.getId() in filter_ids %}
-                                {#<span {% if slug is not null and filter.getSlug() == slug %} class="active"{% endif %} data-filter="{{ filter.getId() }}">{{ filter.getLabel() }}</span>#}
                                 <span data-filter="{{ filter.getId() }}">{{ filter.getLabel() }}</span>
                             {% endif %}
                         {% endfor %}
                     </div>
                 </div>
             </div>
-
-            {#{% if is_mobile() == true %}
-            <div class="row mb-1">
-                <div class="col-md-12">
-                    <div class="w-100 d-block text-center pb-1 text-capitalize" style="border-bottom: 1px dotted grey;">Click image to read more</div>
-                </div>
-            </div>
-            {% endif %}#}
 
             <div class="row filtr-container">
                 {% for project in projects %}
