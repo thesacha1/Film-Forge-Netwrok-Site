@@ -140,7 +140,7 @@ class Document
      *          "application/x-7z-compressed",
      *          "image/tiff",
      *      },
-     *      maxSize="1M"
+     *      maxSize="3M"
      * )
      * @Vich\UploadableField(
      *     mapping="project_document",
