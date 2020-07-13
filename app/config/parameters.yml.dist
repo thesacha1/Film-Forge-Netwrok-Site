@@ -12,10 +12,10 @@ parameters:
     default.locale: en
     active_theme: matutino-films
     database.default_connection: matutino_films
-    database.matutino_films.host: film-forge.c1mct29h6cdl.ap-southeast-2.rds.amazonaws.com
+    database.matutino_films.host: film-forge-prod.c1mct29h6cdl.ap-southeast-2.rds.amazonaws.com
     database.matutino_films.port: 3306
-    database.matutino_films.name: film_forge_matutino_films
-    database.matutino_films.user: filmforge-matutinofilms
+    database.matutino_films.name: film_forge_prod
+    database.matutino_films.user: film-forge-prod
     database.matutino_films.password: i8Pg2P8k64rCrW91eBua
     mailer.transport: smtp
     mailer.host: 127.0.0.1
