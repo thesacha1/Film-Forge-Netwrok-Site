@@ -20,15 +20,15 @@ class VideoSourceMetaData
 
     public static $videoTypes = [
         self::VIDEO_TYPE_TMDB => self::VIDEO_TYPE_TMDB_LABEL,
-        self::VIDEO_TYPE_IMDB => self::VIDEO_TYPE_IMDB_LABEL,
+//        self::VIDEO_TYPE_IMDB => self::VIDEO_TYPE_IMDB_LABEL,
         self::VIDEO_TYPE_VIMEO => self::VIDEO_TYPE_VIMEO_LABEL,
-        self::VIDEO_TYPE_VIMEO => self::VIDEO_TYPE_YOUTUBE_LABEL,
+        self::VIDEO_TYPE_YOUTUBE => self::VIDEO_TYPE_YOUTUBE_LABEL,
         self::VIDEO_TYPE_MP4 => self::VIDEO_TYPE_MP4_LABEL,
     ];
 
     public static $videoTypeOptions = [
         self::VIDEO_TYPE_TMDB_LABEL => self::VIDEO_TYPE_TMDB,
-        self::VIDEO_TYPE_IMDB_LABEL => self::VIDEO_TYPE_IMDB,
+//        self::VIDEO_TYPE_IMDB_LABEL => self::VIDEO_TYPE_IMDB,
         self::VIDEO_TYPE_VIMEO_LABEL => self::VIDEO_TYPE_VIMEO,
         self::VIDEO_TYPE_YOUTUBE_LABEL => self::VIDEO_TYPE_YOUTUBE,
         self::VIDEO_TYPE_MP4_LABEL => self::VIDEO_TYPE_MP4,

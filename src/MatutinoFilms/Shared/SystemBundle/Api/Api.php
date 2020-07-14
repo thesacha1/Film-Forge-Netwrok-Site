@@ -100,7 +100,7 @@ class Api
      */
     private function doRequest()
     {
-        var_dump($this->endPoint);exit;
+
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $this->endPoint);
         curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-type: application/json')); // Assuming you're requesting JSON

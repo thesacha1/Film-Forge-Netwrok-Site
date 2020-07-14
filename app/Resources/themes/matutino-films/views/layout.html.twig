@@ -67,6 +67,10 @@
     {% set metaRobots = site.site.getMetaRobots() %}
 {% endif %}
 
+{% if sticky_footer is not defined %}
+    {% set sticky_footer = false %}
+{% endif %}
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -198,7 +202,7 @@
         {% endif %}
 
         {% if site.site.getFooterEnabled() == true %}
-            {% include 'views/template/section/s-footer.html.twig' %}
+            {% include 'views/template/section/s-footer.html.twig' with {'sticky_footer': sticky_footer} %}
         {% endif %}
 
 

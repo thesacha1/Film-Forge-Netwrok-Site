@@ -62,7 +62,9 @@
         "vmelnik/doctrine-encrypt-bundle": "dev-master",
         "kayue/kayue-essence-bundle": "dev-master",
         "essence/essence": "dev-master",
-        "suncat/mobile-detect-bundle": "1.0.*"
+        "suncat/mobile-detect-bundle": "1.0.*",
+        "ext-json": "*",
+        "ext-curl": "*"
     },
     "require-dev": {
         "sensio/generator-bundle": "^3.0",

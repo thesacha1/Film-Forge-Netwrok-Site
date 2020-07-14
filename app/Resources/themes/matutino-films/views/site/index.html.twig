@@ -23,8 +23,8 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="col section-heading text-center">
-                    <h6 class="d-none d-sm-block">Partner Projects</h6>
-                    <h6 class="d-block d-sm-none">Partner Projects</h6>
+                    <h6 class="d-none d-sm-block">Partner Titles</h6>
+                    <h6 class="d-block d-sm-none">Partner Titles</h6>
                     <div class="partner-logos">
                         {% for partner in partners %}
                             <a class="partner-link" href="{{ path('project_partner', {'slug': partner.getSlug()}) }}">
@@ -52,7 +52,7 @@
                 <div class="col-md-12">
                     <div class="filtr-controls">
                     <span class="text-uppercase text-muted">
-                        <strong>Status: </strong>
+                        <strong>Our Titles: </strong>
                     </span>
                         <span class="active" data-filter="all">ALL</span>
 

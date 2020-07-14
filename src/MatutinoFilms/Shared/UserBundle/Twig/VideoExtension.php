@@ -136,14 +136,17 @@ class VideoExtension extends \Twig_Extension
     {
         $url = null;
 
-        switch($video->getType()) {
+        switch($video->getType())
+        {
             case VideoTypeMetaData::VIDEO_TYPE_IMAGE:
                 return '<img class="img-thumbnail img-fluid" src="/img/videos/' . $video->getImage() . '" />';
                 break;
 
             case VideoTypeMetaData::VIDEO_TYPE_VIDEO:
 
-                switch ($video->getPlugin()) {
+                switch ($video->getPlugin())
+                {
+
                     case VideoSourceMetaData::VIDEO_TYPE_YOUTUBE:
 
                         $plugin = $video->getPlugin();
@@ -242,11 +245,44 @@ class VideoExtension extends \Twig_Extension
                             ])
                         ];
                         break;
+
+                    case VideoSourceMetaData::VIDEO_TYPE_IMDB:
+
+                        $plugin = 'imdb';
+                        $url = $video->getCode();
+                        $type = 'video/' . $plugin;
+
+                        $parameters = [
+                            'container' => [
+                                'height' => '200px',
+                                'width' => '350px',
+                            ],
+                            'id' => $video->getId() . '-' . $video->getSlug(),
+                            'height' => '100%',
+                            'width' => '100%',
+                            'controls' => true,
+                            'preload' => 'auto',
+                            'poster' => '/img/videos/' . $video->getImage(),
+                            'url' => $url,
+                            'type' => $type,
+                            'data' => json_encode([
+                                'sources' => [
+                                    [
+                                        'type' => $type,
+                                        'src' => $url
+                                    ]
+                                ]
+                            ])
+                        ];
+
+                        return $env->render( 'views/template/partials/video/video.imdb.html.twig', $parameters);
+
+                        break;
                 }
 
                 #dump($parameters);
 
-                return $env->render( "views/template/partials/video/video.html.twig", $parameters);
+                return $env->render( 'views/template/partials/video/video.html.twig', $parameters);
                 break;
         }
 
