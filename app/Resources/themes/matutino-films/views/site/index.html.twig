@@ -101,30 +101,27 @@
 {% block jquery_foot %}
     {% if landing_page_video is not null %}
         $('#c-modal-landing-video').modal('show');
+
+        {% if landing_page_video.type == 'vimeo' %}
+        var width = (screen.width / 100) * 75;
+        var height = (screen.height / 100) * 75;
+
+        var player = new Vimeo.Player('{{ landing_page_video.code }}', {
+            id: {{ landing_page_video.code }},
+            width: width,
+            height: height,
+            loop: false,
+            controls: true,
+            autoplay: true
+        });
+
+        player.on('ended', function(data) {
+            $('#c-modal-landing-video').modal('hide');
+        });
+
+        $('#c-modal-landing-video').on('hide.bs.modal', function (e) {
+            player.pause();
+        })
+        {% endif %}
     {% endif %}
-{#    {% if landing_page_video is not null %}#}
-{#        $('#c-modal-landing-video').modal('show');#}
-
-{#        {% if landing_page_video.type == 'vimeo' %}#}
-{#        var width = (screen.width / 100) * 75;#}
-{#        var height = (screen.height / 100) * 75;#}
-
-{#        var player = new Vimeo.Player('{{ landing_page_video.code }}', {#}
-{#            id: {{ landing_page_video.code }},#}
-{#            width: width,#}
-{#            height: height,#}
-{#            loop: false,#}
-{#            controls: true,#}
-{#            autoplay: true#}
-{#        });#}
-
-{#        player.on('ended', function(data) {#}
-{#            $('#c-modal-landing-video').modal('hide');#}
-{#        });#}
-
-{#        $('#c-modal-landing-video').on('hide.bs.modal', function (e) {#}
-{#            player.pause();#}
-{#        })#}
-{#        {% endif %}#}
-{#    {% endif %}#}
 {% endblock jquery_foot %}

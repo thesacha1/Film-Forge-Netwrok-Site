@@ -7,9 +7,7 @@
             </div>
             <div class="modal-body">
                 {% if video.type == 'vimeo' %}
-{#                    <div id="{{ video.code }}" style="height: 320px;"></div>#}
-                    <div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/{{ video.code }}?autoplay=1&title=0&byline=0&portrait=0&autoplay=1" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-                    <script src="https://player.vimeo.com/api/player.js"></script>
+                    <div id="{{ video.code }}" style="height: 320px;"></div>
                 {% endif %}
                 <p><a href="{{ video.url }}" class="btn btn-block btn-sm text-light border rounded" style="border-color: #464646 !important;background-color: #191919;padding: 5px;text-decoration: none;margin-top: 10px;">View Project</a></p>
             </div>
