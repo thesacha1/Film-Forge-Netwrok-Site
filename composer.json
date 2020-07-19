@@ -26,7 +26,7 @@
         ]
     },
     "require": {
-        "php": "^5.4 || ^7.0",
+        "php": "^5.3 || ^7.0",
         "sensio/distribution-bundle": "^5.0.19",
         "sensio/framework-extra-bundle": "^3.0.2",
         "sonata-project/admin-bundle": "3.37.0",
@@ -50,7 +50,7 @@
         "friendsofsymfony/user-bundle": "~2.0@dev",
         "gedmo/doctrine-extensions": "~2.3.1",
         "incenteev/composer-parameter-handler": "^2.0",
-        "jms/di-extra-bundle": "dev-master",
+        "jms/di-extra-bundle": "1.9.2",
         "liip/theme-bundle": "1.4.6",
         "nelmio/api-doc-bundle": "^2.13",
         "nesbot/carbon": "*",
@@ -62,9 +62,7 @@
         "vmelnik/doctrine-encrypt-bundle": "dev-master",
         "kayue/kayue-essence-bundle": "dev-master",
         "essence/essence": "dev-master",
-        "suncat/mobile-detect-bundle": "1.0.*",
-        "ext-json": "*",
-        "ext-curl": "*"
+        "suncat/mobile-detect-bundle": "1.0.*"
     },
     "require-dev": {
         "sensio/generator-bundle": "^3.0",
