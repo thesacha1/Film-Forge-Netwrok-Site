@@ -39,9 +39,6 @@
 # Build data
 /build/
 
-# Composer
-composer.lock
-
 # Backup entities generated with doctrine:generate:entities command
 **/Entity/*~
 
