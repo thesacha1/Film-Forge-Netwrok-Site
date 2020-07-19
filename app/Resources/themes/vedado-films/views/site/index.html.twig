@@ -99,6 +99,7 @@
 {% endblock body %}
 
 {% block jquery_foot %}
+    $(document).ready(function() {
     {% if landing_page_video is not null %}
         $('#c-modal-landing-video').modal('show');
 
@@ -114,6 +115,7 @@
             controls: true,
             autoplay: true
         });
+        player.play();
 
         player.on('ended', function(data) {
             $('#c-modal-landing-video').modal('hide');
@@ -124,4 +126,5 @@
         })
         {% endif %}
     {% endif %}
+    });
 {% endblock jquery_foot %}

@@ -33,6 +33,7 @@ chmod -R 777 ${APP_PATH}var/cache/ ${APP_PATH}var/sessions/ ${APP_PATH}var/logs/
 
 chown -R ubuntu:www-data ${APP_PATH}app/Resources/*;
 chmod 777 -R ${APP_PATH}app/Resources/*;
+sudo rm -rf ${APP_PATH}var/sessions/*;
 
 # Set ownership
 #chown -R root:root var/sessions/*
