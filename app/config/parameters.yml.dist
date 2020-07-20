@@ -13,7 +13,13 @@ parameters:
         - matutinofilms.filmforge.stage.jonupton.net
         - redjasperfilms.filmforge.dev.jonupton.net
         - redjasperfilms.filmforge.stage.jonupton.net
-    default.host: matutino-films.film-forge.jonupton.net
+        - vedadofilms.dev.cine.solutions
+        - vedadofilms.stage.cine.solutions
+        - matutinofilms.dev.cine.solutions
+        - matutinofilms.stage.cine.solutions
+        - redjasperfilms.dev.cine.solutions
+        - redjasperfilms.stage.cine.solutions
+    default.host: vedadofilms.dev.cine.solutions
     default.scheme: http
     default.locale: en
     active_theme: matutino-films
