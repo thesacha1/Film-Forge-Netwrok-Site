@@ -7,15 +7,14 @@ footer a {
     border-top: 1px solid #3a3939;
     background: #232323;
     padding: 20px 0 0 0;
-    position: static;
     bottom: 0;
     width: 100%;
 }
 
-
 .s-footer .f-social {
     margin-bottom: 20px;
 }
+
 .s-footer .f-social,
 .s-footer .f-social h6 {
     text-align: left !important;
@@ -24,6 +23,7 @@ footer a {
 .s-footer .f-contact {
     margin-bottom: 20px;
 }
+
 .s-footer .f-contact,
 .s-footer .f-contact h6 {
     text-align: left !important;
@@ -32,30 +32,50 @@ footer a {
 .s-footer .f-legal {
     margin-bottom: 20px;
 }
+
 .s-footer .f-legal,
 .s-footer .f-legal h6 {
     text-align: left !important;
 }
+
 @media (min-width: 768px) {
+
+    .s-footer {
+        position: fixed !important;
+    }
+
     .s-footer .f-social {
         margin-bottom: 0px;
     }
+
     .s-footer .f-social,
     .s-footer .f-social h6 {
         text-align: left !important;
     }
+
     .s-footer .f-contact {
         margin-bottom: 0px;
     }
+
     .s-footer .f-contact,
     .s-footer .f-contact h6 {
         text-align: center !important;
     }
+
     .s-footer .f-legal {
         margin-bottom: 0px;
     }
+
     .s-footer .f-legal,
     .s-footer .f-legal h6 {
         text-align: right !important;
     }
+}
+
+@media (max-width: 768px) {
+
+    .s-footer {
+        position: static !important;
+    }
+
 }
