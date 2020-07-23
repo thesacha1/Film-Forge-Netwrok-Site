@@ -7,16 +7,13 @@ services:
         autowire: true
         autoconfigure: true
         public: false
-    MatutinoFilms\UserBundle\:
-        resource: '../../src/MatutinoFilms/Shared/UserBundle/*'
-        exclude: '../../src/MatutinoFilms/Shared/UserBundle/{Controller,Tests,EventListener,Validator}'
     Liip\ThemeBundle\:
         autowire: false
         resource: '../../src/Liip/ThemeBundle/*'
         exclude: '../../src/Liip/ThemeBundle/{Assetic,CacheWarmer,Controller,EventListener,Helper,Locator,Tests,Twig}'
-    #MatutinoFilms\ThemeBundle\:
-    #    autowire: false
-    #    resource: '../../src/MatutinoFilms/Shared/ThemeBundle/*'
+    MatutinoFilms\UserBundle\:
+        resource: '../../src/MatutinoFilms/Shared/UserBundle/*'
+        exclude: '../../src/MatutinoFilms/Shared/UserBundle/{Controller,Tests,EventListener,Validator}'
     MatutinoFilms\ProjectBundle\:
         resource: '../../src/MatutinoFilms/Shared/ProjectBundle/*'
         exclude: '../../src/MatutinoFilms/Shared/ProjectBundle/{Controller,Tests,EventListener,Validator,Twig}'
@@ -45,9 +42,12 @@ services:
             - { name: 'doctrine.event_subscriber', connection: 'matutino_films' }
         calls:
             - [ 'setAnnotationReader', [ '@annotation_reader' ] ]
-    mf.site.service.site:
+    ff.service.site:
         public: true
-        class:   MatutinoFilms\SiteBundle\Service\SiteService
+        class: 'MatutinoFilms\SiteBundle\Service\SiteService'
+#    ff.public.event.listener.site:
+#        class: 'MatutinoFilms\SiteBundle\EventListener\SiteListener'
 #        arguments:
-#            $requestStack: @request_stack
-#            $entityManager: @doctrine.orm.entity_manager
+#            $siteService: '@ff.service.site'
+#        tags:
+#            - { name: 'kernel.event_listener', event: 'kernel.controller', method: 'getKernelController' }

@@ -1,26 +1,29 @@
 <?php
-
 namespace MatutinoFilms\AdminBundle\Controller\Site;
 
 use MatutinoFilms\AdminBundle\Controller\BaseCRUDController;
 use MatutinoFilms\SiteBundle\Entity\Site;
-use Sonata\AdminBundle\Controller\CRUDController;
 use Sonata\AdminBundle\Exception\LockException;
 use Sonata\AdminBundle\Exception\ModelManagerException;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Form\Form;
-use Symfony\Component\Form\FormView;
 use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
-use Symfony\Component\Yaml\Dumper;
-use ZipArchive;
 
+/**
+ * Class SiteAdminController
+ * @package MatutinoFilms\AdminBundle\Controller\Site
+ */
 class SiteAdminController extends BaseCRUDController
 {
+    /**
+     * @return RedirectResponse
+     */
     public function refreshAction()
     {
         $fs = new Filesystem();
@@ -36,6 +39,10 @@ class SiteAdminController extends BaseCRUDController
         return $this->redirectToRoute('site_list');
     }
 
+    /**
+     * @return RedirectResponse|Response|null
+     * @throws \ReflectionException
+     */
     public function createAction()
     {
         $request = $this->getRequest();
@@ -173,6 +180,8 @@ class SiteAdminController extends BaseCRUDController
      *
      * @throws NotFoundHttpException If the object does not exist
      * @throws AccessDeniedException If access is not granted
+     *
+     * @throws \Exception
      */
     public function editAction($id = null)
     {
@@ -267,7 +276,7 @@ class SiteAdminController extends BaseCRUDController
                         true === $headerImage5Enabled) {
                         $headerImages = [];
 
-                        $headerImagePath = $this->container->getParameter('kernel.root_dir') . '/../web/img/site/' . $submittedObject->getSlug() . '/';
+                        $headerImagePath = $this->container->getParameter('kernel.root_dir') . '/Resources/site/' . $submittedObject->getSlug() . '/header/';
 
                         if (true === $headerImage1Enabled) {
                             $headerImage1Name = 'header-1.' . $headerImage1->getClientOriginalExtension();

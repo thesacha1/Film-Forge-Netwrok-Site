@@ -1,19 +1,17 @@
 <?php
-/*
- * This file is part of the EightCap Web Services Package.
- * (c) EightCap Pty Ltd. <customerservice@eightcap.com>
- *
- * Created (2017) by EightCap Pty Ltd.
- * @author Jon Upton <jon.upton@eightcap.com>
- */
 namespace MatutinoFilms\ProjectBundle\Entity;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
+use Symfony\Component\HttpFoundation\File\File;
+use Vich\UploaderBundle\Mapping\Annotation as Vich;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
+ * Class ProjectPartner
+ * @package MatutinoFilms\ProjectBundle\Entity
  * @ORM\Entity(
  *     repositoryClass="MatutinoFilms\ProjectBundle\Repository\ProjectPartnerRepository"
  * )
@@ -34,6 +32,7 @@ use Gedmo\Mapping\Annotation as Gedmo;
  *          )
  *     }
  * )
+ * @Vich\Uploadable
  */
 class ProjectPartner
 {
@@ -114,6 +113,66 @@ class ProjectPartner
      */
     private $projects;
 
+
+    /**
+     * @ORM\Column(
+     *     name="`logo`",
+     *     type="string",
+     *     length=250
+     * )
+     */
+    protected $logo;
+
+    /**
+     * @Assert\File(mimeTypes={
+     *     "image/jpeg",
+     *     "image/jpg",
+     *     "image/png"
+     * })
+     * @Vich\UploadableField(
+     *     mapping="partner_logo",
+     *     fileNameProperty="logo"
+     * )
+     */
+    protected $logoImage;
+
+
+    /**
+     * @return mixed
+     */
+    public function getLogo()
+    {
+        return $this->logo;
+    }
+
+    /**
+     * @param mixed $logo
+     */
+    public function setLogo($logo)
+    {
+        $this->logo = $logo;
+    }
+
+    /**
+     * @return File
+     */
+    public function getLogoImage()
+    {
+        return $this->logoImage;
+    }
+
+    /**
+     * @param File $logoImage
+     * @throws \Exception
+     */
+    public function setLogoImage(File $logoImage = null)
+    {
+        $this->logoImage = $logoImage;
+
+        if ($logoImage) {
+            $this->updated = new \DateTime('now');
+        }
+    }
 
     /**
      * @ORM\Column(
@@ -304,8 +363,6 @@ class ProjectPartner
         }
 
         if(0 === $this->projects->count()) {
-        //if (null === $this->projects) {
-            //$this->projects[] = $project;
             $this->projects->add($project);
         } else {
             if (false === $this->projects->contains($project)) {
@@ -322,7 +379,7 @@ class ProjectPartner
     public function removeProject(Project $project)
     {
         if (true === $this->projects->contains($project)) {
-            $this->projects->remove($project);
+            $this->projects->removeElement($project);
         }
     }
 

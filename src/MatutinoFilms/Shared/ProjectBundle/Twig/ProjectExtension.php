@@ -2,18 +2,10 @@
 namespace MatutinoFilms\ProjectBundle\Twig;
 
 use Doctrine\ORM\EntityManagerInterface;
+use MatutinoFilms\ProjectBundle\Entity\Project;
 
 class ProjectExtension extends \Twig_Extension
 {
-    /*
-    public function getFilters()
-    {
-        return array(
-            new \Twig_SimpleFilter('get_director_name', array($this, 'getDirectorName')),
-        );
-    }
-*/
-
     /**
      * @var EntityManagerInterface|null
      */
@@ -35,11 +27,12 @@ class ProjectExtension extends \Twig_Extension
     {
         return array(
             new \Twig_SimpleFunction('get_director_name', array($this, 'getDirectorName')),
+            new \Twig_SimpleFunction('project_video_type', array($this, 'getVideoType')),
         );
     }
 
     /**
-     * @param $username
+     * @param $id
      * @return string
      */
     public function getDirectorName($id)
@@ -50,6 +43,15 @@ class ProjectExtension extends \Twig_Extension
 
         $user = $this->entityManager->getRepository('UserBundle:User')->find($id);
         return $user->getFirstname() . ' ' . $user->getLastname();
+    }
+
+    /**
+     * @param Project $project
+     * @return string
+     */
+    public function getVideoType(Project $project)
+    {
+        return $project->getVideoType();
     }
 
     /**

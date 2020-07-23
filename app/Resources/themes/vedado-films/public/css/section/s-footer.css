@@ -11,6 +11,11 @@ footer a {
     bottom: 0;
     width: 100%;
 }
+@media (max-width: 768px) {
+    .s-footer {
+        position: static;!important;
+    }
+}
 
 
 .s-footer .f-social {

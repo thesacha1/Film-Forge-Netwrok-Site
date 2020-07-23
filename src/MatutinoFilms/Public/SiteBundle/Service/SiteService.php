@@ -28,7 +28,7 @@ class SiteService
     public function __construct(RequestStack $requestStack, EntityManagerInterface $entityManager)
     {
         $this->entityManager = $entityManager;
-        $request = $requestStack->getMasterRequest();
+        $request = $requestStack->getCurrentRequest();
         $this->request = $request;
 
         if (null === $request) {
@@ -36,6 +36,10 @@ class SiteService
         }
 
         $this->host = $request->getHost();
+        if (true == is_null($this->host) || true == empty($this->host)) {
+            $this->host = $_SERVER['HTTP_HOST'];
+        }
+
         $this->uri = $request->getUri();
 
         $this->site = $this->entityManager->getRepository('SiteBundle:Site')->findOneBy([
@@ -62,6 +66,14 @@ class SiteService
             $this->passwordAuthenticated = $request->getSession()->has($this->site->getSalt());
         }
 
+    }
+
+    /**
+     * @return Site|object|null
+     */
+    public function getModel()
+    {
+        return $this->site;
     }
 
     public function maintenanceEnabled()
@@ -109,6 +121,9 @@ class SiteService
         return $this->uri;
     }
 
+    /**
+     * @return Site|object|null
+     */
     public function getSite()
     {
         return $this->site;

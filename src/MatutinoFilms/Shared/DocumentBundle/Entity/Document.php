@@ -69,6 +69,16 @@ class Document
     protected $users;
 
     /**
+     * @ORM\Column(
+     *     name="`lock_user`",
+     *     type="boolean",
+     *     options={"default": false},
+     *     nullable=true
+     *     )
+     */
+    protected $lockUser = false;
+
+    /**
      * @ORM\ManyToOne(
      *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
      *     inversedBy="documents",
@@ -112,29 +122,33 @@ class Document
     protected $file;
 
     /**
-     * @Assert\File(mimeTypes={
-     *     "application/pdf",
-     *     "application/epub+zip",
-     *     "text/csv",
-     *     "application/zip",
-     *     "application/x-tar",
-     *     "application/x-rar-compressed",
-     *     "image/jpeg",
-     *     "image/png",
-     *     "image/gif",
-     *     "text/plain",
-     *     "application/msword",
-     *     "application/vnd.ms-excel",
-     *     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-     *     "application/x-7z-compressed",
-     *     "image/tiff",
-     * })
+     * @Assert\File(
+     *      mimeTypes={
+     *          "application/pdf",
+     *          "application/epub+zip",
+     *          "text/csv",
+     *          "application/zip",
+     *          "application/x-tar",
+     *          "application/x-rar-compressed",
+     *          "image/jpeg",
+     *          "image/png",
+     *          "image/gif",
+     *          "text/plain",
+     *          "application/msword",
+     *          "application/vnd.ms-excel",
+     *          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     *          "application/x-7z-compressed",
+     *          "image/tiff",
+     *      },
+     *      maxSize="3M"
+     * )
      * @Vich\UploadableField(
      *     mapping="project_document",
      *     fileNameProperty="file"
      * )
      */
     protected $fileObject;
+
 
     /**
      * @ORM\Column(
@@ -145,6 +159,17 @@ class Document
      *     )
      */
     protected $enabled = false;
+
+
+    /**
+     * @ORM\Column(
+     *     name="`password`",
+     *     type="string",
+     *     length=255
+     *     )
+     */
+    protected $password;
+
 
     /**
      * @ORM\Column(
@@ -345,8 +370,9 @@ class Document
     }
 
     /**
-     * @param File $fileObject
+     * @param $fileObject
      * @return $this
+     * @throws \Exception
      */
     public function setFileObject($fileObject)
     {
@@ -427,5 +453,37 @@ class Document
     public function setFileType($fileType)
     {
         $this->fileType = $fileType;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getPassword()
+    {
+        return $this->password;
+    }
+
+    /**
+     * @param mixed $password
+     */
+    public function setPassword($password)
+    {
+        $this->password = $password;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isLockUser()
+    {
+        return $this->lockUser;
+    }
+
+    /**
+     * @param bool $lockUser
+     */
+    public function setLockUser($lockUser)
+    {
+        $this->lockUser = $lockUser;
     }
 }

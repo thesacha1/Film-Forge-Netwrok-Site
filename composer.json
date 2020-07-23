@@ -50,7 +50,7 @@
         "friendsofsymfony/user-bundle": "~2.0@dev",
         "gedmo/doctrine-extensions": "~2.3.1",
         "incenteev/composer-parameter-handler": "^2.0",
-        "jms/di-extra-bundle": "dev-master",
+        "jms/di-extra-bundle": "1.9.2",
         "liip/theme-bundle": "1.4.6",
         "nelmio/api-doc-bundle": "^2.13",
         "nesbot/carbon": "*",

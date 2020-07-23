@@ -8,7 +8,10 @@
 
 namespace MatutinoFilms\SystemBundle\MetaData;
 
-
+/**
+ * Class LookupCategory
+ * @package MatutinoFilms\SystemBundle\MetaData
+ */
 class LookupCategory
 {
     const SOUND_MIX = 'sound-mix';

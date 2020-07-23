@@ -22,9 +22,14 @@ use MatutinoFilms\UserBundle\Model\UserTypeModel;
  */
 class UserRepository extends EntityRepository
 {
+    /**
+     * @param Project $project
+     * @param $type
+     * @return mixed
+     * @throws \Exception
+     */
     public function getCastingCrew(Project $project, $type)
     {
-
         $queryBuilder = $this
             ->createQueryBuilder('u');
 

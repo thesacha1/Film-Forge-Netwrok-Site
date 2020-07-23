@@ -29,6 +29,15 @@ a:hover {
   color:#fff;
 }
 
+.black-background {
+  background-color:#191919;
+  color:#fff;
+}
+
+.black-background a, .black-background a:hover, .black-background a:active, .black-background a:focus {
+  color:#fff;
+}
+
 .light-background {
   color:#2a2a2a;
   background-color:#fff;
