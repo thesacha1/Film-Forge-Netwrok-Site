@@ -7,28 +7,22 @@ parameters:
         - vedado-films.film-forge.jonupton.net
         - matutino-films.film-forge.jonupton.net
         - redjasper-films.film-forge.jonupton.net
-        - vedadofilms.filmforge.dev.jonupton.net
-        - vedadofilms.filmforge.stage.jonupton.net
-        - matutinofilms.filmforge.dev.jonupton.net
-        - matutinofilms.filmforge.stage.jonupton.net
-        - redjasperfilms.filmforge.dev.jonupton.net
-        - redjasperfilms.filmforge.stage.jonupton.net
         - vedadofilms.dev.cine.solutions
-        - vedadofilms.stage.cine.solutions
         - matutinofilms.dev.cine.solutions
-        - matutinofilms.stage.cine.solutions
         - redjasperfilms.dev.cine.solutions
+        - vedadofilms.stage.cine.solutions
+        - matutinofilms.stage.cine.solutions
         - redjasperfilms.stage.cine.solutions
     default.host: vedadofilms.dev.cine.solutions
-    default.scheme: http
+    default.scheme: https
     default.locale: en
     active_theme: matutino-films
     database.default_connection: matutino_films
     database.matutino_films.host: film-forge-prod.c1mct29h6cdl.ap-southeast-2.rds.amazonaws.com
     database.matutino_films.port: 3306
-    database.matutino_films.name: film_forge_prod
-    database.matutino_films.user: film-forge-prod
-    database.matutino_films.password: i8Pg2P8k64rCrW91eBua
+    database.matutino_films.name: network_site_prod
+    database.matutino_films.user: network-site-prod
+    database.matutino_films.password: Zirs0TYRpI4YegZkxMn4
     mailer.transport: smtp
     mailer.host: 127.0.0.1
     mailer.user: null
