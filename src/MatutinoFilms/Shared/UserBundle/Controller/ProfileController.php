@@ -87,7 +87,7 @@ class ProfileController extends BaseProfileController
      */
     public function editAction(Request $request)
     {
-        $siteService = $this->get('mf.site.service.site');
+        $siteService = $this->get('ff.service.site');
 
         $entityManager = $this->getDoctrine()->getManager();
 

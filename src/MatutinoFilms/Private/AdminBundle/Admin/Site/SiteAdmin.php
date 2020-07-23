@@ -47,7 +47,7 @@ class SiteAdmin extends AbstractAdmin
 
     protected function configureRoutes(RouteCollection $collection)
     {
-        #$collection->add('refresh', 'refresh');
+
     }
 
     /**
@@ -146,6 +146,15 @@ class SiteAdmin extends AbstractAdmin
                 ->add('allowProfileClaim', CheckboxType::class, [
                     'required' => false,
                     'label' => 'Allow Profile Claim?'
+                ])
+            ->end()
+            ->end()
+            ->tab('Landing Page')
+                ->add('landingPageProjectEnabled', CheckboxType::class, [
+                    'required' => false
+                ])
+                ->add('landingPageProject', null, [
+                    'required' => false
                 ])
             ->end()
             ->end()

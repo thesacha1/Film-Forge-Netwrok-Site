@@ -72,11 +72,11 @@
                         </ul>
                     </div>
                 </div>
-                <div class="col col-12 col-md-4 f-legal">
-                    <h6 class="text-uppercase">Legal </h6>
-                    <a href="{{ path('site_privacy_policy') }}">Privacy Policy</a>
+                    <div class="col col-12 col-md-4 f-legal">
+                        <h6 class="text-uppercase">Legal </h6>
+                        <a href="{{ path('site_privacy_policy') }}">Privacy Policy</a>
 
-                </div>
+                    </div>
 
             </div>
         </div>
@@ -84,22 +84,22 @@
     padding: 15px 0;
     color: #808080;">
             <div class="container">
-                <h5 class="text-right muted">&copy; {{ 'now'|date('Y') }} {{ site.site.getTitle() }}</h5>
+            <h5 class="text-right muted">&copy; {{ 'now'|date('Y') }} {{ site.site.getTitle() }}</h5>
             </div>
         </div>
     </div>
 
 
-    {#<div class="s-footer">
-        <div class="container">
-            <div class="row no-gutters">
-                <div class="col">
-                    <p class="float-left">&copy; {{ 'now'|date('Y') }} {{ site.site.getTitle() }}</p>
-                    {% if site.maintenanceEnabled() == false %}
-                    <a class="float-right" href="{{ path('site_privacy_policy') }}">Privacy Policy</a>
-                    {% endif %}
-                </div>
+{#<div class="s-footer">
+    <div class="container">
+        <div class="row no-gutters">
+            <div class="col">
+                <p class="float-left">&copy; {{ 'now'|date('Y') }} {{ site.site.getTitle() }}</p>
+                {% if site.maintenanceEnabled() == false %}
+                <a class="float-right" href="{{ path('site_privacy_policy') }}">Privacy Policy</a>
+                {% endif %}
             </div>
         </div>
-    </div>#}
+    </div>
+</div>#}
 </footer>

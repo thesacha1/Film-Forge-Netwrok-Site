@@ -1,26 +1,21 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: development
- * Date: 11/11/17
- * Time: 10:25 AM
- */
-
 namespace MatutinoFilms\SiteBundle\Twig;
 
-use Doctrine\ORM\EntityManagerInterface;
 use MatutinoFilms\SiteBundle\Entity\Site;
-use MatutinoFilms\SiteBundle\Service\SiteService;
 use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\HttpFoundation\Session\Session;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use VMelnik\DoctrineEncryptBundle\Encryptors\AES256Encryptor;
 
+/**
+ * Class SiteExtension
+ * @package MatutinoFilms\SiteBundle\Twig
+ */
 class SiteExtension extends \Twig_Extension
 {
+    /**
+     * @var Site
+     */
     private $site;
 
-    public function __construct(RequestStack $request, Session $session, SiteService $siteService,  $sessionKey = null)
+    public function __construct(RequestStack $request)
     {
         $request = $request->getCurrentRequest();
 
@@ -28,89 +23,44 @@ class SiteExtension extends \Twig_Extension
             return;
         }
 
-        $host = $request->getHost();
-
-        if (false === strpos($request->getUri(), 'admin')) {
-
-            $this->site = $siteService->getSite();
-
-            /*$encryptor = new AES256Encryptor($sessionKey);
-
-            if (false === $session->has('_site')) {
-
-                $site = $entityManager->getRepository('SiteBundle:Site')->getSiteInfo($host);
-
-                if (null === $site instanceof Site) {
-                    throw new NotFoundHttpException('Config not found');
-                }
-
-                $this->site = $site;
-
-                $site = $encryptor->encrypt(json_encode($site));
-                $session->set('_site', $site);
-            } else {
-                $site = $session->get('_site');
-                $site = $encryptor->decrypt($site);
-                $this->site = json_decode($site, true);
-            }*/
-        }
+        $this->site = $request->get('_site');
     }
 
     public function getFunctions()
     {
         return array(
-            new \Twig_SimpleFunction('site_feature_enabled', [$this, 'getFeatureEnabled']),
-            new \Twig_SimpleFunction('site_value', [$this, 'getValue'], ['is_safe' => ['html']]),
+            new \Twig_SimpleFunction('site_logo', [$this, 'getLogo']),
+            new \Twig_SimpleFunction('site_asset', [$this, 'getAsset']),
+            new \Twig_SimpleFunction('site_header_images', [$this, 'getHeaderImages']),
         );
     }
 
-    public function getFeatureEnabled($key)
+    /**
+     * @return mixed
+     */
+    public function getLogo()
     {
-        return $this->site[$key . 'Enabled'];
+        return $this->site->getLogo();
+    }
+
+    public function getAsset($type)
+    {
+        $basePath = 'img/site/' . $this->site->getSlug() . '/';
+
+        switch($type)
+        {
+            case 'logo':
+                return $basePath . $this->site->getLogo();
+                break;
+        }
     }
 
     /**
-
+     * @return \ArrayIterator|\Traversable
+     * @throws \Exception
      */
-
-    public function getValue($key)
+    public function getHeaderImages()
     {
-        switch ($key)
-        {
-            case 'slug':
-                return $this->site->getSlug();
-                break;
-            case 'title':
-                return $this->site->getTitle();
-                break;
-            case 'welcome':
-                return $this->site->getWelcome();
-                break;
-            case 'about':
-                return $this->site->getAbout();
-                break;
-            case 'address':
-                return $this->site->getAddress();
-                break;
-            case 'email':
-                return $this->site->getEmail();
-                break;
-            case 'appearin':
-                return $this->site->getAppearIn();
-                break;
-            case 'twitter':
-                return $this->site->getTwitter();
-                break;
-            case 'facebook':
-                return $this->site->getFacebook();
-                break;
-            case 'imdbType':
-                return $this->site->getImdbType();
-                break;
-            case 'imdb':
-                return $this->site->getImdb();
-                break;
-        }
-        return $this->site[$key];
+        return $this->site->getHeaderImages();
     }
 }

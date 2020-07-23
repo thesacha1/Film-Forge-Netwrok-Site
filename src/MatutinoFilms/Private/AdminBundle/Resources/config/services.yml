@@ -31,6 +31,11 @@ services:
         tags:
         - { name: 'namer' }
 
+    mf.admin.naming.site.logo.directory:
+        class: MatutinoFilms\AdminBundle\Naming\SiteLogoDirectoryNamer
+        tags:
+            - { name: 'namer' }
+
     mf.admin.naming.site.directory:
         class: MatutinoFilms\AdminBundle\Naming\SiteDirectoryNamer
         tags:

@@ -1,9 +1,12 @@
 <?php
 namespace MatutinoFilms\DocumentBundle\Twig;
 
-use Doctrine\ORM\EntityManagerInterface;
-use MatutinoFilms\DocumentBundle\MetaData\VideoTypeMetaData;
+use MatutinoFilms\SystemBundle\MetaData\VideoTypeMetaData;
 
+/**
+ * Class DocumentExtension
+ * @package MatutinoFilms\DocumentBundle\Twig
+ */
 class DocumentExtension extends \Twig_Extension
 {
     public function getFilters()

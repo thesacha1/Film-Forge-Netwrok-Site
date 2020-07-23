@@ -1,5 +1,5 @@
 .s-login .form-heading { color:#fff; font-size:23px;}
-.s-login .panel h2{ color:#444444; font-size:18px; margin:0 0 8px 0;}
+.s-login .panel h2{ color:#CCC; font-size:18px; margin:20px 0 8px 0;}
 .s-login .panel p { color:#777777; font-size:14px; margin-bottom:30px; line-height:24px;}
 .s-login .login-form .form-control {
     background: #f7f7f7 none repeat scroll 0 0;
@@ -8,6 +8,7 @@
     font-size: 14px;
     height: 50px;
     line-height: 50px;
+    text-align: center;
 }
 /*.s-login .main-div {
     background: #ffffff none repeat scroll 0 0;
@@ -28,4 +29,8 @@
 .s-login .access-contact {
     margin-top: 20px;
     padding: 10px;
+}
+
+.s-login .alert.alert-info a {
+    color: #000;
 }

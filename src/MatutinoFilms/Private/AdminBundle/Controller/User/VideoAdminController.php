@@ -6,8 +6,8 @@ use MatutinoFilms\AdminBundle\Utils\StringUtils;
 use MatutinoFilms\AdminBundle\Controller\BaseCRUDController;
 use MatutinoFilms\SystemBundle\Api\IMDB;
 use MatutinoFilms\UserBundle\Entity\Video;
-use MatutinoFilms\UserBundle\MetaData\VideoMimeTypeMetaData;
-use MatutinoFilms\UserBundle\MetaData\VideoSourceMetaData;
+use MatutinoFilms\SystemBundle\MetaData\VideoMimeTypeMetaData;
+use MatutinoFilms\SystemBundle\MetaData\VideoSourceMetaData;
 use Sonata\AdminBundle\Exception\LockException;
 use Sonata\AdminBundle\Exception\ModelManagerException;
 use Symfony\Component\Filesystem\Filesystem;
@@ -41,12 +41,12 @@ class VideoAdminController extends BaseCRUDController
                 ]);
 
 
-                if (null !== $data = $imdb->execute())
+                $data = $imdb->execute();
+                if (null !== $data && false == is_null($data) && false !== $data)
                 {
-                    var_dump($data);exit;
                     $plugin = null;
                     $code = null;
-
+var_dump($data);exit;
                     switch($data->trailer[0]->mimeType) {
                         case VideoMimeTypeMetaData::MP4:
                             $plugin = 'mp4';
@@ -56,6 +56,7 @@ class VideoAdminController extends BaseCRUDController
                     $video->setPlugin($plugin);
                     $video->setCode($code);
                 }
+
                 break;
 
 
@@ -107,7 +108,6 @@ class VideoAdminController extends BaseCRUDController
     }
 
 
-
     /**
      * Edit action.
      *
@@ -117,6 +117,7 @@ class VideoAdminController extends BaseCRUDController
      *
      * @throws NotFoundHttpException If the object does not exist
      * @throws AccessDeniedException If access is not granted
+     * @throws \Exception
      */
     public function editAction($id = null)
     {
@@ -233,6 +234,7 @@ class VideoAdminController extends BaseCRUDController
      * @return Response
      *
      * @throws AccessDeniedException If access is not granted
+     * @throws \ReflectionException
      */
     public function createAction()
     {
@@ -252,8 +254,7 @@ class VideoAdminController extends BaseCRUDController
                     'admin' => $this->admin,
                     'action' => 'create',
                 ),
-                null,
-                $request
+                null
             );
         }
 

@@ -34,7 +34,7 @@ class ProjectRepository extends EntityRepository
 
     /**
      * @DI\InjectParams({
-     *     "siteService" = @DI\Inject("mf.site.service.site"),
+     *     "siteService" = @DI\Inject("ff.service.site"),
      * })
      */
     public function setSiteService(SiteService $siteService)

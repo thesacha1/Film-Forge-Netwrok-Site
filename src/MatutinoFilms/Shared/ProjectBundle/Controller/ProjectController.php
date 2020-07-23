@@ -3,57 +3,22 @@
 namespace MatutinoFilms\ProjectBundle\Controller;
 
 use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\NonUniqueResultException;
+use Doctrine\ORM\NoResultException;
+use Doctrine\ORM\Query\QueryException;
 use MatutinoFilms\ProjectBundle\Entity\Project;
 use MatutinoFilms\UserBundle\Model\UserTypeModel;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
 class ProjectController extends Controller
 {
-
-    /**
-     * @Route(
-     *     "/projects/past",
-     *     name="project_past",
-     *     options={
-     *          "sitemap" = true,
-     *          "section" = "site"
-     *     }
-     * )
-     * @Template(
-     *     template="views/project/past.html.twig"
-     * )
-     */
-    public function pastAction()
-    {
-        return $this->redirectToRoute('site_index', [], 307 );
-
-        $securityContext = $this->container->get('security.authorization_checker');
-
-        if (false === $securityContext->isGranted('IS_AUTHENTICATED_REMEMBERED') || false === $securityContext->isGranted(['ROLE_PAST_PROJECTS'])) {
-            return $this->redirectToRoute('site_index');
-        }
-
-        $entityManager = $this
-            ->getDoctrine()
-            ->getManager();
-
-        $projects = $entityManager
-            ->getRepository('ProjectBundle:Project')
-            ->findBy([
-                'archived' => true
-            ]);
-
-
-        return [
-            'projects' => $projects
-        ];
-    }
-
     /**
      * @Route(
      *     "/projects",
@@ -267,9 +232,19 @@ class ProjectController extends Controller
      *     "/project/{slug}",
      *     name="project_item"
      * )
+     *
+     * @param $slug
+     *
+     * @return Response
+     *
+     * @throws NoResultException
+     * @throws NonUniqueResultException
+     * @throws QueryException
+     * @throws \Exception
      */
     public function itemAction($slug)
     {
+        /** @var EntityManagerInterface $entityManager */
         $entityManager = $this
             ->getDoctrine()
             ->getManager();
@@ -289,6 +264,8 @@ class ProjectController extends Controller
         $coExecutiveProducers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_CO_EXECUTIVE_PRODUCER);
         $directors = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_DIRECTOR);
         $collaborators = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_COLLABORATOR);
+        //$documents = $entityManager->getRepository('DocumentBundle:Document')->getProjectDocuments($project);
+        $documents = $project->getDocuments();
 
         $soundMix = $entityManager->getRepository('SystemBundle:Lookup')->getLabels($project->getSoundMix());
         $color = $entityManager->getRepository('SystemBundle:Lookup')->getLabels($project->getColor());
@@ -308,8 +285,6 @@ class ProjectController extends Controller
             $baseTemplate = 'views/project/microsite.html.twig';
         }
 
-        //dump($project);exit;
-
         return $this->render($baseTemplate, [
             'project' => $project,
             'actors' => $actors,
@@ -325,6 +300,7 @@ class ProjectController extends Controller
             'aspectRatio' => $aspectRatio,
             'camera' => $camera,
             'printedFilmFormat' => $printedFilmFormat,
+            'documents' => $documents
         ]);
     }
 

@@ -4,7 +4,7 @@ namespace MatutinoFilms\AdminBundle\Admin\Document;
 
 use MatutinoFilms\DocumentBundle\Entity\Document;
 use MatutinoFilms\DocumentBundle\Entity\DocumentType;
-use MatutinoFilms\DocumentBundle\MetaData\VideoTypeMetaData;
+use MatutinoFilms\DocumentBundle\MetaData\DocumentMimeTypeMetaData;
 use MatutinoFilms\ProjectBundle\Entity\Project;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
@@ -14,9 +14,12 @@ use Sonata\AdminBundle\Show\ShowMapper;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
-use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Form\Type\VichFileType;
 
+/**
+ * Class DocumentAdmin
+ * @package MatutinoFilms\AdminBundle\Admin\Document
+ */
 class DocumentAdmin extends AbstractAdmin
 {
     protected $baseRouteName = 'document';
@@ -79,13 +82,21 @@ class DocumentAdmin extends AbstractAdmin
                 'choice_label' => 'title',
                 'choice_value' => 'id'
             ])
+
+            ->add('enabled', CheckboxType::class, [
+                'required' => false
+            ])
             ->add('users', null, [
                 'expanded' => false,
                 'by_reference' => false,
                 'multiple' => true
             ])
-            ->add('enabled', CheckboxType::class, [
+            ->add('lockUser', CheckboxType::class, [
                 'required' => false
+            ])
+            ->add('password', 'text', [
+                'required' => false,
+                'data' => ''
             ])
         ;
     }
@@ -141,7 +152,7 @@ class DocumentAdmin extends AbstractAdmin
      */
     private function setFileType(Document $object)
     {
-        $fileType = VideoTypeMetaData::getFileType($object->getFileObject());
+        $fileType = DocumentMimeTypeMetaData::getFileType($object->getFileObject());
 
         $object->setFileType($fileType);
     }

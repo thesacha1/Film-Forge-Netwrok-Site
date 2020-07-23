@@ -1,10 +1,9 @@
 <?php
-
 namespace MatutinoFilms\AdminBundle\Naming;
 
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Vich\UploaderBundle\Mapping\PropertyMapping;
 use Vich\UploaderBundle\Naming\NamerInterface;
-use Vich\UploaderBundle\Naming\Polyfill\FileExtensionTrait;
 
 /**
  * Class SiteLogoNamer
@@ -19,9 +18,11 @@ class SiteLogoNamer implements NamerInterface
      */
     public function name($object, PropertyMapping $mapping)
     {
+        /** @var UploadedFile $file */
         $file = $object->getLogoImage();
         $extension = $file->getClientOriginalExtension();
 
+        // Set name
         $name = $object->getSlug() . '.' .$extension;
 
         return $name;

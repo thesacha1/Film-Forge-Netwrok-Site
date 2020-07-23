@@ -30,7 +30,7 @@
                 <div class="col section-heading">
                     <h1>
                         Our Slate
-                        <a href="{{ path('project_index') }}" class="float-right small">Back</a>
+                        <a href="{{ path('site_index') }}" class="float-right small">Back</a>
                     </h1>
               </div>
             </div>
@@ -56,7 +56,6 @@
                 <div class="article projects">
 
                     {% for project in projects %}
-
                         <div class="col-md-6 col-lg-4 item filtr-item project-item" data-category="{{ project.getDetailIds('status')|join(', ') }}">
                             <div class="card border-0">
                                 <a href="{{ path('project_item', {'slug': project.getSlug()}) }}" class="card-image-link">
