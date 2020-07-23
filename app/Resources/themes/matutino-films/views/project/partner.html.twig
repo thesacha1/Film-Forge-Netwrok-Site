@@ -29,7 +29,7 @@
             <div class="row">
                 <div class="col section-heading">
                     <h1 class="text-center">
-                        <img alt="{{ partner.getLabel() }} Titles" src="{{ asset('img/partner/' ~ partner.getLogo()) }}" alt="{{ partner.getLabel() }}" />
+                        <img alt="{{ partner.getLabel() }} Titles" src="{{ asset('img/partner/' ~ partner.getLogo()) }}" />
                     </h1>
 {#                    <h6 class="text-center text-uppercase" style="margin-top:10px;">{{ partner.getLabel() }} Titles</h6>#}
               </div>
@@ -43,7 +43,7 @@
                     <span class="active" data-filter="all">ALL</span>
 
                     {% for filter in filters %}
-                        {% if filter.getId() in filter_ids %}
+                        {% if filter.getId() in filter_ids %}p
                             {#<span {% if slug is not null and filter.getSlug() == slug %} class="active"{% endif %} data-filter="{{ filter.getId() }}">{{ filter.getLabel() }}</span>#}
                             <span data-filter="{{ filter.getId() }}">{{ filter.getLabel() }}</span>
                         {% endif %}
