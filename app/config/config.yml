@@ -226,6 +226,7 @@ liip_theme:
         secure: false
         http_only: false
 avanzu_admin_theme:
+    bower_bin: /usr/local/bin/bower
     use_assetic: false
     options:
         skin: 'skin-blue'

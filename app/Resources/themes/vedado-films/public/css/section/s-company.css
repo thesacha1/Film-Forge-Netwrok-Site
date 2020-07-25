@@ -23,6 +23,15 @@
   color:#2a2a2c;
 }
 
+.s-company .column-content.markdown a {
+  text-decoration: none !important;
+  color: #a0a0a0;
+}
+
+.s-company .column-content.markdown strong {
+  font-weight: bold !important;
+}
+
 
 /*@media (min-width: 992px) {
   .s-company #column-about h1, .s-company #column-about .column-content {
