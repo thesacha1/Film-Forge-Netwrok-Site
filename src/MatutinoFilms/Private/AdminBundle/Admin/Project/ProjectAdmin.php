@@ -378,6 +378,81 @@ class ProjectAdmin extends AbstractAdmin
                         'choices' => $personOrderOptions
                     ])
                 ->end()
+                ->with('Authors')
+                    ->add('authors', null, [
+                        'expanded' => false,
+                        'by_reference' => false,
+                        'multiple' => true,
+                        'required' => false,
+                    ])
+                    ->add('authorEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                    ->add('authorOrder', ChoiceType::class, [
+                        'empty_data' => $personOrderDefault,
+                        'choices' => $personOrderOptions
+                    ])
+                ->end()
+                ->with('Associate Producers')
+                    ->add('associateProducers', null, [
+                        'expanded' => false,
+                        'by_reference' => false,
+                        'multiple' => true,
+                        'required' => false,
+                    ])
+                    ->add('associateProducerEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                    ->add('associateProducerOrder', ChoiceType::class, [
+                        'empty_data' => $personOrderDefault,
+                        'choices' => $personOrderOptions
+                    ])
+                ->end()
+                ->with('Line Producers')
+                    ->add('lineProducers', null, [
+                        'expanded' => false,
+                        'by_reference' => false,
+                        'multiple' => true,
+                        'required' => false,
+                    ])
+                    ->add('lineProducerEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                    ->add('lineProducerOrder', ChoiceType::class, [
+                        'empty_data' => $personOrderDefault,
+                        'choices' => $personOrderOptions
+                    ])
+                ->end()
+                ->with('Creators')
+                    ->add('creators', null, [
+                        'expanded' => false,
+                        'by_reference' => false,
+                        'multiple' => true,
+                        'required' => false,
+                    ])
+                    ->add('creatorEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                    ->add('creatorOrder', ChoiceType::class, [
+                        'empty_data' => $personOrderDefault,
+                        'choices' => $personOrderOptions
+                    ])
+                ->end()
+                ->with('Characters')
+                    ->add('characters', null, [
+                        'expanded' => false,
+                        'by_reference' => false,
+                        'multiple' => true,
+                        'required' => false,
+                    ])
+                    ->add('characterEnabled', CheckboxType::class, [
+                        'required' => false
+                    ])
+                    ->add('characterOrder', ChoiceType::class, [
+                        'empty_data' => $personOrderDefault,
+                        'choices' => $personOrderOptions
+                    ])
+                ->end()
                 ->with('Partners')
                     ->add('collaborators', null, [
                         'expanded' => false,

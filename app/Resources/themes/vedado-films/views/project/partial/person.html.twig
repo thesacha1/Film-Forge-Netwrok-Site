@@ -1,0 +1,39 @@
+{% if objects|length > 0 %}
+    <li class="detail detail-writer" id="{{ anchor }}">
+        <span class="text-muted d-block d-sm-block detail-label">
+            {% if objects|length > 1 %}{{ title.multiple }}{% else %}{{ title.single }}{% endif %}
+            <span class="float-right">
+                <a href="#person-filter">
+                    <i class="fa fa-chevron-circle-up" style="color:#5f5f5f;"></i>
+                </a>
+            </span>
+        </span>
+        {% for object in objects %}
+            <span class="float-md-right detail-value">
+
+                {% if object.getProfileEnabled() == true %}
+                    <a href="{{ path('people_item', {'username': object.getUsername()}) }}" class="person">
+                        <img class="float-md-left avatar" src="{{ asset('img/people/' ~ object.getAvatar()) }}" />
+                        {{ object.getFullName() }}
+                    </a>
+                {% else %}
+                    <img class="float-md-left avatar" src="{{ asset('img/people/' ~ object.getAvatar()) }}" />
+                    <span class="position">
+                        {{ object.getFullName() }}
+                    </span>
+                {% endif %}
+
+                {% if object.getShortBiography() is not empty %}
+                    <span class="d-none d-md-block description">
+                        {{ object.getShortBiography()|raw }}
+                    </span>
+                {% endif %}
+            </span>
+{#                {% if site.site.getAllowProfileClaim() == true and writer.getClaimed() == false %}#}
+{#                    <div class="text-right">#}
+{#                        Is this you? <a href="mailto:{{ site.site.getEmail() }}">Click here to claim this profile</a>#}
+{#                    </div>#}
+{#                {% endif %}#}
+        {% endfor %}
+    </li>
+{% endif %}

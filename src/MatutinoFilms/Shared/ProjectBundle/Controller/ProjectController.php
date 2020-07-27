@@ -256,14 +256,14 @@ class ProjectController extends Controller
                 'slug' => $slug
             ]);
 
-        $actors = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_ACTOR);
-        $writers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_WRITER);
-        $producers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_PRODUCER);
-        $coProducers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_CO_PRODUCER);
-        $executiveProducers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_EXECUTIVE_PRODUCER);
-        $coExecutiveProducers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_CO_EXECUTIVE_PRODUCER);
-        $directors = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_DIRECTOR);
-        $collaborators = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_COLLABORATOR);
+//        $actors = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_ACTOR);
+//        $writers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_WRITER);
+//        $producers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_PRODUCER);
+//        $coProducers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_CO_PRODUCER);
+//        $executiveProducers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_EXECUTIVE_PRODUCER);
+//        $coExecutiveProducers = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_CO_EXECUTIVE_PRODUCER);
+//        $directors = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_DIRECTOR);
+//        $collaborators = $entityManager->getRepository('UserBundle:User')->getCastingCrew($project, UserTypeModel::TYPE_COLLABORATOR);
         //$documents = $entityManager->getRepository('DocumentBundle:Document')->getProjectDocuments($project);
         $documents = $project->getDocuments();
 
@@ -287,14 +287,14 @@ class ProjectController extends Controller
 
         return $this->render($baseTemplate, [
             'project' => $project,
-            'actors' => $actors,
-            'writers' => $writers,
-            'producers' => $producers,
-            'coProducers' => $coProducers,
-            'executiveProducers' => $executiveProducers,
-            'coExecutiveProducers' => $coExecutiveProducers,
-            'directors' => $directors,
-            'collaborators' => $collaborators,
+//            'actors' => $actors,
+//            'writers' => $writers,
+//            'producers' => $producers,
+//            'coProducers' => $coProducers,
+//            'executiveProducers' => $executiveProducers,
+//            'coExecutiveProducers' => $coExecutiveProducers,
+//            'directors' => $directors,
+//            'collaborators' => $collaborators,
             'soundMix' => $soundMix,
             'color' => $color,
             'aspectRatio' => $aspectRatio,
