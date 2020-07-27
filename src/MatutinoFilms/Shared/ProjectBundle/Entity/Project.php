@@ -2631,7 +2631,7 @@ class Project
                 break;
             case UserOrderModel::ORDER_CREATED:
                 $criteria->orderBy([
-                    'created' => Criteria::ASC
+                    'createdAt' => Criteria::ASC
                 ]);
                 break;
         }
