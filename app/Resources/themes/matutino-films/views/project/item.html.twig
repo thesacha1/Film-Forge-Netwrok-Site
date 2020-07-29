@@ -67,7 +67,7 @@
                         <h6 style="background-color: #232323;padding: 10px;">Partners</h6>
                         {% for partner in project.getPartners() %}
                             <a href="{{ path('project_partner', {'slug': partner.getSlug()}) }}">
-                                <img src="{{ vich_uploader_asset(partner, 'logoImage') }}" />
+                                <img class="img-fluid d-inline-block" src="{{ vich_uploader_asset(partner, 'logoImage') }}" />
                             </a>
                         {% endfor %}
                     {% endif %}
@@ -178,374 +178,150 @@
                     </div>
                 </div>
 
+                <div class="col-md-12 col-lg-12 people" id="person-filter">
+                    <div class="filtr-controls">
+
+                        <span class="text-uppercase text-muted">
+                            <strong>Jump To: </strong>
+                        </span>
+
+                        {% if project.getActorEnabled() == true and project.getActors()|length > 0 %}
+                            <span>
+                                <a href="#actors">Cast</a>
+                            </span>
+                        {% endif %}
+
+                        {% if project.getCharacterEnabled() == true and project.getCharacters()|length > 0 %}
+                            <span>
+                                <a href="#characters">Characters</a>
+                            </span>
+                        {% endif %}
+
+                        {% if project.getDirectorEnabled() == true and project.getDirectors()|length > 0 %}
+                            <span>
+                                <a href="#directors">Directors</a>
+                            </span>
+                        {% endif %}
+
+                        {% if project.getWriterEnabled() == true and project.getWriters()|length > 0 %}
+                            <span>
+                                <a href="#writers">Writers</a>
+                            </span>
+                        {% endif %}
+
+                        {% if project.getAuthorEnabled() == true and project.getAuthors()|length > 0 %}
+                            <span>
+                                <a href="#authors">Authors</a>
+                            </span>
+                        {% endif %}
+
+                        {% if project.getProducerEnabled() == true and project.getProducers()|length > 0 %}
+                            <span>
+                                <a href="#producers">Producers</a>
+                            </span>
+                        {% endif %}
+
+                        {% if project.getCoProducerEnabled() == true and project.getCoProducers()|length > 0 %}
+                            <span>
+                                <a href="#co-producers">Co-Producers</a>
+                            </span>
+                        {% endif %}
+
+                        {% if project.getLineProducerEnabled() == true and project.getLineProducers()|length > 0 %}
+                            <span>
+                                <a href="#line-producers">Line Producers</a>
+                            </span>
+                        {% endif %}
+
+                        {% if project.getAssociateProducerEnabled() == true and project.getAssociateProducers()|length > 0 %}
+                            <span>
+                                <a href="#associate-producers">Associate Producers</a>
+                            </span>
+                        {% endif %}
+
+                        {% if project.getExecutiveProducerEnabled() == true and project.getExecutiveProducers()|length > 0 %}
+                            <span>
+                                <a href="#executive-producers">Executive Producers</a>
+                            </span>
+                        {% endif %}
+
+                        {% if project.getCoExecutiveProducerEnabled() == true and project.getCoExecutiveProducers()|length > 0 %}
+                            <span>
+                                <a href="#co-executive-producers">Co-Executive Producers</a>
+                            </span>
+                        {% endif %}
+
+                        {% if project.getCreatorEnabled() == true and project.getCreators()|length > 0 %}
+                            <span>
+                                <a href="#creators">Created By</a>
+                            </span>
+                        {% endif %}
+
+                        {% if project.getCollaboratorEnabled() == true and project.getCollaborators()|length > 0 %}
+                            <span>
+                                <a href="#collaborators">Partners</a>
+                            </span>
+                        {% endif %}
+
+                    </div>
+                </div>
                 <div class="col-md-12 col-lg-12 people">
                     <div class="details">
+
                         <ul class="list-unstyled">
 
-                        {% if project.getActorEnabled() == true %}
-                            {% if actors|length > 0 %}
-                                <li class="detail detail-writer">
-                                    <span class="text-muted d-block d-sm-block detail-label">Cast</span>
-                                    {% for actor in actors %}
-                                        <span class="float-md-right detail-value">
-                                            {% if actor.getProfileEnabled() == true %}
-                                                <a href="{{ path('people_item', {'username': actor.getUsername()}) }}" class="person">
-                                                    <img class="float-md-left avatar" src="{{ asset('img/people/' ~ actor.getAvatar()) }}" />
-                                                    {{ actor.getFullName() }}
-                                                </a>
-                                            {% else %}
-                                                <img class="float-md-left avatar" src="{{ asset('img/people/' ~ actor.getAvatar()) }}" />
-                                                <span class="position">
-                                                    {{ actor.getFullName() }}
-                                                </span>
-                                            {% endif %}
-
-                                            {#<span class="position">
-                                                {% if actor.getProfileEnabled() == true %}
-                                                    <a href="{{ path('people_item', {'username': actor.getUsername()}) }}" class="person">{{ actor.getFullName() }}</a>
-                                                {% else %}
-                                                    {{ actor.getFullName() }}
-                                                {% endif %}
-                                            </span>#}
-                                        {% if actor.getShortBiography() is not empty %}
-                                            <span class="d-none d-md-block description">
-                                                {{ actor.getShortBiography()|raw }}
-                                            </span>
-                                        {% endif %}
-                                        </span>
-                                        {% if site.site.getAllowProfileClaim() == true and actor.getClaimed() == false %}
-                                        <div class="text-right">
-                                            Is this you? <a href="mailto:{{ site.site.getEmail() }}">Click here to claim this profile</a>
-                                        </div>
-                                        {% endif %}
-                                    {% endfor %}
-                                </li>
-                            {% endif %}
+                        {% if project.getActorEnabled() == true and project.getActors()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'actors', 'title': {'single': 'Cast', 'multiple': 'Cast'}, 'objects': project.getActors()} %}
                         {% endif %}
 
-                        {% if project.getDirectorEnabled() == true %}
-                            {% if directors|length > 0 %}
-                                <li class="detail detail-director">
-                                    <span class="text-muted d-block d-sm-block detail-label">{% if directors|length > 1 %}Directors{% else %}Director{% endif %}</span>
-                                {% for director in directors %}
-                                    <span class="float-md-right detail-value">
-                                        {% if director.getProfileEnabled() == true %}
-                                            <a href="{{ path('people_item', {'username': director.getUsername()}) }}" class="person">
-                                                <img class="float-md-left avatar" src="{{ asset('img/people/' ~ director.getAvatar()) }}" />
-                                                {{ director.getFullName() }}
-                                            </a>
-                                        {% else %}
-                                            <img class="float-md-left avatar" src="{{ asset('img/people/' ~ director.getAvatar()) }}" />
-                                            <span class="position">
-                                                {{ director.getFullName() }}
-                                            </span>
-                                        {% endif %}
-{#                                        <span class="position">
-                                            {% if director.getProfileEnabled() == true %}
-                                                <a href="{{ path('people_item', {'username': director.getUsername()}) }}" class="person">
-                                                        {{ director.getFullName() }}
-                                                    </a>
-                                            {% else %}
-                                                {{ director.getFullName() }}
-                                            {% endif %}
-                                        </span>#}
-                                        {% if director.getShortBiography() is not empty %}
-                                        <span class="d-none d-md-block description">
-                                            {{ director.getShortBiography()|raw }}
-                                        </span>
-                                        {% endif %}
-                                    </span>
-                                    {% if site.site.getAllowProfileClaim() == true and director.getClaimed() == false %}
-                                        <div class="text-right">
-                                            Is this you? <a href="mailto:{{ site.site.getEmail() }}">Click here to claim this profile</a>
-                                        </div>
-                                    {% endif %}
-                                {% endfor %}
-                                </li>
-                            {% endif %}
+                        {% if project.getCharacterEnabled() == true and project.getCharacters()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'characters', 'title': {'single': 'Characters', 'multiple': 'Characters'}, 'objects': project.getCharacters()} %}
                         {% endif %}
 
-                        {% if project.getWriterEnabled() == true %}
-                            {% if writers|length > 0 %}
-                                <li class="detail detail-writer">
-                                    <span class="text-muted d-block d-sm-block detail-label">{% if writers|length > 1 %}Writers{% else %}Writer{% endif %}</span>
-                                    {% for writer in writers %}
-                                        <span class="float-md-right detail-value">
-
-                                        {% if writer.getProfileEnabled() == true %}
-                                            <a href="{{ path('people_item', {'username': writer.getUsername()}) }}" class="person">
-                                                <img class="float-md-left avatar" src="{{ asset('img/people/' ~ writer.getAvatar()) }}" />
-                                                {{ writer.getFullName() }}
-                                            </a>
-                                        {% else %}
-                                            <img class="float-md-left avatar" src="{{ asset('img/people/' ~ writer.getAvatar()) }}" />
-                                            <span class="position">
-                                                {{ writer.getFullName() }}
-                                            </span>
-                                        {% endif %}
-
-{#                                    <span class="position">
-
-                                        {% if writer.getProfileEnabled() == true %}
-                                            <a href="{{ path('people_item', {'username': writer.getUsername()}) }}" class="person">
-                                                {{ writer.getFullName() }}
-                                            </a>
-                                        {% else %}
-                                            {{ writer.getFullName() }}
-                                        {% endif %}
-
-                                    </span>#}
-                                        {% if writer.getShortBiography() is not empty %}
-                                            <span class="d-none d-md-block description">
-                                        {{ writer.getShortBiography()|raw }}
-                                    </span>
-                                            {% endif %}
-                                </span>
-                                        {% if site.site.getAllowProfileClaim() == true and writer.getClaimed() == false %}
-                                            <div class="text-right">
-                                                Is this you? <a href="mailto:{{ site.site.getEmail() }}">Click here to claim this profile</a>
-                                            </div>
-                                        {% endif %}
-                                    {% endfor %}
-                                </li>
-                            {% endif %}
+                        {% if project.getDirectorEnabled() == true and project.getDirectors()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'directors', 'title': {'single': 'Director', 'multiple': 'Directors'}, 'objects': project.getDirectors()} %}
                         {% endif %}
 
-                        {% if project.getProducerEnabled() == true %}
-                            {% if producers|length > 0 %}
-                                <li class="detail detail-producer">
-                                    <span class="text-muted d-block d-sm-block detail-label">{% if producers|length > 1 %}Producers{% else %}Producer{% endif %}</span>
-                                {% for producer in producers %}
-                                    <span class="float-md-right detail-value">
-
-                                        {% if producer.getProfileEnabled() == true %}
-                                            <a href="{{ path('people_item', {'username': producer.getUsername()}) }}" class="person">
-                                                <img class="float-md-left avatar" src="{{ asset('img/people/' ~ producer.getAvatar()) }}" />
-                                                {{ producer.getFullName() }}
-                                            </a>
-                                        {% else %}
-                                            <img class="float-md-left avatar" src="{{ asset('img/people/' ~ producer.getAvatar()) }}" />
-                                            <span class="position">
-                                                {{ producer.getFullName() }}
-                                            </span>
-                                        {% endif %}
-
-{#                                        <span class="position">
-
-                                         {% if producer.getProfileEnabled() == true %}
-                                             <a href="{{ path('people_item', {'username': producer.getUsername()}) }}" class="person">
-                                                {{ producer.getFullName() }}
-                                            </a>
-                                         {% else %}
-                                             {{ producer.getFullName() }}
-                                         {% endif %}
-
-                                        </span>#}
-                                    {% if producer.getShortBiography() is not empty %}
-                                        <span class="d-none d-md-block description">
-                                            {{ producer.getShortBiography()|raw }}
-                                        </span>
-                                    {% endif %}
-                                    </span>
-                                    {% if site.site.getAllowProfileClaim() == true and producer.getClaimed() == false %}
-                                        <div class="text-right">
-                                            Is this you? <a href="mailto:{{ site.site.getEmail() }}">Click here to claim this profile</a>
-                                        </div>
-                                    {% endif %}
-                                {% endfor %}
-                                </li>
-                            {% endif %}
+                        {% if project.getWriterEnabled() == true and project.getWriters()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'writers', 'title': {'single': 'Writer', 'multiple': 'Writers'}, 'objects': project.getWriters()} %}
                         {% endif %}
 
-                        {% if project.getCoProducerEnabled() == true %}
-                            {% if coProducers|length > 0 %}
-                                <li class="detail detail-producer">
-                                    <span class="text-muted d-block d-sm-block detail-label">{% if coProducers|length > 1 %}Co-Producers{% else %}Co-Producer{% endif %}</span>
-                                {% for coProducer in coProducers %}
-                                    <span class="float-md-right detail-value">
-
-                                        {% if coProducer.getProfileEnabled() == true %}
-                                            <a href="{{ path('people_item', {'username': coProducer.getUsername()}) }}" class="person">
-                                                <img class="float-md-left avatar" src="{{ asset('img/people/' ~ coProducer.getAvatar()) }}" />
-                                                {{ coProducer.getFullName() }}
-                                            </a>
-                                        {% else %}
-                                            <img class="float-md-left avatar" src="{{ asset('img/people/' ~ coProducer.getAvatar()) }}" />
-                                            <span class="position">
-                                                {{ coProducer.getFullName() }}
-                                            </span>
-                                        {% endif %}
-
-{#                                        <span class="position">
-
-                                         {% if coProducer.getProfileEnabled() == true %}
-                                             <a href="{{ path('people_item', {'username': coProducer.getUsername()}) }}" class="person">
-                                                {{ coProducer.getFullName() }}
-                                            </a>
-                                         {% else %}
-                                             {{ coProducer.getFullName() }}
-                                         {% endif %}
-
-                                        </span>#}
-                                    {% if coProducer.getShortBiography() is not empty %}
-                                        <span class="d-none d-md-block description">
-                                            {{ coProducer.getShortBiography()|raw }}
-                                        </span>
-                                    {% endif %}
-                                    </span>
-                                    {% if site.site.getAllowProfileClaim() == true and coProducer.getClaimed() == false %}
-                                        <div class="text-right">
-                                            Is this you? <a href="mailto:{{ site.site.getEmail() }}">Click here to claim this profile</a>
-                                        </div>
-                                    {% endif %}
-                                {% endfor %}
-                                </li>
-                            {% endif %}
+                        {% if project.getAuthorEnabled() == true and project.getAuthors()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'authors', 'title': {'single': 'Author', 'multiple': 'Authors'}, 'objects': project.getAuthors()} %}
                         {% endif %}
 
-                        {% if project.getExecutiveProducerEnabled() == true %}
-                            {% if executiveProducers|length > 0 %}
-                                <li class="detail detail-producer">
-                                    <span class="text-muted d-block d-sm-block detail-label">{% if executiveProducers|length > 1 %}Executive Producers{% else %}Executive Producer{% endif %}</span>
-                                    {% for executiveProducer in executiveProducers %}
-                                        <span class="float-md-right detail-value">
-
-                                    {% if executiveProducer.getProfileEnabled() == true %}
-                                        <a href="{{ path('people_item', {'username': executiveProducer.getUsername()}) }}" class="person">
-                                            <img class="float-md-left avatar" src="{{ asset('img/people/' ~ executiveProducer.getAvatar()) }}" />
-                                            {{ executiveProducer.getFullName() }}
-                                        </a>
-                                    {% else %}
-                                        <img class="float-md-left avatar" src="{{ asset('img/people/' ~ executiveProducer.getAvatar()) }}" />
-                                        <span class="position">
-                                            {{ executiveProducer.getFullName() }}
-                                        </span>
-                                    {% endif %}
-
-{#                                    <span class="position">
-
-                                     {% if executiveProducer.getProfileEnabled() == true %}
-                                         <a href="{{ path('people_item', {'username': executiveProducer.getUsername()}) }}" class="person">
-                                            {{ executiveProducer.getFullName() }}
-                                        </a>
-                                     {% else %}
-                                         {{ executiveProducer.getFullName() }}
-                                     {% endif %}
-
-                                    </span>#}
-                                            {% if executiveProducer.getShortBiography() is not empty %}
-                                                <span class="d-none d-md-block description">
-                                        {{ executiveProducer.getShortBiography()|raw }}
-                                    </span>
-                                            {% endif %}
-                                </span>
-                                        {% if site.site.getAllowProfileClaim() == true and executiveProducer.getClaimed() == false %}
-                                            <div class="text-right">
-                                                Is this you? <a href="mailto:{{ site.site.getEmail() }}">Click here to claim this profile</a>
-                                            </div>
-                                        {% endif %}
-                                    {% endfor %}
-                                </li>
-                            {% endif %}
+                        {% if project.getProducerEnabled() == true and project.getProducers()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'producers', 'title': {'single': 'Producer', 'multiple': 'Producers'}, 'objects': project.getProducers()} %}
                         {% endif %}
 
-                        {% if project.getCoExecutiveProducerEnabled() == true %}
-                            {% if coExecutiveProducers|length > 0 %}
-                                <li class="detail detail-producer">
-                                    <span class="text-muted d-block d-sm-block detail-label">{% if coExecutiveProducers|length > 1 %}Co-Executive Producers{% else %}Co-Executive Producer{% endif %}</span>
-                                    {% for coExecutiveProducer in coExecutiveProducers %}
-                                        <span class="float-md-right detail-value">
-
-                                {% if coExecutiveProducer.getProfileEnabled() == true %}
-                                    <a href="{{ path('people_item', {'username': coExecutiveProducer.getUsername()}) }}" class="person">
-                                        <img class="float-md-left avatar" src="{{ asset('img/people/' ~ coExecutiveProducer.getAvatar()) }}" />
-                                        {{ coExecutiveProducer.getFullName() }}
-                                    </a>
-                                {% else %}
-                                    <img class="float-md-left avatar" src="{{ asset('img/people/' ~ coExecutiveProducer.getAvatar()) }}" />
-                                    <span class="position">
-                                        {{ coExecutiveProducer.getFullName() }}
-                                    </span>
-                                {% endif %}
-
-{#                                            <span class="position">
-
-                                 {% if coExecutiveProducer.getProfileEnabled() == true %}
-                                     <a href="{{ path('people_item', {'username': coExecutiveProducer.getUsername()}) }}" class="person">
-                                        {{ coExecutiveProducer.getFullName() }}
-                                    </a>
-                                 {% else %}
-                                     {{ coExecutiveProducer.getFullName() }}
-                                 {% endif %}
-
-                                </span>#}
-                                            {% if coExecutiveProducer.getShortBiography() is not empty %}
-                                                <span class="d-none d-md-block description">
-                                    {{ coExecutiveProducer.getShortBiography()|raw }}
-                                </span>
-                                            {% endif %}
-                            </span>
-                                        {% if site.site.getAllowProfileClaim() == true and coExecutiveProducer.getClaimed() == false %}
-                                            <div class="text-right">
-                                                Is this you? <a href="mailto:{{ site.site.getEmail() }}">Click here to claim this profile</a>
-                                            </div>
-                                        {% endif %}
-                                    {% endfor %}
-                                </li>
-                            {% endif %}
+                        {% if project.getCoProducerEnabled() == true and project.getCoProducers()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'co-producers', 'title': {'single': 'Co-Producer', 'multiple': 'Co-Producers'}, 'objects': project.getCoProducers()} %}
                         {% endif %}
 
-                        {% if project.getCollaboratorEnabled() == true %}
-                            {% if collaborators|length > 0 %}
-                                <li class="detail detail-producer">
-                                    <span class="text-muted d-block d-sm-block detail-label">{% if collaborators|length > 1 %}Partners{% else %}Partner{% endif %}</span>
-                                    {% for collaborator in collaborators %}
-                                        <span class="float-md-right detail-value">
-
-                            {% if collaborator.getProfileEnabled() == true %}
-                                <a href="{{ path('people_item', {'username': collaborator.getUsername()}) }}" class="person">
-                                    <img class="float-md-left avatar" src="{{ asset('img/people/' ~ collaborator.getAvatar()) }}" />
-                                    {{ collaborator.getFullName() }}
-                                </a>
-                            {% else %}
-                                <img class="float-md-left avatar" src="{{ asset('img/people/' ~ collaborator.getAvatar()) }}" />
-                                <span class="position">
-                                    {{ collaborator.getFullName() }}
-                                </span>
-                            {% endif %}
-
-{#                                            <span class="position">
-
-                             {% if collaborator.getProfileEnabled() == true %}
-                                 <a href="{{ path('people_item', {'username': collaborator.getUsername()}) }}" class="person">
-                                    {{ collaborator.getFullName() }}
-                                </a>
-                             {% else %}
-                                 {{ collaborator.getFullName() }}
-                             {% endif %}
-
-                            </span>#}
-                                            {% if collaborator.getShortBiography() is not empty %}
-                                                <span class="d-none d-md-block description">
-                                {{ collaborator.getShortBiography()|raw }}
-                            </span>
-                                            {% endif %}
-                        </span>
-                                        {% if site.site.getAllowProfileClaim() == true and collaborator.getClaimed() == false %}
-                                            <div class="text-right">
-                                                Is this you? <a href="mailto:{{ site.site.getEmail() }}">Click here to claim this profile</a>
-                                            </div>
-                                        {% endif %}
-                                    {% endfor %}
-                                </li>
-                            {% endif %}
+                        {% if project.getLineProducerEnabled() == true and project.getLineProducers()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'line-producers', 'title': {'single': 'Line Producer', 'multiple': 'Line Producers'}, 'objects': project.getLineProducers()} %}
                         {% endif %}
-                        {#
-                            <li class="detail detail-crew"><span class="text-muted d-block d-sm-inline-block detail-label">Crew </span><span class="detail-value"><span class="position"><span class="text-muted d-block d-md-inline-block label">Job Name</span><a href="#" class="person">Chloe Rush</a></span>
-                                </span><span class="detail-value"><span class="position"><span class="text-muted d-block d-md-inline-block label">Job Name</span><a href="#" class="person">Ben Jones</a></span>
-                                </span>
-                            </li>
-                            #}
+
+                        {% if project.getAssociateProducerEnabled() == true and project.getAssociateProducers()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'associate-producers', 'title': {'single': 'Associate Producer', 'multiple': 'Associate Producers'}, 'objects': project.getAssociateProducers()} %}
+                        {% endif %}
+
+                        {% if project.getExecutiveProducerEnabled() == true and project.getExecutiveProducers()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'executive-producers', 'title': {'single': 'Executive Producer', 'multiple': 'Executive Producers'}, 'objects': project.getExecutiveProducers()} %}
+                        {% endif %}
+
+                        {% if project.getCoExecutiveProducerEnabled() == true and project.getCoExecutiveProducers()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'co-executive-producers', 'title': {'single': 'Co-Executive Producer', 'multiple': 'Co-Executive Producers'}, 'objects': project.getCoExecutiveProducers()} %}
+                        {% endif %}
+
+                        {% if project.getCreatorEnabled() == true and project.getCreators()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'creators', 'title': {'single': 'Created By', 'multiple': 'Created By'}, 'objects': project.getCreators()} %}
+                        {% endif %}
+
+                        {% if project.getCollaboratorEnabled() == true and project.getCollaborators()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'collaborators', 'title': {'single': 'Partner', 'multiple': 'Partners'}, 'objects': project.getCollaborators()} %}
+                        {% endif %}
+
                         </ul>
                     </div>
                 </div>

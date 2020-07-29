@@ -1,12 +1,14 @@
 {% if objects|length > 0 %}
-    <li class="detail detail-writer" id="{{ anchor }}">
+    <li class="detail person-list detail-{{ title.single|lower }}" id="{{ anchor }}">
         <span class="text-muted d-block d-sm-block detail-label">
             {% if objects|length > 1 %}{{ title.multiple }}{% else %}{{ title.single }}{% endif %}
+            {% if top == true %}
             <span class="float-right">
-                <a href="#person-filter">
+                <a class="person-list-filter"  href="#person-filter">
                     <i class="fa fa-chevron-circle-up" style="color:#5f5f5f;"></i>
                 </a>
             </span>
+            {% endif %}
         </span>
         {% for object in objects %}
             <span class="float-md-right detail-value">

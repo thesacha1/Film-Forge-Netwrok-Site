@@ -99,6 +99,7 @@
 {% endblock body %}
 
 {% block jquery_foot %}
+    $(document).ready(function() {
     {% if landing_page_video is not null %}
         $('#c-modal-landing-video').modal('show');
 
@@ -108,12 +109,21 @@
 
         var player = new Vimeo.Player('{{ landing_page_video.code }}', {
             id: {{ landing_page_video.code }},
-            width: width,
-            height: height,
+            height: 430,
             loop: false,
             controls: true,
             autoplay: true
         });
+        player.play();
+
+        var dimLights = function() {
+            $('div.landing-video-cover').addClass('lights-off');
+            $('#{{ landing_page_video.code }}').addClass('screen-on');
+            console.log('lights off');
+        }
+
+        player.on('play', dimLights);
+        player.on('loaded', dimLights);
 
         player.on('ended', function(data) {
             $('#c-modal-landing-video').modal('hide');
@@ -124,4 +134,5 @@
         })
         {% endif %}
     {% endif %}
+    });
 {% endblock jquery_foot %}

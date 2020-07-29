@@ -67,7 +67,7 @@
                         <h6 style="background-color: #232323;padding: 10px;">Partners</h6>
                         {% for partner in project.getPartners() %}
                             <a href="{{ path('project_partner', {'slug': partner.getSlug()}) }}">
-                                <img src="{{ vich_uploader_asset(partner, 'logoImage') }}" />
+                                <img class="img-fluid d-inline-block" src="{{ vich_uploader_asset(partner, 'logoImage') }}" />
                             </a>
                         {% endfor %}
                     {% endif %}
@@ -180,12 +180,20 @@
 
                 <div class="col-md-12 col-lg-12 people" id="person-filter">
                     <div class="filtr-controls">
+
                         <span class="text-uppercase text-muted">
                             <strong>Jump To: </strong>
                         </span>
+
                         {% if project.getActorEnabled() == true and project.getActors()|length > 0 %}
                             <span>
                                 <a href="#actors">Cast</a>
+                            </span>
+                        {% endif %}
+
+                        {% if project.getCharacterEnabled() == true and project.getCharacters()|length > 0 %}
+                            <span>
+                                <a href="#characters">Characters</a>
                             </span>
                         {% endif %}
 
@@ -219,6 +227,18 @@
                             </span>
                         {% endif %}
 
+                        {% if project.getLineProducerEnabled() == true and project.getLineProducers()|length > 0 %}
+                            <span>
+                                <a href="#line-producers">Line Producers</a>
+                            </span>
+                        {% endif %}
+
+                        {% if project.getAssociateProducerEnabled() == true and project.getAssociateProducers()|length > 0 %}
+                            <span>
+                                <a href="#associate-producers">Associate Producers</a>
+                            </span>
+                        {% endif %}
+
                         {% if project.getExecutiveProducerEnabled() == true and project.getExecutiveProducers()|length > 0 %}
                             <span>
                                 <a href="#executive-producers">Executive Producers</a>
@@ -231,94 +251,83 @@
                             </span>
                         {% endif %}
 
-                        {% if project.getCollaboratorEnabled() == true and project.getCollaborators()|length > 0 %}
-                            <span>
-                                <a href="#collaborators">Partners</a>
-                            </span>
-                        {% endif %}
-
-                        {% if project.getAssociateProducerEnabled() == true and project.getAssociateProducers()|length > 0 %}
-                            <span>
-                                <a href="#associate-producers">Associate Producers</a>
-                            </span>
-                        {% endif %}
-
-                        {% if project.getLineProducerEnabled() == true and project.getLineProducers()|length > 0 %}
-                            <span>
-                                <a href="#line-producers">Line Producers</a>
-                            </span>
-                        {% endif %}
-
                         {% if project.getCreatorEnabled() == true and project.getCreators()|length > 0 %}
                             <span>
                                 <a href="#creators">Created By</a>
                             </span>
                         {% endif %}
 
-                        {% if project.getCharacterEnabled() == true and project.getCharacters()|length > 0 %}
+                        {% if project.getCollaboratorEnabled() == true and project.getCollaborators()|length > 0 %}
                             <span>
-                                <a href="#characters">Characters</a>
+                                <a href="#collaborators">Partners</a>
                             </span>
                         {% endif %}
+
                     </div>
                 </div>
                 <div class="col-md-12 col-lg-12 people">
+
+                    <div class="col-12">
+                        <a href="#site-top" class="go-to-top-breaker float-right">
+                            <i class="fa fa-chevron-circle-up"></i>
+                        </a>
+                    </div>
+
                     <div class="details">
 
                         <ul class="list-unstyled">
 
                         {% if project.getActorEnabled() == true and project.getActors()|length > 0 %}
-                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'actors', 'title': {'single': 'Cast', 'multiple': 'Cast'}, 'objects': project.getActors()} %}
-                        {% endif %}
-
-                        {% if project.getDirectorEnabled() == true and project.getActors()|length > 0 %}
-                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'directors', 'title': {'single': 'Director', 'multiple': 'Directors'}, 'objects': project.getDirectors()} %}
-                        {% endif %}
-
-                        {% if project.getWriterEnabled() == true and project.getWriters()|length > 0 %}
-                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'writers', 'title': {'single': 'Writer', 'multiple': 'Writers'}, 'objects': project.getWriters()} %}
-                        {% endif %}
-
-                        {% if project.getAuthorEnabled() == true and project.getAuthors()|length > 0 %}
-                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'authors', 'title': {'single': 'Author', 'multiple': 'Authors'}, 'objects': project.getAuthors()} %}
-                        {% endif %}
-
-                        {% if project.getProducerEnabled() == true and project.getProducers()|length > 0 %}
-                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'producers', 'title': {'single': 'Producer', 'multiple': 'Producers'}, 'objects': project.getProducers()} %}
-                        {% endif %}
-
-                        {% if project.getCoProducerEnabled() == true and project.getCoProducers()|length > 0 %}
-                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'co-producers', 'title': {'single': 'Co-Producer', 'multiple': 'Co-Producers'}, 'objects': project.getCoProducers()} %}
-                        {% endif %}
-
-                        {% if project.getExecutiveProducerEnabled() == true and project.getExecutiveProducers()|length > 0 %}
-                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'executive-producers', 'title': {'single': 'Executive Producer', 'multiple': 'Executive Producers'}, 'objects': project.getExecutiveProducers()} %}
-                        {% endif %}
-
-                        {% if project.getCoExecutiveProducerEnabled() == true and project.getCoExecutiveProducers()|length > 0 %}
-                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'co-executive-producers', 'title': {'single': 'Co-Executive Producer', 'multiple': 'Co-Executive Producers'}, 'objects': project.getCoExecutiveProducers()} %}
-                        {% endif %}
-
-                        {% if project.getCollaboratorEnabled() == true and project.getCollaborators()|length > 0 %}
-                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'collaborators', 'title': {'single': 'Partner', 'multiple': 'Partners'}, 'objects': project.getCollaborators()} %}
-                        {% endif %}
-
-                        {% if project.getAssociateProducerEnabled() == true and project.getAssociateProducers()|length > 0 %}
-                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'associate-producers', 'title': {'single': 'Associate Producer', 'multiple': 'Associate Producers'}, 'objects': project.getAssociateProducers()} %}
-                        {% endif %}
-
-                        {% if project.getLineProducerEnabled() == true and project.getLineProducers()|length > 0 %}
-                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'line-producers', 'title': {'single': 'Line Producer', 'multiple': 'Line Producers'}, 'objects': project.getLineProducers()} %}
-                        {% endif %}
-
-                        {% if project.getCreatorEnabled() == true and project.getCreators()|length > 0 %}
-                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'creators', 'title': {'single': 'Created By', 'multiple': 'Created By'}, 'objects': project.getCreators()} %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'actors', 'top': false, 'title': {'single': 'Cast', 'multiple': 'Cast'}, 'objects': project.getActors()} %}
                         {% endif %}
 
                         {% if project.getCharacterEnabled() == true and project.getCharacters()|length > 0 %}
-                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'characters', 'title': {'single': 'Characters', 'multiple': 'Characters'}, 'objects': project.getCharacters()} %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'characters', 'top': true, 'title': {'single': 'Characters', 'multiple': 'Characters'}, 'objects': project.getCharacters()} %}
                         {% endif %}
 
+                        {% if project.getDirectorEnabled() == true and project.getDirectors()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'directors', 'top': true, 'title': {'single': 'Director', 'multiple': 'Directors'}, 'objects': project.getDirectors()} %}
+                        {% endif %}
+
+                        {% if project.getWriterEnabled() == true and project.getWriters()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'writers', 'top': true, 'title': {'single': 'Writer', 'multiple': 'Writers'}, 'objects': project.getWriters()} %}
+                        {% endif %}
+
+                        {% if project.getAuthorEnabled() == true and project.getAuthors()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'authors', 'top': true, 'title': {'single': 'Author', 'multiple': 'Authors'}, 'objects': project.getAuthors()} %}
+                        {% endif %}
+
+                        {% if project.getProducerEnabled() == true and project.getProducers()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'producers', 'top': true, 'title': {'single': 'Producer', 'multiple': 'Producers'}, 'objects': project.getProducers()} %}
+                        {% endif %}
+
+                        {% if project.getCoProducerEnabled() == true and project.getCoProducers()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'co-producers', 'top': true, 'title': {'single': 'Co-Producer', 'multiple': 'Co-Producers'}, 'objects': project.getCoProducers()} %}
+                        {% endif %}
+
+                        {% if project.getLineProducerEnabled() == true and project.getLineProducers()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'line-producers', 'top': true, 'title': {'single': 'Line Producer', 'multiple': 'Line Producers'}, 'objects': project.getLineProducers()} %}
+                        {% endif %}
+
+                        {% if project.getAssociateProducerEnabled() == true and project.getAssociateProducers()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'associate-producers', 'top': true, 'title': {'single': 'Associate Producer', 'multiple': 'Associate Producers'}, 'objects': project.getAssociateProducers()} %}
+                        {% endif %}
+
+                        {% if project.getExecutiveProducerEnabled() == true and project.getExecutiveProducers()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'executive-producers', 'top': true, 'title': {'single': 'Executive Producer', 'multiple': 'Executive Producers'}, 'objects': project.getExecutiveProducers()} %}
+                        {% endif %}
+
+                        {% if project.getCoExecutiveProducerEnabled() == true and project.getCoExecutiveProducers()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'co-executive-producers', 'top': true, 'title': {'single': 'Co-Executive Producer', 'multiple': 'Co-Executive Producers'}, 'objects': project.getCoExecutiveProducers()} %}
+                        {% endif %}
+
+                        {% if project.getCreatorEnabled() == true and project.getCreators()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'creators', 'top': true, 'title': {'single': 'Created By', 'multiple': 'Created By'}, 'objects': project.getCreators()} %}
+                        {% endif %}
+
+                        {% if project.getCollaboratorEnabled() == true and project.getCollaborators()|length > 0 %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'collaborators', 'top': true, 'title': {'single': 'Partner', 'multiple': 'Partners'}, 'objects': project.getCollaborators()} %}
+                        {% endif %}
 
                         </ul>
                     </div>
