@@ -187,79 +187,79 @@
 
                         {% if project.getActorEnabled() == true and project.getActors()|length > 0 %}
                             <span>
-                                <a href="#actors">Cast</a>
+                                <a href="#actors">{% if project.getActors()|length == 1 %}Cast{% else %}Cast{% endif %}</a>
                             </span>
                         {% endif %}
 
                         {% if project.getCharacterEnabled() == true and project.getCharacters()|length > 0 %}
                             <span>
-                                <a href="#characters">Characters</a>
+                                <a href="#characters">{% if project.getCharacters()|length == 1 %}Characters{% else %}Characters{% endif %}</a>
                             </span>
                         {% endif %}
 
                         {% if project.getDirectorEnabled() == true and project.getDirectors()|length > 0 %}
                             <span>
-                                <a href="#directors">Directors</a>
+                                <a href="#directors">{% if project.getDirectors()|length == 1 %}Director{% else %}Directors{% endif %}</a>
                             </span>
                         {% endif %}
 
                         {% if project.getWriterEnabled() == true and project.getWriters()|length > 0 %}
                             <span>
-                                <a href="#writers">Writers</a>
+                                <a href="#writers">{% if project.getWriters()|length == 1 %}Writer{% else %}Writers{% endif %}</a>
                             </span>
                         {% endif %}
 
                         {% if project.getAuthorEnabled() == true and project.getAuthors()|length > 0 %}
                             <span>
-                                <a href="#authors">Authors</a>
+                                <a href="#authors">{% if project.getAuthors()|length == 1 %}Author{% else %}Authors{% endif %}</a>
                             </span>
                         {% endif %}
 
                         {% if project.getProducerEnabled() == true and project.getProducers()|length > 0 %}
                             <span>
-                                <a href="#producers">Producers</a>
+                                <a href="#producers">{% if project.getProducers()|length == 1 %}Producer{% else %}Producers{% endif %}</a>
                             </span>
                         {% endif %}
 
                         {% if project.getCoProducerEnabled() == true and project.getCoProducers()|length > 0 %}
                             <span>
-                                <a href="#co-producers">Co-Producers</a>
+                                <a href="#co-producers">{% if project.getCoProducers()|length == 1 %}Co-Producer{% else %}Co-Producers{% endif %}</a>
                             </span>
                         {% endif %}
 
                         {% if project.getLineProducerEnabled() == true and project.getLineProducers()|length > 0 %}
                             <span>
-                                <a href="#line-producers">Line Producers</a>
+                                <a href="#line-producers">{% if project.getLineProducers()|length == 1 %}Line Producer{% else %}Line Producers{% endif %}</a>
                             </span>
                         {% endif %}
 
                         {% if project.getAssociateProducerEnabled() == true and project.getAssociateProducers()|length > 0 %}
                             <span>
-                                <a href="#associate-producers">Associate Producers</a>
+                                <a href="#associate-producers">{% if project.getAssociateProducers()|length == 1 %}Associate Producer{% else %}Associate Producers{% endif %}</a>
                             </span>
                         {% endif %}
 
                         {% if project.getExecutiveProducerEnabled() == true and project.getExecutiveProducers()|length > 0 %}
                             <span>
-                                <a href="#executive-producers">Executive Producers</a>
+                                <a href="#executive-producers">{% if project.getExecutiveProducers()|length == 1 %}Executive Producer{% else %}Executive Producers{% endif %}</a>
                             </span>
                         {% endif %}
 
                         {% if project.getCoExecutiveProducerEnabled() == true and project.getCoExecutiveProducers()|length > 0 %}
                             <span>
-                                <a href="#co-executive-producers">Co-Executive Producers</a>
+                                <a href="#co-executive-producers">{% if project.getCoExecutiveProducers()|length == 1 %}Co-Executive Producer{% else %}Co-Executive Producers{% endif %}</a>
                             </span>
                         {% endif %}
 
                         {% if project.getCreatorEnabled() == true and project.getCreators()|length > 0 %}
                             <span>
-                                <a href="#creators">Created By</a>
+                                <a href="#creators">{% if project.getCreators()|length == 1 %}Created By{% else %}Created By{% endif %}</a>
                             </span>
                         {% endif %}
 
                         {% if project.getCollaboratorEnabled() == true and project.getCollaborators()|length > 0 %}
                             <span>
-                                <a href="#collaborators">Partners</a>
+                                <a href="#collaborators">{% if project.getCollaborators()|length == 1 %}Partners{% else %}Partners{% endif %}</a>
                             </span>
                         {% endif %}
 
@@ -267,10 +267,12 @@
                 </div>
                 <div class="col-md-12 col-lg-12 people">
 
-                    <div class="col-12">
-                        <a href="#site-top" class="go-to-top-breaker float-right">
-                            <i class="fa fa-chevron-circle-up"></i>
-                        </a>
+                    <div class="container go-to-top-container">
+                        <div class="row d-block" id="go-to-top">
+                            <a href="#site-top" class="go-to-top go-to-top-breaker float-right">
+                                <i class="fa fa-chevron-circle-up"></i>
+                            </a>
+                        </div>
                     </div>
 
                     <div class="details">
@@ -278,7 +280,7 @@
                         <ul class="list-unstyled">
 
                         {% if project.getActorEnabled() == true and project.getActors()|length > 0 %}
-                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'actors', 'top': false, 'title': {'single': 'Cast', 'multiple': 'Cast'}, 'objects': project.getActors()} %}
+                            {% include 'views/project/partial/person.html.twig' with {'anchor': 'actors', 'top': true, 'title': {'single': 'Cast', 'multiple': 'Cast'}, 'objects': project.getActors()} %}
                         {% endif %}
 
                         {% if project.getCharacterEnabled() == true and project.getCharacters()|length > 0 %}
