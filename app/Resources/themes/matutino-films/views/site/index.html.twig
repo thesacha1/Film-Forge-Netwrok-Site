@@ -116,14 +116,18 @@
         });
         player.play();
 
-        var dimLights = function() {
-            $('div.landing-video-cover').addClass('lights-off');
-            $('#{{ landing_page_video.code }}').addClass('screen-on');
-            console.log('lights off');
-        }
+        $("#landing-video-play-icon").on('click', function() {
+           player.play();
+        });
 
-        player.on('play', dimLights);
-        player.on('loaded', dimLights);
+{#        var dimLights = function() {#}
+{#            $('div.landing-video-cover').addClass('lights-off');#}
+{#            $('#{{ landing_page_video.code }}').addClass('screen-on');#}
+{#            console.log('lights off');#}
+{#        }#}
+
+{#        player.on('play', dimLights);#}
+{#        player.on('loaded', dimLights);#}
 
         player.on('ended', function(data) {
             $('#c-modal-landing-video').modal('hide');
