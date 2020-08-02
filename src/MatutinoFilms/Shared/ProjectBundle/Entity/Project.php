@@ -387,6 +387,194 @@ class Project
     protected $writers;
 
     /**
+     * @ORM\Column(
+     *     name="writer_order",
+     *     type="string",
+     *     length=25
+     * )
+     */
+    protected $writerOrder = UserOrderModel::ORDER_LAST_NAME;
+
+    /**
+     * @ORM\Column(
+     *     name="writer_enabled",
+     *     type="boolean",
+     *     options={"default": true},
+     *     nullable=true
+     * )
+     */
+    protected $writerEnabled = true;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\UserBundle\Entity\User",
+     *     inversedBy="authorProjects",
+     *     fetch="EXTRA_LAZY"
+     * )
+     * @ORM\JoinTable(
+     *     name="rel_projects_authors"
+     * )
+     */
+    protected $authors;
+
+    /**
+     * @ORM\Column(
+     *     name="author_order",
+     *     type="string",
+     *     length=25
+     * )
+     */
+    protected $authorOrder = UserOrderModel::ORDER_LAST_NAME;
+
+    /**
+     * @ORM\Column(
+     *     name="author_enabled",
+     *     type="boolean",
+     *     options={"default": true},
+     *     nullable=true
+     * )
+     */
+    protected $authorEnabled = true;
+
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\UserBundle\Entity\User",
+     *     inversedBy="associateProducerProjects",
+     *     fetch="EXTRA_LAZY"
+     * )
+     * @ORM\JoinTable(
+     *     name="rel_projects_associate_producers"
+     * )
+     */
+    protected $associateProducers;
+
+    /**
+     * @ORM\Column(
+     *     name="associate_producer_order",
+     *     type="string",
+     *     length=25
+     * )
+     */
+    protected $associateProducerOrder = UserOrderModel::ORDER_LAST_NAME;
+
+    /**
+     * @ORM\Column(
+     *     name="associate_producer_enabled",
+     *     type="boolean",
+     *     options={"default": true},
+     *     nullable=true
+     * )
+     */
+    protected $associateProducerEnabled = true;
+
+
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\UserBundle\Entity\User",
+     *     inversedBy="lineProducerProjects",
+     *     fetch="EXTRA_LAZY"
+     * )
+     * @ORM\JoinTable(
+     *     name="rel_projects_line_producers"
+     * )
+     */
+    protected $lineProducers;
+
+    /**
+     * @ORM\Column(
+     *     name="line_producer_order",
+     *     type="string",
+     *     length=25
+     * )
+     */
+    protected $lineProducerOrder = UserOrderModel::ORDER_LAST_NAME;
+
+    /**
+     * @ORM\Column(
+     *     name="line_producer_enabled",
+     *     type="boolean",
+     *     options={"default": true},
+     *     nullable=true
+     * )
+     */
+    protected $lineProducerEnabled = true;
+
+
+
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\UserBundle\Entity\User",
+     *     inversedBy="creatorProjects",
+     *     fetch="EXTRA_LAZY"
+     * )
+     * @ORM\JoinTable(
+     *     name="rel_projects_creators"
+     * )
+     */
+    protected $creators;
+
+    /**
+     * @ORM\Column(
+     *     name="creator_order",
+     *     type="string",
+     *     length=25
+     * )
+     */
+    protected $creatorOrder = UserOrderModel::ORDER_LAST_NAME;
+
+    /**
+     * @ORM\Column(
+     *     name="creator_enabled",
+     *     type="boolean",
+     *     options={"default": true},
+     *     nullable=true
+     * )
+     */
+    protected $creatorEnabled = true;
+
+
+
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\UserBundle\Entity\User",
+     *     inversedBy="characterProjects",
+     *     fetch="EXTRA_LAZY"
+     * )
+     * @ORM\JoinTable(
+     *     name="rel_projects_characters"
+     * )
+     */
+    protected $characters;
+
+    /**
+     * @ORM\Column(
+     *     name="character_order",
+     *     type="string",
+     *     length=25
+     * )
+     */
+    protected $characterOrder = UserOrderModel::ORDER_LAST_NAME;
+
+    /**
+     * @ORM\Column(
+     *     name="character_enabled",
+     *     type="boolean",
+     *     options={"default": true},
+     *     nullable=true
+     * )
+     */
+    protected $characterEnabled = true;
+
+
+
+
+
+
+    /**
      * @ORM\ManyToMany(
      *     targetEntity="MatutinoFilms\UserBundle\Entity\User",
      *     inversedBy="executiveProducerProjects",
@@ -447,25 +635,6 @@ class Project
      * )
      */
     protected $coExecutiveProducerEnabled = true;
-
-    /**
-     * @ORM\Column(
-     *     name="writer_order",
-     *     type="string",
-     *     length=25
-     * )
-     */
-    protected $writerOrder = UserOrderModel::ORDER_LAST_NAME;
-
-    /**
-     * @ORM\Column(
-     *     name="writer_enabled",
-     *     type="boolean",
-     *     options={"default": true},
-     *     nullable=true
-     * )
-     */
-    protected $writerEnabled = true;
 
     /**
      * @ORM\ManyToMany(
@@ -1042,6 +1211,11 @@ class Project
         $this->directors = new ArrayCollection();
         $this->actors = new ArrayCollection();
         $this->writers = new ArrayCollection();
+        $this->authors = new ArrayCollection();
+        $this->associateProducers = new ArrayCollection();
+        $this->lineProducers = new ArrayCollection();
+        $this->creators = new ArrayCollection();
+        $this->characters = new ArrayCollection();
         $this->coProducers = new ArrayCollection();
         $this->producers = new ArrayCollection();
         $this->executiveProducers = new ArrayCollection();
@@ -1743,6 +1917,493 @@ class Project
             $this->writers->removeElement($writer);
         }
     }
+
+    /**
+     * @return mixed
+     */
+    public function getAuthors()
+    {
+        $criteria = $this->getOrderCriteria($this->authorOrder);
+
+        return $this->authors->matching($criteria);
+    }
+
+    /**
+     * @param mixed $authors
+     * @return $this
+     */
+    public function setAuthors($authors)
+    {
+        if (0 < count($authors)) {
+            foreach ($authors as $author) {
+                $this->authors->add($author);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $author
+     * @return $this
+     */
+    public function addAuthor(User $author)
+    {
+        $author->addAuthorProject($this);
+
+        if (false === $this->authors->contains($author)) {
+            $this->authors->add($author);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $author
+     */
+    public function removeAuthor(User $author)
+    {
+        if (true === $this->authors->contains($author)) {
+            $this->authors->removeElement($author);
+        }
+    }
+
+    /**
+     * @return string
+     */
+    public function getAuthorOrder()
+    {
+        return $this->authorOrder;
+    }
+
+    /**
+     * @param string $authorOrder
+     */
+    public function setAuthorOrder($authorOrder)
+    {
+        $this->authorOrder = $authorOrder;
+    }
+
+    /**
+     * @return bool
+     */
+    public function getAuthorEnabled()
+    {
+        return $this->authorEnabled;
+    }
+
+    /**
+     * @param bool $authorEnabled
+     */
+    public function setAuthorEnabled($authorEnabled)
+    {
+        $this->authorEnabled = $authorEnabled;
+    }
+
+
+
+
+
+
+
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getAssociateProducers()
+    {
+        $criteria = $this->getOrderCriteria($this->associateProducerOrder);
+
+        return $this->associateProducers->matching($criteria);
+    }
+
+    /**
+     * @param mixed $associateProducers
+     * @return $this
+     */
+    public function setAssociateProducers($associateProducers)
+    {
+        if (0 < count($associateProducers)) {
+            foreach ($associateProducers as $associateProducer) {
+                $this->associateProducers->add($associateProducer);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $associateProducer
+     * @return $this
+     */
+    public function addAssociateProducer(User $associateProducer)
+    {
+        $associateProducer->addAssociateProducerProject($this);
+
+        if (false === $this->associateProducers->contains($associateProducer)) {
+            $this->associateProducers->add($associateProducer);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $associateProducer
+     */
+    public function removeAssociateProducer(User $associateProducer)
+    {
+        if (true === $this->associateProducers->contains($associateProducer)) {
+            $this->associateProducers->removeElement($associateProducer);
+        }
+    }
+
+    /**
+     * @return string
+     */
+    public function getAssociateProducerOrder()
+    {
+        return $this->associateProducerOrder;
+    }
+
+    /**
+     * @param string $associateProducerOrder
+     */
+    public function setAssociateProducerOrder($associateProducerOrder)
+    {
+        $this->associateProducerOrder = $associateProducerOrder;
+    }
+
+    /**
+     * @return bool
+     */
+    public function getAssociateProducerEnabled()
+    {
+        return $this->associateProducerEnabled;
+    }
+
+    /**
+     * @param bool $associateProducerEnabled
+     */
+    public function setAssociateProducerEnabled($associateProducerEnabled)
+    {
+        $this->associateProducerEnabled = $associateProducerEnabled;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getLineProducers()
+    {
+        $criteria = $this->getOrderCriteria($this->lineProducerOrder);
+
+        return $this->lineProducers->matching($criteria);
+    }
+
+    /**
+     * @param mixed $lineProducers
+     * @return $this
+     */
+    public function setLineProducers($lineProducers)
+    {
+        if (0 < count($lineProducers)) {
+            foreach ($lineProducers as $lineProducer) {
+                $this->lineProducers->add($lineProducer);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $lineProducer
+     * @return $this
+     */
+    public function addLineProducer(User $lineProducer)
+    {
+        $lineProducer->addLineProducerProject($this);
+
+        if (false === $this->lineProducers->contains($lineProducer)) {
+            $this->lineProducers->add($lineProducer);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $lineProducer
+     */
+    public function removeLineProducer(User $lineProducer)
+    {
+        if (true === $this->lineProducers->contains($lineProducer)) {
+            $this->lineProducers->removeElement($lineProducer);
+        }
+    }
+
+    /**
+     * @return string
+     */
+    public function getLineProducerOrder()
+    {
+        return $this->lineProducerOrder;
+    }
+
+    /**
+     * @param string $lineProducerOrder
+     */
+    public function setLineProducerOrder($lineProducerOrder)
+    {
+        $this->lineProducerOrder = $lineProducerOrder;
+    }
+
+    /**
+     * @return bool
+     */
+    public function getLineProducerEnabled()
+    {
+        return $this->lineProducerEnabled;
+    }
+
+    /**
+     * @param bool $lineProducerEnabled
+     */
+    public function setLineProducerEnabled($lineProducerEnabled)
+    {
+        $this->lineProducerEnabled = $lineProducerEnabled;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getCreators()
+    {
+        $criteria = $this->getOrderCriteria($this->creatorOrder);
+
+        return $this->creators->matching($criteria);
+    }
+
+    /**
+     * @param mixed $creators
+     * @return $this
+     */
+    public function setCreators($creators)
+    {
+        if (0 < count($creators)) {
+            foreach ($creators as $creator) {
+                $this->creators->add($creator);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $creator
+     * @return $this
+     */
+    public function addCreator(User $creator)
+    {
+        $creator->addCreatorProject($this);
+
+        if (false === $this->creators->contains($creator)) {
+            $this->creators->add($creator);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $creator
+     */
+    public function removeCreator(User $creator)
+    {
+        if (true === $this->creators->contains($creator)) {
+            $this->creators->removeElement($creator);
+        }
+    }
+
+    /**
+     * @return string
+     */
+    public function getCreatorOrder()
+    {
+        return $this->creatorOrder;
+    }
+
+    /**
+     * @param string $creatorOrder
+     */
+    public function setCreatorOrder($creatorOrder)
+    {
+        $this->creatorOrder = $creatorOrder;
+    }
+
+    /**
+     * @return bool
+     */
+    public function getCreatorEnabled()
+    {
+        return $this->creatorEnabled;
+    }
+
+    /**
+     * @param bool $creatorEnabled
+     */
+    public function setCreatorEnabled($creatorEnabled)
+    {
+        $this->creatorEnabled = $creatorEnabled;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getCharacters()
+    {
+        $criteria = $this->getOrderCriteria($this->characterOrder);
+
+        return $this->characters->matching($criteria);
+    }
+
+    /**
+     * @param mixed $characters
+     * @return $this
+     */
+    public function setCharacters($characters)
+    {
+        if (0 < count($characters)) {
+            foreach ($characters as $character) {
+                $this->characters->add($character);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $character
+     * @return $this
+     */
+    public function addCharacter(User $character)
+    {
+        $character->addCharacterProject($this);
+
+        if (false === $this->characters->contains($character)) {
+            $this->characters->add($character);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param User $character
+     */
+    public function removeCharacter(User $character)
+    {
+        if (true === $this->characters->contains($character)) {
+            $this->characters->removeElement($character);
+        }
+    }
+
+    /**
+     * @return string
+     */
+    public function getCharacterOrder()
+    {
+        return $this->characterOrder;
+    }
+
+    /**
+     * @param string $characterOrder
+     */
+    public function setCharacterOrder($characterOrder)
+    {
+        $this->characterOrder = $characterOrder;
+    }
+
+    /**
+     * @return bool
+     */
+    public function getCharacterEnabled()
+    {
+        return $this->characterEnabled;
+    }
+
+    /**
+     * @param bool $characterEnabled
+     */
+    public function setCharacterEnabled($characterEnabled)
+    {
+        $this->characterEnabled = $characterEnabled;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /**
      * @return mixed
@@ -2670,4 +3331,5 @@ class Project
     {
         $this->landingPageProject = $landingPageProject;
     }
+
 }

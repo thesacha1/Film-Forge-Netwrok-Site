@@ -413,6 +413,51 @@ class User extends BaseUser
     /**
      * @ORM\ManyToMany(
      *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
+     *     mappedBy="authors",
+     *     fetch="EXTRA_LAZY"
+     * )
+     */
+    protected $authorProjects;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
+     *     mappedBy="associateProducers",
+     *     fetch="EXTRA_LAZY"
+     * )
+     */
+    protected $associateProducerProjects;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
+     *     mappedBy="lineProducers",
+     *     fetch="EXTRA_LAZY"
+     * )
+     */
+    protected $lineProducerProjects;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
+     *     mappedBy="creators",
+     *     fetch="EXTRA_LAZY"
+     * )
+     */
+    protected $creatorProjects;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
+     *     mappedBy="characters",
+     *     fetch="EXTRA_LAZY"
+     * )
+     */
+    protected $characterProjects;
+
+    /**
+     * @ORM\ManyToMany(
+     *     targetEntity="MatutinoFilms\ProjectBundle\Entity\Project",
      *     mappedBy="producers",
      *     fetch="EXTRA_LAZY"
      * )
@@ -532,6 +577,11 @@ class User extends BaseUser
         $this->directorProjects = new ArrayCollection();
         $this->actorProjects = new ArrayCollection();
         $this->writerProjects = new ArrayCollection();
+        $this->authorProjects = new ArrayCollection();
+        $this->associateProducerProjects = new ArrayCollection();
+        $this->lineProducerProjects = new ArrayCollection();
+        $this->creatorProjects = new ArrayCollection();
+        $this->characterProjects = new ArrayCollection();
         $this->producerProjects = new ArrayCollection();
         $this->coProducerProjects = new ArrayCollection();
         $this->executiveProducerProjects = new ArrayCollection();
@@ -921,6 +971,319 @@ class User extends BaseUser
             $this->writerProjects->remove($writerProject);
         }
     }
+
+    /**
+     * @return mixed
+     */
+    public function getAuthorProjects()
+    {
+        return $this->authorProjects;
+    }
+
+    /**
+     * @param mixed $authorProjects
+     * @return $this
+     */
+    public function setAuthorProjects($authorProjects)
+    {
+        if (0 < count($authorProjects)) {
+            foreach ($authorProjects as $authorProject) {
+                $this->authorProjects->add($authorProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $authorProject
+     * @return $this
+     */
+    public function addAuthorProject(Project $authorProject)
+    {
+        if (null === $this->authorProjects) {
+            $this->authorProjects[] = $authorProject;
+        } else {
+            if (false === $this->authorProjects->contains($authorProject)) {
+                $this->authorProjects->add($authorProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $authorProject
+     */
+    public function removeAuthorProject(Project $authorProject)
+    {
+        if (true === $this->authorProjects->contains($authorProject)) {
+            $this->authorProjects->remove($authorProject);
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getAssociateProducerProjects()
+    {
+        return $this->associateProducerProjects;
+    }
+
+    /**
+     * @param mixed $associateProducerProjects
+     * @return $this
+     */
+    public function setAssociateProducerProjects($associateProducerProjects)
+    {
+        if (0 < count($associateProducerProjects)) {
+            foreach ($associateProducerProjects as $associateProducerProject) {
+                $this->associateProducerProjects->add($associateProducerProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $associateProducerProject
+     * @return $this
+     */
+    public function addAssociateProducerProject(Project $associateProducerProject)
+    {
+        if (null === $this->associateProducerProjects) {
+            $this->associateProducerProjects[] = $associateProducerProject;
+        } else {
+            if (false === $this->associateProducerProjects->contains($associateProducerProject)) {
+                $this->associateProducerProjects->add($associateProducerProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $associateProducerProject
+     */
+    public function removeAssociateProducerProject(Project $associateProducerProject)
+    {
+        if (true === $this->associateProducerProjects->contains($associateProducerProject)) {
+            $this->associateProducerProjects->remove($associateProducerProject);
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getLineProducerProjects()
+    {
+        return $this->lineProducerProjects;
+    }
+
+    /**
+     * @param mixed $lineProducerProjects
+     * @return $this
+     */
+    public function setLineProducerProjects($lineProducerProjects)
+    {
+        if (0 < count($lineProducerProjects)) {
+            foreach ($lineProducerProjects as $lineProducerProject) {
+                $this->lineProducerProjects->add($lineProducerProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $lineProducerProject
+     * @return $this
+     */
+    public function addLineProducerProject(Project $lineProducerProject)
+    {
+        if (null === $this->lineProducerProjects) {
+            $this->lineProducerProjects[] = $lineProducerProject;
+        } else {
+            if (false === $this->lineProducerProjects->contains($lineProducerProject)) {
+                $this->lineProducerProjects->add($lineProducerProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $lineProducerProject
+     */
+    public function removeLineProducerProject(Project $lineProducerProject)
+    {
+        if (true === $this->lineProducerProjects->contains($lineProducerProject)) {
+            $this->lineProducerProjects->remove($lineProducerProject);
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getCreatorProjects()
+    {
+        return $this->creatorProjects;
+    }
+
+    /**
+     * @param mixed $creatorProjects
+     * @return $this
+     */
+    public function setCreatorProjects($creatorProjects)
+    {
+        if (0 < count($creatorProjects)) {
+            foreach ($creatorProjects as $creatorProject) {
+                $this->creatorProjects->add($creatorProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $creatorProject
+     * @return $this
+     */
+    public function addCreatorProject(Project $creatorProject)
+    {
+        if (null === $this->creatorProjects) {
+            $this->creatorProjects[] = $creatorProject;
+        } else {
+            if (false === $this->creatorProjects->contains($creatorProject)) {
+                $this->creatorProjects->add($creatorProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $creatorProject
+     */
+    public function removeCreatorProject(Project $creatorProject)
+    {
+        if (true === $this->creatorProjects->contains($creatorProject)) {
+            $this->creatorProjects->remove($creatorProject);
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+    /**
+     * @return mixed
+     */
+    public function getCharacterProjects()
+    {
+        return $this->characterProjects;
+    }
+
+    /**
+     * @param mixed $characterProjects
+     * @return $this
+     */
+    public function setCharacterProjects($characterProjects)
+    {
+        if (0 < count($characterProjects)) {
+            foreach ($characterProjects as $characterProject) {
+                $this->characterProjects->add($characterProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $characterProject
+     * @return $this
+     */
+    public function addCharacterProject(Project $characterProject)
+    {
+        if (null === $this->characterProjects) {
+            $this->characterProjects[] = $characterProject;
+        } else {
+            if (false === $this->characterProjects->contains($characterProject)) {
+                $this->characterProjects->add($characterProject);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param Project $characterProject
+     */
+    public function removeCharacterProject(Project $characterProject)
+    {
+        if (true === $this->characterProjects->contains($characterProject)) {
+            $this->characterProjects->remove($characterProject);
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
 
     /**
      * @return mixed
