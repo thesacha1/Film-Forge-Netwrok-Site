@@ -227,8 +227,10 @@ class SiteAdminController extends BaseCRUDController
 
                 try {
 
-                    if (false === empty($submittedObject->getPassword())) {
-                        $salted = $submittedObject->getPassword() . '{' . $existingObject->getSalt() . '}';
+                    $password = $submittedObject->getPassword();
+                    if (false == is_null($password) && '' != $password && false == empty($password)) {
+
+                        $salted = $password . '{' . $existingObject->getSalt() . '}';
                         $encoded = sha1($salted);
 
                         $submittedObject->setPassword($encoded);
@@ -333,43 +335,12 @@ class SiteAdminController extends BaseCRUDController
                         }
 
                         unset($headerImage1, $headerImage2, $headerImage3, $headerImage4, $headerImage5);
+
                         $submittedObject->setHeaderImages($headerImages);
 
                     }
 
-
-
-                    #var_dump($headerImages);exit;
-
-
                     $existingObject = $this->admin->update($submittedObject);
-
-                    #var_dump($files);exit;
-
-                    /*var_dump($form->get('favicon')->getData());
-                    exit;*/
-                    /*
-                    $yml = ['site'];
-                    $yml['site']['maintenance'] = $existingObject->getMaintenanceMode();
-                    $yml['site']['title'] = $existingObject->getTitle();
-                    $yml['site']['welcome'] = $existingObject->getWelcome();
-                    $yml['site']['about'] = $existingObject->getAbout();
-                    $yml['site']['contact'] = [];
-                    $yml['site']['contact']['address'] = $existingObject->getAddress();
-                    $yml['site']['contact']['telephone'] = ($existingObject->getTelephoneEnabled() ? $existingObject->getTelephone() : false);
-                    $yml['site']['contact']['mobile'] = ($existingObject->getMobileEnabled() ? $existingObject->getMobile() : false);
-                    $yml['site']['contact']['email'] = ($existingObject->getEmailEnabled() ? $existingObject->getEmail() : false);
-                    $yml['site']['contact']['appear_in'] = ($existingObject->getAppearInEnabled() ? $existingObject->getAppearIn() : false);
-                    $yml['site']['social'] = [];
-                    $yml['site']['social']['imdb'] = ($existingObject->getImdbEnabled() ? $existingObject->getImdb() : false);
-                    $yml['site']['social']['twitter'] = ($existingObject->getTwitterEnabled() ? $existingObject->getTwitter() : false);
-                    $yml['site']['social']['facebook'] = ($existingObject->getFacebookEnabled() ? $existingObject->getFacebook() : false);
-
-                    $dumper = new Dumper();
-
-                    $yaml = $dumper->dump($yml);
-                    $path = $this->container->get('kernel')->getRootDir() . '/config/parameters.site.yml';
-                    file_put_contents($path, $yaml);*/
 
                     if ($this->isXmlHttpRequest()) {
                         return $this->renderJson(array(
