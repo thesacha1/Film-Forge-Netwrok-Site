@@ -3,39 +3,28 @@
 namespace MatutinoFilms\AdminBundle\Admin\Project;
 
 use Doctrine\ORM\EntityManager;
-use MatutinoFilms\ProjectBundle\Entity\Project;
-use MatutinoFilms\ProjectBundle\Entity\ProjectAudience;
-use MatutinoFilms\ProjectBundle\Entity\ProjectFormat;
-use MatutinoFilms\ProjectBundle\Entity\ProjectGenre;
-use MatutinoFilms\ProjectBundle\Entity\ProjectRating;
-use MatutinoFilms\ProjectBundle\Entity\ProjectStatus;
-use MatutinoFilms\SystemBundle\Entity\Lookup;
 use MatutinoFilms\SystemBundle\MetaData\LookupCategory;
-use MatutinoFilms\UserBundle\Entity\User;
 use MatutinoFilms\UserBundle\Model\UserOrderModel;
 use Presta\ImageBundle\Form\Type\ImageType;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
-use Sonata\AdminBundle\Form\Type\ModelAutocompleteType;
-use Sonata\AdminBundle\Form\Type\ModelType;
 use Sonata\AdminBundle\Route\RouteCollection;
 use Sonata\AdminBundle\Show\ShowMapper;
-use Sonata\CoreBundle\Model\Metadata;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
-use Symfony\Component\Filesystem\Filesystem;
-use Symfony\Component\Finder\Finder;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\LanguageType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Form\Type\VichFileType;
 use Vich\UploaderBundle\Form\Type\VichImageType;
 
+/**
+ * Class ProjectAdmin
+ * @package MatutinoFilms\AdminBundle\Admin\Project
+ */
 class ProjectAdmin extends AbstractAdmin
 {
     protected $datagridValues = array(
@@ -186,34 +175,34 @@ class ProjectAdmin extends AbstractAdmin
                     ])
                 ->end()
             ->end()
-            ->tab('Microsite')
-                ->add('micrositeEnabled', CheckboxType::class, [
-                    'required' => false
-                ])
-                ->add('micrositeTemplateObject', VichFileType::class, [
-                    'required' => false
-                ])
-                ->add('micrositeStyleObject', VichFileType::class, [
-                    'required' => false
-                ])
-                ->add('micrositeScriptObject', VichFileType::class, [
-                    'required' => false
-                ])
-                ->add('micrositeBackgroundObject', ImageType::class, [
-                    'required' => false,
-                    #'aspect_ratio' => '',
-                   # 'cropper_options' => '', # (array): a list of options supported by cropper (default: ['autoCropArea' => 1])
-                    'max_width' => '1920', # (int): the max width of the cropped image send to server (default: 320)
-                    'max_height' => '1080', # (int): the max height of the cropped image send to server (default: 180)
-                    #'preview_width' => '', # (int): the max width to use when displaying the image preview (default: 320)
-                    #'preview_height' => '', # (int): the max height to use when displaying the image preview (default: 180)
-                    #'download_uri' => '', # (string): the path where the image is located (default: null, automatically set)
-                    #'download_link' => '', # (bool): whether the end user should be able to add a remote image by URL (default: true)
-                    #'upload_mimetype' => '', # (string): format of the image to be uploaded (default: image/png)
-                    #(Note: If choosen mimetype is not supported by browser it will silently fall back to image/png)
-                    #'upload_quality' => '', #
-                ])
-            ->end()
+//            ->tab('Microsite')
+//                ->add('micrositeEnabled', CheckboxType::class, [
+//                    'required' => false
+//                ])
+//                ->add('micrositeTemplateObject', VichFileType::class, [
+//                    'required' => false
+//                ])
+//                ->add('micrositeStyleObject', VichFileType::class, [
+//                    'required' => false
+//                ])
+//                ->add('micrositeScriptObject', VichFileType::class, [
+//                    'required' => false
+//                ])
+//                ->add('micrositeBackgroundObject', ImageType::class, [
+//                    'required' => false,
+//                    #'aspect_ratio' => '',
+//                   # 'cropper_options' => '', # (array): a list of options supported by cropper (default: ['autoCropArea' => 1])
+//                    'max_width' => '1920', # (int): the max width of the cropped image send to server (default: 320)
+//                    'max_height' => '1080', # (int): the max height of the cropped image send to server (default: 180)
+//                    #'preview_width' => '', # (int): the max width to use when displaying the image preview (default: 320)
+//                    #'preview_height' => '', # (int): the max height to use when displaying the image preview (default: 180)
+//                    #'download_uri' => '', # (string): the path where the image is located (default: null, automatically set)
+//                    #'download_link' => '', # (bool): whether the end user should be able to add a remote image by URL (default: true)
+//                    #'upload_mimetype' => '', # (string): format of the image to be uploaded (default: image/png)
+//                    #(Note: If choosen mimetype is not supported by browser it will silently fall back to image/png)
+//                    #'upload_quality' => '', #
+//                ])
+//            ->end()
             ->end()
             ->tab('Details')
                 ->with('Release')
