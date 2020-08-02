@@ -203,7 +203,7 @@ class ProjectAdmin extends AbstractAdmin
 //                    #'upload_quality' => '', #
 //                ])
 //            ->end()
-            ->end()
+//            ->end()
             ->tab('Details')
                 ->with('Release')
                     ->add('releaseDate', 'sonata_type_date_picker', [
