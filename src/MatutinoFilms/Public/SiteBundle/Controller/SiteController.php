@@ -80,16 +80,22 @@ class SiteController extends Controller
         // Is landing page enabled
         $landingPageVideo = null;
         if (true == $site->getModel()->isLandingPageProjectEnabled()) {
+
             if (false == $request->getSession()->has('_landing_video_played')) {
+
                 /** @var Project $landingPageProject */
                 $landingPageProject = $site->getModel()->getLandingPageProject();
+
                 $landingPageVideo = [
                     'title' => $landingPageProject->getTitle(),
-                    'url' => $this->generateUrl('project_item', ['slug' => $landingPageProject->getSlug()]),
+                    'url' => $this->generateUrl('project_item', [
+                        'slug' => $landingPageProject->getSlug()
+                    ]),
                     'type' => $landingPageProject->getVideoType(),
                     'code' => $landingPageProject->getCode(),
-                    'placeholder' => $landingPageProject->getVideoPlaceholderImage(),
+                    'placeholder' => $landingPageProject->getVideoPlaceholder(),
                 ];
+
                 $request->getSession()->set('_landing_video_played', true);
             }
         }

@@ -11,3 +11,20 @@ div.section-heading h1 {
 .landing-page .landing-video iframe {
   min-height:500px !important;
 }
+
+.lights-off {
+  background-color: #000;
+  -webkit-transition: background-color 300ms linear;
+  -moz-transition: background-color 300ms linear;
+  -ms-transition: background-color 300ms linear;
+  -o-transition: background-color 300ms linear;
+}
+
+.screen-on {
+  opacity:1 !important;
+  -webkit-transition: opacity 300ms 300ms linear;
+}
+
+.go-to-top-breaker {
+  margin-right: 0 !important;
+}

@@ -137,9 +137,6 @@
 }
 
 /** CARD */
-.project-item .card:hover {
-  box-shadow: #585858 0 0 3px 0px;
-}
 .project-item .card-head {
   background-color: #191919;
   padding: 5px;
