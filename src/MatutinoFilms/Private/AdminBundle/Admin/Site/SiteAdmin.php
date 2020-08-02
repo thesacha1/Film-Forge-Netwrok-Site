@@ -207,41 +207,46 @@ class SiteAdmin extends AbstractAdmin
                         'mapped' => false,
                         'required' => false
                     ])
-                    ->add('headerImage1Order', TextType::class, [
+                    ->add('headerImage1Order', HiddenType::class, [
                         'mapped' => false,
-                        'required' => false
+                        'required' => false,
+                        'data' => '1'
                     ])
                     ->add('headerImage2', FileType::class, [
                         'mapped' => false,
                         'required' => false
                     ])
-                    ->add('headerImage2Order', TextType::class, [
+                    ->add('headerImage2Order', HiddenType::class, [
                         'mapped' => false,
-                        'required' => false
+                        'required' => false,
+                        'data' => '1'
                     ])
                     ->add('headerImage3', FileType::class, [
                         'mapped' => false,
                         'required' => false
                     ])
-                    ->add('headerImage3Order', TextType::class, [
+                    ->add('headerImage3Order', HiddenType::class, [
                         'mapped' => false,
-                        'required' => false
+                        'required' => false,
+                        'data' => '1'
                     ])
                     ->add('headerImage4', FileType::class, [
                         'mapped' => false,
                         'required' => false
                     ])
-                    ->add('headerImage4Order', TextType::class, [
+                    ->add('headerImage4Order', HiddenType::class, [
                         'mapped' => false,
-                        'required' => false
+                        'required' => false,
+                        'data' => '1'
                     ])
                     ->add('headerImage5', FileType::class, [
                         'mapped' => false,
                         'required' => false
                     ])
-                    ->add('headerImage5Order', TextType::class, [
+                    ->add('headerImage5Order', HiddenType::class, [
                         'mapped' => false,
-                        'required' => false
+                        'required' => false,
+                        'data' => '1'
                     ])
                 ->end()
                 ->with('Footer')

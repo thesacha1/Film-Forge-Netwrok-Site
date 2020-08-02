@@ -43,7 +43,7 @@
                     <span class="active" data-filter="all">ALL</span>
 
                     {% for filter in filters %}
-                        {% if filter.getId() in filter_ids %}p
+                        {% if filter.getId() in filter_ids %}
                             {#<span {% if slug is not null and filter.getSlug() == slug %} class="active"{% endif %} data-filter="{{ filter.getId() }}">{{ filter.getLabel() }}</span>#}
                             <span data-filter="{{ filter.getId() }}">{{ filter.getLabel() }}</span>
                         {% endif %}
